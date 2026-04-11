@@ -1,0 +1,262 @@
+"""
+Fix My Name Online — Removal Request Tracker
+Track status of removal requests and follow-ups.
+Copyright (c) 2026 MadisonJade Pty Ltd. All Rights Reserved.
+"""
+
+import os
+import json
+from datetime import datetime, timedelta
+from typing import List, Dict, Optional
+from pathlib import Path
+
+
+TRACKER_FILE = "data/removal_tracker.json"
+
+
+def _load_tracker() -> Dict:
+    """Load tracker data from file."""
+    if not os.path.exists(TRACKER_FILE):
+        return {"requests": [], "stats": {}}
+    try:
+        with open(TRACKER_FILE, 'r') as f:
+            return json.load(f)
+    except:
+        return {"requests": [], "stats": {}}
+
+
+def _save_tracker(data: Dict) -> None:
+    """Save tracker data to file."""
+    os.makedirs(os.path.dirname(TRACKER_FILE), exist_ok=True)
+    with open(TRACKER_FILE, 'w') as f:
+        json.dump(data, f, indent=2, default=str)
+
+
+def add_removal_request(
+    content_url: str,
+    content_title: str,
+    jurisdiction: str,
+    law_type: str,
+    removal_letter: str,
+    full_name: str,
+    email: str,
+    platform: str = "unknown",
+    severity: str = "medium"
+) -> str:
+    """
+    Add a new removal request to the tracker.
+    Returns the request ID.
+    """
+    tracker = _load_tracker()
+    
+    request_id = f"RR-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+    
+    new_request = {
+        "id": request_id,
+        "content_url": content_url,
+        "content_title": content_title,
+        "jurisdiction": jurisdiction,
+        "law_type": law_type,
+        "removal_letter": removal_letter,
+        "full_name": full_name,
+        "email": email,
+        "platform": platform,
+        "severity": severity,
+        "status": "pending",
+        "created_at": datetime.now().isoformat(),
+        "updated_at": datetime.now().isoformat(),
+        "sent_at": None,
+        "response_received": False,
+        "response_date": None,
+        "escalation_count": 0,
+        "escalation_letters": [],
+        "removed": False,
+        "removed_date": None,
+        "notes": []
+    }
+    
+    tracker["requests"].append(new_request)
+    _update_stats(tracker)
+    _save_tracker(tracker)
+    
+    return request_id
+
+
+def mark_request_sent(request_id: str, sent_date: str = None) -> bool:
+    """Mark a request as sent."""
+    tracker = _load_tracker()
+    
+    for req in tracker["requests"]:
+        if req["id"] == request_id:
+            req["status"] = "sent"
+            req["sent_at"] = sent_date or datetime.now().isoformat()
+            req["updated_at"] = datetime.now().isoformat()
+            _update_stats(tracker)
+            _save_tracker(tracker)
+            return True
+    
+    return False
+
+
+def add_escalation(request_id: str, escalation_letter: str, escalation_type: str) -> bool:
+    """Add an escalation letter to a request."""
+    tracker = _load_tracker()
+    
+    for req in tracker["requests"]:
+        if req["id"] == request_id:
+            req["escalation_count"] += 1
+            req["escalation_letters"].append({
+                "type": escalation_type,
+                "letter": escalation_letter,
+                "date": datetime.now().isoformat()
+            })
+            req["status"] = "escalated"
+            req["updated_at"] = datetime.now().isoformat()
+            _update_stats(tracker)
+            _save_tracker(tracker)
+            return True
+    
+    return False
+
+
+def update_request_status(request_id: str, status: str, notes: str = None) -> bool:
+    """Update the status of a removal request."""
+    tracker = _load_tracker()
+    
+    status_options = ["pending", "sent", "acknowledged", "escalated", "removed", "failed", "declined"]
+    if status not in status_options:
+        status = "pending"
+    
+    for req in tracker["requests"]:
+        if req["id"] == request_id:
+            req["status"] = status
+            req["updated_at"] = datetime.now().isoformat()
+            
+            if status == "removed":
+                req["removed"] = True
+                req["removed_date"] = datetime.now().isoformat()
+            
+            if notes:
+                req["notes"].append({
+                    "text": notes,
+                    "date": datetime.now().isoformat()
+                })
+            
+            _update_stats(tracker)
+            _save_tracker(tracker)
+            return True
+    
+    return False
+
+
+def get_request(request_id: str) -> Optional[Dict]:
+    """Get a specific removal request."""
+    tracker = _load_tracker()
+    
+    for req in tracker["requests"]:
+        if req["id"] == request_id:
+            return req
+    
+    return None
+
+
+def get_all_requests(
+    status: str = None,
+    jurisdiction: str = None,
+    limit: int = 50
+) -> List[Dict]:
+    """Get all removal requests, optionally filtered."""
+    tracker = _load_tracker()
+    requests = tracker.get("requests", [])
+    
+    if status:
+        requests = [r for r in requests if r.get("status") == status]
+    
+    if jurisdiction:
+        requests = [r for r in requests if r.get("jurisdiction") == jurisdiction]
+    
+    # Sort by most recent first
+    requests.sort(key=lambda x: x.get("updated_at", ""), reverse=True)
+    
+    return requests[:limit]
+
+
+def get_pending_escalations() -> List[Dict]:
+    """Get requests that need escalation (no response after 7+ days)."""
+    tracker = _load_tracker()
+    pending = []
+    
+    for req in tracker["requests"]:
+        if req["status"] in ["sent", "acknowledged"]:
+            sent_date = datetime.fromisoformat(req.get("sent_at", req.get("created_at")))
+            days_since_sent = (datetime.now() - sent_date).days
+            
+            if days_since_sent >= 7:
+                req["days_waiting"] = days_since_sent
+                pending.append(req)
+    
+    return pending
+
+
+def get_stats() -> Dict:
+    """Get statistics about removal requests."""
+    tracker = _load_tracker()
+    return tracker.get("stats", {})
+
+
+def _update_stats(tracker: Dict) -> None:
+    """Update statistics from requests."""
+    requests = tracker.get("requests", [])
+    
+    total = len(requests)
+    pending = len([r for r in requests if r["status"] == "pending"])
+    sent = len([r for r in requests if r["status"] == "sent"])
+    acknowledged = len([r for r in requests if r["status"] == "acknowledged"])
+    escalated = len([r for r in requests if r["status"] == "escalated"])
+    removed = len([r for r in requests if r["status"] == "removed"])
+    failed = len([r for r in requests if r["status"] in ["failed", "declined"]])
+    
+    success_rate = (removed / total * 100) if total > 0 else 0
+    
+    tracker["stats"] = {
+        "total_requests": total,
+        "pending": pending,
+        "sent": sent,
+        "acknowledged": acknowledged,
+        "escalated": escalated,
+        "removed": removed,
+        "failed": failed,
+        "success_rate": round(success_rate, 1)
+    }
+
+
+def delete_request(request_id: str) -> bool:
+    """Delete a removal request."""
+    tracker = _load_tracker()
+    
+    original_count = len(tracker["requests"])
+    tracker["requests"] = [r for r in tracker["requests"] if r["id"] != request_id]
+    
+    if len(tracker["requests"]) < original_count:
+        _update_stats(tracker)
+        _save_tracker(tracker)
+        return True
+    
+    return False
+
+
+def add_note(request_id: str, note: str) -> bool:
+    """Add a note to a removal request."""
+    tracker = _load_tracker()
+    
+    for req in tracker["requests"]:
+        if req["id"] == request_id:
+            req["notes"].append({
+                "text": note,
+                "date": datetime.now().isoformat()
+            })
+            req["updated_at"] = datetime.now().isoformat()
+            _save_tracker(tracker)
+            return True
+    
+    return False

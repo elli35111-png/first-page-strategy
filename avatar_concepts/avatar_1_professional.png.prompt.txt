@@ -1,0 +1,29 @@
+AVATAR 1: PROFESSIONAL EXECUTIVE
+================================
+File: avatar_1_professional.png
+
+PROMPT:
+A mature, confident male presenter with short salt-and-pepper hair, wearing a tailored navy suit with gold tie. Clean-shaven with warm smile, direct eye contact. Upper body portrait in 3/4 view against a gradient navy to dark blue background with subtle gold accent lighting. Professional corporate headshot style, photorealistic, studio lighting, 1024x1024 resolution.
+
+BRAND COLORS:
+- Primary: Navy #1a365d (suit)
+- Secondary: Gold #d69e2e (tie, accent lighting)
+
+BEST USE CASES:
+- YouTube channel avatar for business/corporate content
+- Video presenter thumbnail
+- LinkedIn-style professional branding
+- Website hero section
+- Podcast cover art
+
+SUGGESTED ANIMATIONS/MOVEMENTS FOR VIDEO:
+- Subtle head tilt when emphasizing points
+- Gentle hand gestures for explanations
+- Slight forward lean during key insights
+- Smooth eye movement tracking
+- Occasional confident nod
+- Fade-in with subtle zoom at intro
+- Soft parallax effect on background
+
+CONCEPT DESCRIPTION:
+This avatar embodies authority and expertise. The salt-and-pepper hair suggests experience and wisdom, while the impeccably tailored suit communicates professionalism. The gold tie serves as the brand color focal point. The warm but confident expression builds trust with viewers, making this ideal for educational content, strategy explanations, and business consulting topics.

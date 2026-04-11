@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - First Page Strategy Pipeline{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-box">
+        <div class="value">{{ stats.total_leads }}</div>
+        <div class="label">Total Leads</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">${{ "%.0f"|format(stats.total_pipeline_value) }}</div>
+        <div class="label">Pipeline Value</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">{{ stats.follow_ups_due_today }}</div>
+        <div class="label">Follow-ups Due Today</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">{{ stats.overdue_follow_ups }}</div>
+        <div class="label">Overdue Follow-ups</div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <div class="card">
+        <h2>Pipeline by Stage</h2>
+        {% if stats.value_by_stage %}
+        <table>
+            <tr>
+                <th>Stage</th>
+                <th>Leads</th>
+                <th>Value</th>
+            </tr>
+            {% for stage, data in stats.value_by_stage.items() %}
+            <tr>
+                <td><span class="stage-badge stage-{{ stage }}">{{ stage|title }}</span></td>
+                <td>{{ data.count }}</td>
+                <td>${{ "%.0f"|format(data.value) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p class="empty-state">No leads in pipeline</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Leads by Source</h2>
+        {% if stats.leads_by_source %}
+        <table>
+            <tr>
+                <th>Source</th>
+                <th>Count</th>
+            </tr>
+            {% for source, count in stats.leads_by_source.items() %}
+            <tr>
+                <td><span class="source-badge source-{{ source }}">{{ source|replace('_', ' ')|title }}</span></td>
+                <td>{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p class="empty-state">No leads by source</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <h2>Conversion Rates</h2>
+    <table>
+        <tr>
+            <th>Metric</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Overall Conversion Rate</td>
+            <td>{{ "%.1f"|format(conversion_rates.overall.rate) }}% ({{ conversion_rates.overall.converted }}/{{ conversion_rates.overall.total_leads }})</td>
+        </tr>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Monthly Revenue</h2>
+    <table>
+        <tr>
+            <th>Tier</th>
+            <th>Clients</th>
+            <th>Monthly Revenue</th>
+        </tr>
+        {% for tier, data in monthly_revenue.by_tier.items() %}
+        <tr>
+            <td><span class="tier-{{ tier }}">{{ tier|title }}</span></td>
+            <td>{{ data.clients }}</td>
+            <td>${{ "%.0f"|format(data.revenue) }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3" class="empty-state">No clients yet</td>
+        </tr>
+        {% endfor %}
+        <tr style="font-weight: bold; background: #f8f9fa;">
+            <td>Total</td>
+            <td>{{ monthly_revenue.active_clients }}</td>
+            <td>${{ "%.0f"|format(monthly_revenue.total) }}</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}

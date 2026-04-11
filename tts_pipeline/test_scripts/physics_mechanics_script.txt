@@ -1,0 +1,26 @@
+PHYSICS MECHANICS: NEWTONS THREE LAWS OF MOTION
+
+[OPENING - 5 seconds]
+Newton's Laws. The foundation of classical mechanics. Let's break them down simply.
+
+[MAIN CONTENT - 45 seconds]
+First Law: Inertia. An object at rest stays at rest. An object in motion stays in motion, unless acted upon by an external force.
+
+Think of a hockey puck gliding on ice. No friction, no push - it keeps going forever. That's inertia.
+
+Second Law: Force equals mass times acceleration. F equals ma. This is your recipe for motion.
+
+Double the mass, double the force needed. Double the acceleration, double the force. Simple.
+
+Example: A 10 kilogram box. Accelerate it at 3 meters per second squared. Force equals 10 times 3, so 30 Newtons.
+
+Third Law: Action and reaction. For every action, there's an equal and opposite reaction.
+
+When you push the ground, the ground pushes back. That's why you can walk forward!
+
+[CLOSING - 10 seconds]
+These three laws describe everything from car crashes to rocket launches.
+
+Stay curious, keep learning, and catch you in the next lesson!
+
+[END]

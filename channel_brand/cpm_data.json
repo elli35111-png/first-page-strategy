@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "description": "Estimated CPM data for educational YouTube content in the SEO/Digital Marketing niche. CPMs vary by topic, geography, and season. Figures represent USD per 1,000 monetizable impressions.",
+    "last_updated": "April 2026",
+    "currency": "USD",
+    "note": "These are estimated ranges based on publicly available industry data and YouTube partner program reports. Actual CPMs will vary. Use these as planning benchmarks only."
+  },
+  "content_topics": {
+    "seo_fundamentals": {
+      "label": "SEO Fundamentals",
+      "description": "Core ranking factors, algorithm basics, search intent, on-page SEO",
+      "cpm_range": {
+        "low": 8,
+        "mid": 13,
+        "high": 18
+      },
+      "rpm_range": {
+        "low": 4,
+        "mid": 7,
+        "high": 10
+      },
+      "demand_level": "High",
+      "competition": "Medium",
+      "advertiser_breadth": "Wide — many brands target this audience",
+      "notes": "Most evergreen SEO intro content commands mid-range CPMs. Pages targeting informational intent attract brands across the SEO software, hosting, and analytics categories."
+    },
+    "keyword_research": {
+      "label": "Keyword Research",
+      "description": "Long-tail keywords, keyword difficulty, search volume analysis, LSI",
+      "cpm_range": {
+        "low": 9,
+        "mid": 14,
+        "high": 20
+      },
+      "rpm_range": {
+        "low": 5,
+        "mid": 8,
+        "high": 11
+      },
+      "demand_level": "High",
+      "competition": "Medium-High",
+      "advertiser_breadth": "Wide — Semrush, Ahrefs, Uber suggest, KW Finder all actively advertise",
+      "notes": "High commercial intent keywords attract SEO tool advertisers paying premium affiliate commissions. YouTube CPMs here are boosted by affiliate program spend."
+    },
+    "technical_seo": {
+      "label": "Technical SEO",
+      "description": "Core Web Vitals, page speed, schema markup, crawlability, HTTPS, mobile-friendliness",
+      "cpm_range": {
+        "low": 10,
+        "mid": 15,
+        "high": 22
+      },
+      "rpm_range": {
+        "low": 5,
+        "mid": 8,
+        "high": 12
+      },
+      "demand_level": "Medium-High",
+      "competition": "Medium",
+      "advertiser_breadth": "Medium — hosting providers, CDN services, monitoring tools",
+      "notes": "Technical SEO content attracts IT and developer-adjacent advertisers (Cloudflare, AWS, WP Engine) who pay higher CPMs due to B2B buyer profiles."
+    },
+    "link_building": {
+      "label": "Link Building & Digital PR",
+      "description": "Backlink strategies, outreach, guest posting, broken link building, brand mentions",
+      "cpm_range": {
+        "low": 7,
+        "mid": 11,
+        "high": 16
+      },
+      "rpm_range": {
+        "low": 4,
+        "mid": 6,
+        "high": 9
+      },
+      "demand_level": "Medium",
+      "competition": "High",
+      "advertiser_breadth": "Narrow — primarily SEO agencies and link building tools",
+      "notes": "Lower CPM due to niche audience. However, affiliate commissions for link building tools (BuzzStream, Pitchbox, NinjaOutreach) can supplement ad revenue significantly."
+    },
+    "local_seo": {
+      "label": "Local SEO",
+      "description": "Google Business Profile optimization, local citations, reviews, local pack rankings",
+      "cpm_range": {
+        "low": 12,
+        "mid": 17,
+        "high": 25
+      },
+      "rpm_range": {
+        "low": 6,
+        "mid": 9,
+        "high": 14
+      },
+      "demand_level": "High",
+      "competition": "High",
+      "advertiser_breadth": "Very Wide — local agencies, GMB tools, review management software, local lead gen services",
+      "notes": "Local SEO commands the highest CPMs in this niche due to the direct connection between local search and paid service businesses (lawyers, dentists, HVAC, realtors). Advertisers pay premium for this audience."
+    },
+    "content_marketing": {
+      "label": "Content Marketing & Strategy",
+      "description": "Content calendars, topic clusters, content gaps, pillar pages, repurposing",
+      "cpm_range": {
+        "low": 7,
+        "mid": 10,
+        "high": 15
+      },
+      "rpm_range": {
+        "low": 4,
+        "mid": 5,
+        "high": 8
+      },
+      "demand_level": "Medium-High",
+      "competition": "Medium-High",
+      "advertiser_breadth": "Medium — content planning tools, CMS platforms, writing assistants",
+      "notes": "Broad content marketing audience attracts moderate CPMs. Premium upsell potential is high (courses) making this topic valuable beyond ad revenue."
+    },
+    "analytics_data": {
+      "label": "Analytics & Data",
+      "description": "GA4 setup and configuration, Search Console, KPI dashboards, conversion tracking",
+      "cpm_range": {
+        "low": 9,
+        "mid": 14,
+        "high": 19
+      },
+      "rpm_range": {
+        "low": 5,
+        "mid": 7,
+        "high": 10
+      },
+      "demand_level": "High",
+      "competition": "Medium",
+      "advertiser_breadth": "Wide — analytics platforms, BI tools, tag management",
+      "notes": "GA4-focused content is timely and attracts strong CPMs. Audience is sophisticated and tends to convert well to premium tool subscriptions."
+    },
+    "ppc_search_marketing": {
+      "label": "PPC / Paid Search",
+      "description": "Google Ads, PPC strategy, ROAS, bidding strategies, ad copy",
+      "cpm_range": {
+        "low": 14,
+        "mid": 20,
+        "high": 30
+      },
+      "rpm_range": {
+        "low": 7,
+        "mid": 11,
+        "high": 17
+      },
+      "demand_level": "High",
+      "competition": "High",
+      "advertiser_breadth": "Very Wide — every major SaaS, agency, and local business running Google Ads",
+      "notes": "Highest general CPM in the marketing space. PPC content attracts the full breadth of Google Ads advertisers. This is a premium topic — prioritize it for sponsorship conversations."
+    },
+    "social_media_marketing": {
+      "label": "Social Media Marketing",
+      "description": "Organic social strategy, platform algorithms, LinkedIn marketing, Twitter/X growth",
+      "cpm_range": {
+        "low": 5,
+        "mid": 8,
+        "high": 12
+      },
+      "rpm_range": {
+        "low": 3,
+        "mid": 4,
+        "high": 7
+      },
+      "demand_level": "Medium",
+      "competition": "High",
+      "advertiser_breadth": "Narrow — social scheduling tools, LinkedIn Premium, creator platforms",
+      "notes": "Lowest CPM in this niche due to fragmented audience and social platforms' own ad networks competing for the same budget. However, affiliate revenue for social tools is available."
+    },
+    "ecommerce_seo": {
+      "label": "E-commerce SEO",
+      "description": "Product page optimization, Shopify SEO, schema for products, Amazon listing optimization",
+      "cpm_range": {
+        "low": 10,
+        "mid": 15,
+        "high": 22
+      },
+      "rpm_range": {
+        "low": 5,
+        "mid": 8,
+        "high": 12
+      },
+      "demand_level": "High",
+      "competition": "High",
+      "advertiser_breadth": "Wide — Shopify apps, Amazon tools, e-commerce platforms",
+      "notes": "Strong commercial intent audience. Product-related queries attract both e-commerce platforms and product-level affiliate programs (Amazon Associates, etc.)."
+    }
+  },
+  "geographic_cpm_multipliers": {
+    "description": "CPM multipliers by target audience geography. US-based audience = 1.0 baseline.",
+    "USA": 1.0,
+    "UK": 0.75,
+    "Canada": 0.8,
+    "Australia": 0.7,
+    "Germany": 0.65,
+    "India": 0.25,
+    "Brazil": 0.2,
+    "Southeast Asia": 0.15,
+    "Global Average": 0.45
+  },
+  "seasonal_cpm_factors": {
+    "description": "Estimated CPM variation by quarter due to advertiser budget cycles.",
+    "Q1": {
+      "factor": 1.1,
+      "note": "New year budgets active, especially in January. Strong start for ad revenue."
+    },
+    "Q2": {
+      "factor": 1.0,
+      "note": "Steady-state. Spring舍得舍得"
+    },
+    "Q3": {
+      "factor": 0.9,
+      "note": "Summer slowdown as B2B buyers are on vacation. Lower competition = lower CPMs."
+    },
+    "Q4": {
+      "factor": 1.15,
+      "note": "Q4 is the highest CPM season due to holiday ad spend. Black Friday / Cyber Monday period drives massive B2B and B2C ad budgets."
+    }
+  },
+  "ad_load_considerations": {
+    "mid_roll_ad_eligibility": {
+      "long_form_over_8_min": "Mid-roll ads become available, boosting RPM by 30-50% on eligible videos",
+      "under_8_min": "No mid-roll ads. CPM is front-loaded from pre-roll and post-roll only."
+    },
+    "shorts_cpm": {
+      "note": "YouTube Shorts CPM is typically 20-40% of long-form CPM. Shorts revenue is insignificant until scale is very high.",
+      "shorts_rpm_estimate": 0.5
+    }
+  },
+  "estimated_revenue_examples": {
+    "description": "Estimated monthly AdSense revenue at different view levels, using mid-range CPM of 13 and RPM of 7.",
+    "10_000_views_month": {
+      "estimated_rpm": 7,
+      "monthly_revenue_usd": 70
+    },
+    "50_000_views_month": {
+      "estimated_rpm": 7,
+      "monthly_revenue_usd": 350
+    },
+    "100_000_views_month": {
+      "estimated_rpm": 8,
+      "monthly_revenue_usd": 800
+    },
+    "500_000_views_month": {
+      "estimated_rpm": 9,
+      "monthly_revenue_usd": 4500
+    },
+    "1_000_000_views_month": {
+      "estimated_rpm": 10,
+      "monthly_revenue_usd": 10000
+    }
+  }
+}

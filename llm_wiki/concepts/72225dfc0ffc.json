@@ -1,0 +1,25 @@
+{
+  "id": "72225dfc0ffc",
+  "name": "Supports",
+  "category": "general",
+  "summary": "\"\"\"\nAd Management System for FixMyNameOnline\nSupports: Google AdSense, Amazon Associates, Affiliate Links, Direct Ads, Sponsored Content\n\"\"\"\n\nimport streamlit as st\nimport json\nimport os\nimport random\nfrom datetime import datetime, timedelta\nfrom typing import Dict, List, Optional\n\n#",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276",
+    "075b4ff04276"
+  ],
+  "tags": [
+    "affiliate",
+    "font",
+    "partner",
+    "true",
+    "style",
+    "color",
+    "size",
+    "class",
+    "name",
+    "stats"
+  ],
+  "created_at": "2026-04-08T22:22:40.799471",
+  "updated_at": "2026-04-08T22:22:40.799471"
+}

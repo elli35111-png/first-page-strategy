@@ -1,0 +1,88 @@
+{
+  "elevenlabs": {
+    "description": "ElevenLabs AI voice synthesis",
+    "voices": {
+      "educational": "21m00Tcm4TlvDq8ikWAM",
+      "energetic": "pFZP5JQG7iTOj0aE1LJ2",
+      "calm": "EXAV3Qu5zXaFcPBy9uY8",
+      "default": "21m00Tcm4TlvDq8ikWAM"
+    },
+    "voice_names": {
+      "21m00Tcm4TlvDq8ikWAM": "Rachel (Professional)",
+      "pFZP5JQG7iTOj0aE1LJ2": "Domi (Energetic)",
+      "EXAV3Qu5zXaFcPBy9uY8": "Bella (Calm)"
+    },
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.0,
+      "speed": 1.0
+    }
+  },
+  "macos_say": {
+    "description": "macOS built-in speech synthesis",
+    "voices": {
+      "educational": "Alex",
+      "energetic": "Samantha",
+      "calm": "Victoria",
+      "default": "Alex"
+    },
+    "available_voices": [
+      "Alex", "Samantha", "Victoria", "Danielle", "Avril", "Maggie",
+      "Bruce", "Fred", "Bahh", "Bandit", "Billy", "Boing", "Bubbles",
+      "Cellos", "Deranged", "Dianne", "Fiona", "Albert", "Agnes",
+      "Kathy", "Princess", "Vicki", "Vitoria", "Zarvox", "Ellen", "Simon"
+    ],
+    "voice_descriptions": {
+      "Alex": "Professional American male voice",
+      "Samantha": "Energetic American female voice",
+      "Victoria": "British female voice, calm and authoritative",
+      "Danielle": "American female voice, warm and friendly",
+      "Zarvox": "Robotic voice for special effects",
+      "Cellos": "Spoken word style for narration"
+    }
+  },
+  "google_tts": {
+    "description": "Google Cloud Text-to-Speech",
+    "voices": {
+      "educational": "en-US-Neural2-F",
+      "energetic": "en-US-Neural2-D",
+      "calm": "en-US-Standard-F",
+      "default": "en-US-Neural2-F"
+    },
+    "voice_names": {
+      "en-US-Neural2-F": "Neural2 Female (Educational)",
+      "en-US-Neural2-D": "Neural2 Male (Energetic)",
+      "en-US-Standard-F": "Standard Female (Calm)",
+      "en-GB-Standard-A": "British Male (Authoritative)"
+    },
+    "settings": {
+      "speaking_rate": 1.0,
+      "pitch": 0.0,
+      "volume_gain_db": 0.0
+    },
+    "language_codes": [
+      "en-US", "en-GB", "en-AU", "en-IN", "en-IE"
+    ]
+  },
+  "styles": {
+    "educational": {
+      "description": "Clear, professional narration for tutorials and explanations",
+      "characteristics": "Moderate pace, neutral tone, clear articulation",
+      "recommended_providers": ["elevenlabs", "google_tts", "macos_say"],
+      "recommended_voices": ["21m00Tcm4TlvDq8ikWAM", "en-US-Neural2-F", "Alex"]
+    },
+    "energetic": {
+      "description": "Dynamic, enthusiastic voice for promotional content",
+      "characteristics": "Faster pace, expressive, high energy",
+      "recommended_providers": ["elevenlabs", "macos_say"],
+      "recommended_voices": ["pFZP5JQG7iTOj0aE1LJ2", "Samantha"]
+    },
+    "calm": {
+      "description": "Relaxed, soothing voice for meditation and ambient content",
+      "characteristics": "Slower pace, low energy, peaceful",
+      "recommended_providers": ["elevenlabs", "google_tts"],
+      "recommended_voices": ["EXAV3Qu5zXaFcPBy9uY8", "en-US-Standard-F", "Victoria"]
+    }
+  }
+}

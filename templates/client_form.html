@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Edit' if action == 'edit' else 'New' }} Client - First Page Strategy Pipeline{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ 'Edit Client' if action == 'edit' else 'Add New Client' }}</h2>
+    
+    <form method="post">
+        <div class="form-group">
+            <label for="first_name">First Name *</label>
+            <input type="text" id="first_name" name="first_name" value="{{ client.first_name if client else '' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="last_name">Last Name *</label>
+            <input type="text" id="last_name" name="last_name" value="{{ client.last_name if client else '' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" value="{{ client.email if client else '' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" value="{{ client.phone if client else '' }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" value="{{ client.company if client else '' }}">
+        </div>
+        
+        <div class="form-group">
+            <label for="subscription_tier">Subscription Tier *</label>
+            <select id="subscription_tier" name="subscription_tier" required>
+                <option value="starter" {% if client and client.subscription_tier == 'starter' %}selected{% endif %}>Starter</option>
+                <option value="professional" {% if client and client.subscription_tier == 'professional' %}selected{% endif %}>Professional</option>
+                <option value="enterprise" {% if client and client.subscription_tier == 'enterprise' %}selected{% endif %}>Enterprise</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="monthly_retainer">Monthly Retainer ($) *</label>
+            <input type="number" id="monthly_retainer" name="monthly_retainer" value="{{ client.monthly_retainer if client else 0 }}" step="0.01" min="0" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes">{{ client.notes if client else '' }}</textarea>
+        </div>
+        
+        <div class="actions">
+            <button type="submit" class="btn">{{ 'Update Client' if action == 'edit' else 'Add Client' }}</button>
+            <a href="{{ url_for('clients_list') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

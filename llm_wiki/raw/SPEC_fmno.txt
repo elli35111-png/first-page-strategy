@@ -1,0 +1,205 @@
+# Fix My Name Online — MVP Specification
+
+## Concept & Vision
+
+Fix My Name Online is a DIY reputation protection tool that empowers everyday people to suppress negative Google listings by flooding search results with positive, professionally-crafted content. The app is dead simple: enter a name, AI generates publish-ready positive content, user publishes with one click. The more positive content exists, the lower negative results fall.
+
+**Core metaphor:** Your reputation is a Google results page. We help you fill it with winners.
+
+**Personality:** Confident, protective, empowering. Like having a PR expert in your pocket.
+
+---
+
+## Design Language
+
+**Aesthetic direction:** Clean shield/safety motif with modern SaaS feel. Trust-inducing blues and greens with sharp white space. Think "digital bodyguard meets productivity app."
+
+**Color palette:**
+- Primary: #2563EB (trustworthy blue)
+- Secondary: #10B981 (success green — suppression = winning)
+- Accent: #F59E0B (alert orange — for notifications/warnings)
+- Background: #F8FAFC (soft white)
+- Text: #1E293B (dark slate)
+- Card bg: #FFFFFF
+
+**Typography:**
+- Headings: Inter (700 weight)
+- Body: Inter (400/500)
+- Monospace accents: JetBrains Mono (for keywords/results)
+
+**Spatial system:** 8px base grid. Generous padding (24-32px) for breathing room. Cards with subtle shadows.
+
+**Motion:** Subtle fade-ins on load (200ms), smooth transitions on interactions. No flashy animations — professional and fast.
+
+---
+
+## Layout & Structure
+
+### Single-Page App with Tabs
+
+**Tab 1: Dashboard (Home)**
+- Hero: "Fix your online reputation in minutes"
+- Keyword input field (prominent, centered)
+- "Start Protecting" button
+- Recent activity feed below
+
+**Tab 2: Generate Content**
+- Input: Target name/keyword (large, clear)
+- Platform selector (checkboxes: LinkedIn, Medium, Twitter, Blog, Directory sites)
+- "Generate Positive Content" button (AI does the work)
+- Output: Generated content in styled cards
+- One-click copy for each piece
+- "Publish All" summary
+
+**Tab 3: Alert Monitor**
+- Add keyword alerts (Google Alerts integration)
+- List of active monitoring keywords
+- Recent mentions/alerts feed
+- Alert settings (frequency, sources)
+
+**Tab 4: Suppression Log**
+- Timeline of generated/published content
+- Statistics: Total pieces created, platforms used, streak counter
+- Export history option
+
+### Responsive Strategy
+- Mobile-first (most users will check on phone)
+- Desktop: Sidebar navigation
+- Mobile: Bottom tab bar
+
+---
+
+## Features & Interactions
+
+### Core Feature 1: Content Generation
+- **Input:** Target name/keyword (required, min 2 chars)
+- **Process:** AI analyzes what might appear for that name, generates 5-7 pieces of positive content
+- **Output types:**
+  1. Professional bio (2-3 paragraphs)
+  2. LinkedIn post style
+  3. Medium article intro (hook + first paragraph)
+  4. Twitter thread (3-5 tweets)
+  5. Personal brand statement
+  6. SEO-optimized about paragraph
+  7. Social media bio snippets
+- **Interaction:** Click "Copy" → clipboard + success toast. Click "Generate More" → new variations.
+
+### Core Feature 2: Alert Monitoring
+- Add keywords via Google Alerts API or manual setup
+- Display recent mentions
+- Alert badge count on tab icon
+- Configurable check frequency (daily/weekly/instant)
+
+### Core Feature 3: Suppression Tracker
+- Count of positive content pieces created
+- Visual "suppression score" (more content = higher score)
+- Simple chart showing content distribution by platform
+
+### Edge Cases
+- Empty keyword: Shake input, show "Enter a name or keyword"
+- AI failure: Show retry button, fallback to template content
+- No alerts yet: Friendly empty state with "Add your first keyword" CTA
+- Copy success: Brief green checkmark toast
+
+---
+
+## Component Inventory
+
+### Input Field
+- Default: White bg, 1px #E2E8F0 border, 8px radius
+- Focus: 2px #2563EB ring, border color blue
+- Error: Red border, error message below
+- Disabled: Gray bg, reduced opacity
+
+### Primary Button
+- Default: #2563EB bg, white text, 8px radius, 12px 24px padding
+- Hover: Darken 10%, slight lift shadow
+- Active: Scale 0.98
+- Loading: Spinner + "Generating..."
+- Disabled: Gray bg, no hover effect
+
+### Content Card
+- White bg, 1px border, 12px radius, 16px padding
+- Header: Platform icon + name
+- Body: Generated content (selectable text)
+- Footer: Copy button, regenerate button
+- Hover: Subtle shadow elevation
+
+### Alert Item
+- Left: Colored dot (new=red, read=gray)
+- Center: Alert title + source
+- Right: Timestamp, dismiss button
+- Unread: Slightly highlighted bg (#F0F9FF)
+
+### Toast Notification
+- Success: Green left border, checkmark icon
+- Error: Red left border, X icon
+- Position: Bottom center, auto-dismiss 3s
+
+### Tab Bar
+- Desktop: Vertical sidebar, icons + labels
+- Mobile: Bottom bar, icons only (labels on active)
+- Active: Blue text + left border (desktop) / filled icon (mobile)
+
+---
+
+## Technical Approach
+
+### Stack
+- **Framework:** Streamlit (Python) — fastest way to build beautiful data apps locally
+- **AI:** Claude API (Anthropic) for content generation
+- **Storage:** Local JSON/SQLite for logs and settings
+- **Alerts:** Google Alerts integration + manual tracking
+
+### Architecture
+```
+fix_my_name_online/
+├── app.py              # Main Streamlit app
+├── content_generator.py # AI content generation logic
+├── alert_monitor.py    # Alert/keyword monitoring
+├── storage.py          # Local data persistence
+├── utils.py            # Helpers
+├── data/               # Local storage
+│   ├── logs.json
+│   └── settings.json
+└── requirements.txt
+```
+
+### Data Model
+- **Log Entry:** {id, timestamp, keyword, platforms, content_type, content_preview}
+- **Alert:** {id, keyword, frequency, last_check, mentions[]}
+- **Settings:** {user_preferences, tier, api_keys}
+
+### API Integration
+- Anthropic Claude API for content generation
+- Google Alerts (RSS feed parsing) for monitoring
+
+---
+
+## Monetization (Built-in for Launch)
+
+### Free Tier
+- 3 keyword alerts
+- 10 content generations/day
+- Basic templates
+- Manual copy/paste publishing
+
+### Pro Tier ($19/month or $97 lifetime)
+- Unlimited alerts
+- Unlimited content generation
+- One-click publish to 10+ platforms
+- Priority AI processing
+- Export/suppression reports
+- No watermarks on generated content
+
+### Future Revenue Streams
+- Affiliate links to platforms (Medium, LinkedIn premium)
+- Reputation score subscription
+- Business/professional verification badge
+- API access for agencies
+
+---
+
+## Copyright
+
+Copyright (c) 2026 MadisonJade Pty Ltd. All Rights Reserved.

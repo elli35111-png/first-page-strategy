@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | First Page Strategy</title>
+    <meta name="description" content="Complete your subscription to First Page Strategy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        :root {
+            --navy: #1a365d;
+            --navy-light: #2c5282;
+            --gold: #d69e2e;
+            --gold-light: #ecc94b;
+            --white: #ffffff;
+            --gray-50: #f7fafc;
+            --gray-100: #edf2f7;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e0;
+            --gray-500: #718096;
+            --gray-700: #4a5568;
+            --gray-800: #2d3748;
+            --charcoal: #1a202c;
+            --success: #48bb78;
+            --error: #e53e3e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--gray-800);
+            line-height: 1.6;
+            background: var(--gray-50);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--navy);
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-500);
+            font-size: 0.85rem;
+        }
+
+        .secure-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Main Layout */
+        .checkout-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 120px 20px 60px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 50px;
+        }
+
+        /* Form Section */
+        .checkout-form-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .checkout-form-section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        /* Plan Summary */
+        .plan-summary {
+            background: var(--gray-50);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .plan-summary h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .plan-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .plan-name {
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .plan-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .plan-price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--gray-500);
+        }
+
+        /* Customer Info */
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--gray-700);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row.single {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Open Sans', sans-serif;
+            transition: border-color 0.3s;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group input.error {
+            border-color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        .payment-header h2 {
+            font-size: 1.6rem;
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .card-icons img {
+            height: 24px;
+        }
+
+        /* Stripe Elements */
+        #card-element {
+            padding: 16px 18px;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            background: var(--white);
+            transition: border-color 0.3s;
+        }
+
+        #card-element.StripeElement--focus {
+            border-color: var(--gold);
+        }
+
+        #card-element.StripeElement--invalid {
+            border-color: var(--error);
+        }
+
+        #card-errors {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            color: var(--navy);
+            border: none;
+            padding: 18px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 25px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(214, 158, 46, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Order Summary Sidebar */
+        .order-summary {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .order-summary h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .summary-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .summary-item span:first-child {
+            color: var(--gray-700);
+        }
+
+        .summary-item span:last-child {
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .summary-total {
+            background: var(--gray-50);
+            margin: 20px -35px -35px;
+            padding: 25px 35px;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .summary-total .summary-item {
+            border: none;
+        }
+
+        .summary-total .summary-item span:first-child {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .summary-total .summary-item span:last-child {
+            font-size: 1.4rem;
+        }
+
+        .guarantee-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 25px;
+            padding: 15px;
+            background: var(--gray-50);
+            border-radius: 10px;
+        }
+
+        .guarantee-note span {
+            font-size: 1.5rem;
+        }
+
+        .guarantee-note p {
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            line-height: 1.5;
+        }
+
+        .guarantee-note strong {
+            color: var(--navy);
+        }
+
+        /* Success State */
+        .checkout-success {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .checkout-success.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            color: var(--white);
+        }
+
+        .checkout-success h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .checkout-success p {
+            color: var(--gray-500);
+            margin-bottom: 10px;
+        }
+
+        .order-number {
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        /* Loading State */
+        .loading {
+            display: none;
+            position: relative;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--navy);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--gray-300);
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--gold);
+        }
+
+        @media (max-width: 900px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+            .order-summary {
+                position: static;
+                order: -1;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">First Page <span>Strategy</span></a>
+            <div class="secure-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                Secure Checkout
+            </div>
+        </div>
+    </nav>
+
+    <div class="checkout-container">
+        <div class="checkout-form-section">
+            <div id="checkoutForm">
+                <h2>Complete Your Subscription</h2>
+                
+                <div class="plan-summary">
+                    <h3>Selected Plan</h3>
+                    <div class="plan-details">
+                        <span class="plan-name" id="selectedPlan">Professional Plan</span>
+                        <span class="plan-price" id="planPrice">$1,997<span>/month</span></span>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Contact Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Billing Address</h3>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="company">Company / Business Name</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-group">
+                            <label for="address">Street Address</label>
+                            <input type="text" id="address" name="address" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" name="state" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zip">ZIP Code</label>
+                            <input type="text" id="zip" name="zip" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <select id="country" name="country" required>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="GB">United Kingdom</option>
+                                <option value="AU">Australia</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-section">
+                <div class="payment-header">
+                    <h2>Payment Details</h2>
+                    <div class="card-icons">
+                        <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.6.6/flags/4x3/us.svg" alt="Visa" style="height:16px;border-radius:2px;">
+                        <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.6.6/flags/4x3/us.svg" alt="MC" style="height:16px;border-radius:2px;">
+                        <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.6.6/flags/4x3/us.svg" alt="Amex" style="height:16px;border-radius:2px;">
+                    </div>
+                </div>
+
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label for="card-holder">Cardholder Name</label>
+                        <input type="text" id="card-holder" name="card-holder" required>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label for="card-element">Card Information</label>
+                        <div id="card-element"></div>
+                        <div id="card-errors" role="alert"></div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Subscribe Now
+                    </button>
+                </form>
+            </div>
+
+            <div class="checkout-success" id="checkoutSuccess">
+                <div class="success-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h2>Subscription Confirmed!</h2>
+                <p>Thank you for choosing First Page Strategy.</p>
+                <p>Your subscription is now active. Check your email for confirmation details.</p>
+                <p class="order-number" id="orderNumber"></p>
+            </div>
+        </div>
+
+        <div class="order-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-item">
+                <span id="summaryPlan">Professional Plan</span>
+                <span id="summaryPrice">$1,997.00</span>
+            </div>
+            <div class="summary-item">
+                <span>Setup Fee</span>
+                <span>$0.00</span>
+            </div>
+            <div class="summary-item">
+                <span>Tax</span>
+                <span id="summaryTax">$0.00</span>
+            </div>
+            
+            <div class="summary-total">
+                <div class="summary-item">
+                    <span>Total Today</span>
+                    <span id="summaryTotal">$1,997.00</span>
+                </div>
+            </div>
+
+            <div class="guarantee-note">
+                <span>🛡️</span>
+                <p><strong>30-Day Money-Back Guarantee</strong><br>Your investment is protected. If you're not satisfied within the first 30 days, we'll refund your payment in full.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 First Page Strategy. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Plan configurations - must match stripe_backend.py
+        const plans = {
+            starter: { name: 'Starter Plan', price: 499, interval: 'month', key: 'starter' },
+            professional: { name: 'Professional Plan', price: 999, interval: 'month', key: 'professional' },
+            enterprise: { name: 'Enterprise Plan', price: 1999, interval: 'month', key: 'enterprise' }
+        };
+
+        // Get plan from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const selectedPlan = urlParams.get('plan') || 'professional';
+        const plan = plans[selectedPlan] || plans.professional;
+
+        // Update UI with selected plan
+        document.getElementById('selectedPlan').textContent = plan.name;
+        document.getElementById('planPrice').innerHTML = `$${plan.price.toLocaleString()}<span>/${plan.interval}</span>`;
+        document.getElementById('summaryPlan').textContent = plan.name;
+        document.getElementById('summaryPrice').textContent = `$${plan.price.toLocaleString()}.00`;
+        document.getElementById('summaryTotal').textContent = `$${plan.price.toLocaleString()}.00`;
+
+        // Fetch Stripe publishable key from backend
+        let stripePublishableKey = null;
+        
+        fetch('/stripe-config')
+            .then(r => r.json())
+            .then(data => {
+                stripePublishableKey = data.publishable_key;
+                if (stripePublishableKey && stripePublishableKey !== 'pk_test_YOUR_KEY') {
+                    initStripe(stripePublishableKey);
+                } else {
+                    // Show config message if key not set
+                    document.getElementById('card-errors').textContent = 'Stripe not configured. Please contact support.';
+                }
+            })
+            .catch(err => {
+                console.error('Error fetching stripe config:', err);
+            });
+
+        function initStripe(key) {
+            const stripeInstance = Stripe(key);
+            const elements = stripeInstance.elements();
+
+            const cardStyle = {
+                base: {
+                    fontSize: '16px',
+                    color: '#2d3748',
+                    fontFamily: '"Open Sans", sans-serif',
+                    '::placeholder': {
+                        color: '#a0aec0'
+                    }
+                },
+                invalid: {
+                    color: '#e53e3e',
+                    iconColor: '#e53e3e'
+                }
+            };
+
+            const card = elements.create('card', { style: cardStyle });
+            card.mount('#card-element');
+
+            card.addEventListener('change', function(event) {
+                const displayError = document.getElementById('card-errors');
+                if (event.error) {
+                    displayError.textContent = event.error.message;
+                } else {
+                    displayError.textContent = '';
+                }
+            });
+
+            // Form submission - creates Stripe Checkout redirect
+            document.getElementById('payment-form').addEventListener('submit', async function(event) {
+                event.preventDefault();
+
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Redirecting to checkout...';
+
+                const email = document.getElementById('email').value;
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+                const name = `${firstName} ${lastName}`.trim();
+
+                try {
+                    // Call backend to create Stripe Checkout session
+                    const response = await fetch('/create-checkout-session', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            plan: plan.key,
+                            email: email,
+                            name: name
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.error) {
+                        throw new Error(data.error);
+                    }
+
+                    if (data.url) {
+                        // Redirect to Stripe Checkout
+                        window.location.href = data.url;
+                    } else {
+                        throw new Error('No checkout URL received');
+                    }
+
+                } catch (error) {
+                    console.error('Checkout error:', error);
+                    document.getElementById('card-errors').textContent = error.message || 'An error occurred. Please try again.';
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Subscribe Now';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | First Page Strategy</title>
+    <meta name="description" content="Transparent pricing for professional reputation content. Choose the plan that fits your goals.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a365d;
+            --navy-light: #2c5282;
+            --gold: #d69e2e;
+            --gold-light: #ecc94b;
+            --white: #ffffff;
+            --gray-50: #f7fafc;
+            --gray-100: #edf2f7;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e0;
+            --gray-500: #718096;
+            --gray-700: #4a5568;
+            --gray-800: #2d3748;
+            --charcoal: #1a202c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--gray-800);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--navy);
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--gray-700);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 140px 0 80px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 80px 0;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: 20px;
+            padding: 40px 35px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--gold);
+            box-shadow: 0 20px 50px rgba(214, 158, 46, 0.15);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            color: var(--navy);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .plan-name {
+            font-size: 1.4rem;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .plan-description {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .plan-price {
+            margin-bottom: 30px;
+        }
+
+        .plan-price .currency {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            vertical-align: top;
+        }
+
+        .plan-price .amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .plan-price .period {
+            color: var(--gray-500);
+            font-size: 1rem;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 35px;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-100);
+            color: var(--gray-700);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: 700;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        .plan-btn {
+            display: block;
+            width: 100%;
+            padding: 16px 30px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .plan-btn.primary {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            color: var(--navy);
+        }
+
+        .plan-btn.primary:hover {
+            box-shadow: 0 10px 30px rgba(214, 158, 46, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .plan-btn.secondary {
+            background: var(--white);
+            border: 2px solid var(--navy);
+            color: var(--navy);
+        }
+
+        .plan-btn.secondary:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        /* Guarantee Section */
+        .guarantee-section {
+            background: var(--gray-50);
+            padding: 80px 0;
+        }
+
+        .guarantee-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .guarantee-badge {
+            text-align: center;
+        }
+
+        .guarantee-badge span {
+            display: inline-block;
+            width: 180px;
+            height: 180px;
+            border: 4px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .guarantee-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .guarantee-text p {
+            color: var(--gray-700);
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 80px 0;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .faq-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .faq-header p {
+            color: var(--gray-500);
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--gray-200);
+            padding: 25px 0;
+        }
+
+        .faq-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: var(--navy);
+        }
+
+        .faq-item p {
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            color: var(--navy);
+            padding: 18px 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(214, 158, 46, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--gray-300);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--gold);
+        }
+
+        @media (max-width: 968px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .pricing-card.featured {
+                order: -1;
+            }
+            .guarantee-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">First Page <span>Strategy</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="pricing.html" class="active">Pricing</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Invest in Your Professional Reputation</h1>
+            <p>Choose the package that aligns with your growth goals. All plans include our 30-day money-back guarantee.</p>
+        </div>
+    </header>
+
+    <section class="pricing-section">
+        <div class="container">
+            <div class="pricing-grid">
+                <!-- Starter Plan -->
+                <div class="pricing-card">
+                    <h3 class="plan-name">Starter</h3>
+                    <p class="plan-description">Perfect for establishing your professional presence</p>
+                    <div class="plan-price">
+                        <span class="currency">$</span>
+                        <span class="amount">997</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>2 LinkedIn ghostwritten posts/month</li>
+                        <li>1 SEO article/month</li>
+                        <li>Basic reputation monitoring</li>
+                        <li>Monthly strategy call</li>
+                        <li>Email support</li>
+                    </ul>
+                    <a href="checkout.html?plan=starter" class="plan-btn secondary">Get Started</a>
+                </div>
+
+                <!-- Professional Plan -->
+                <div class="pricing-card featured">
+                    <h3 class="plan-name">Professional</h3>
+                    <p class="plan-description">For established professionals ready to dominate their market</p>
+                    <div class="plan-price">
+                        <span class="currency">$</span>
+                        <span class="amount">1,997</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>6 LinkedIn ghostwritten posts/month</li>
+                        <li>2 SEO articles/month</li>
+                        <li>Full reputation monitoring</li>
+                        <li>Bi-weekly strategy calls</li>
+                        <li>Priority email & phone support</li>
+                        <li>Content calendar management</li>
+                        <li>Competitor analysis</li>
+                    </ul>
+                    <a href="checkout.html?plan=professional" class="plan-btn primary">Get Started</a>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card">
+                    <h3 class="plan-name">Enterprise</h3>
+                    <p class="plan-description">Full-service reputation management for teams</p>
+                    <div class="plan-price">
+                        <span class="currency">$</span>
+                        <span class="amount">4,997</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>12 LinkedIn ghostwritten posts/month</li>
+                        <li>4 SEO articles/month</li>
+                        <li>Comprehensive reputation suite</li>
+                        <li>Weekly strategy sessions</li>
+                        <li>Dedicated account manager</li>
+                        <li>Social media management</li>
+                        <li>Crisis management support</li>
+                        <li>Custom content strategy</li>
+                    </ul>
+                    <a href="checkout.html?plan=enterprise" class="plan-btn secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guarantee-section">
+        <div class="container">
+            <div class="guarantee-content">
+                <div class="guarantee-badge">
+                    <span>🛡️</span>
+                </div>
+                <div class="guarantee-text">
+                    <h2>30-Day Money-Back Guarantee</h2>
+                    <p>We're confident in the value we deliver. If you're not completely satisfied with our services within the first 30 days, we'll refund your payment in full—no questions asked.</p>
+                    <p>Your investment is protected because your success is our priority. We've built our reputation on delivering results, and we stand behind every engagement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about our pricing and services</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>What's included in the LinkedIn ghostwriting service?</h4>
+                    <p>We research, write, and publish LinkedIn posts under your name. Each post is customized to your voice, expertise, and business goals. We handle everything from ideation to final publication.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How do SEO articles help my business?</h4>
+                    <p>Our SEO articles position you as a thought leader while improving your search visibility. Each piece is professionally written, optimized for relevant keywords, and designed to attract your ideal clients.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I upgrade or downgrade my plan?</h4>
+                    <p>Absolutely. You can change your plan at any time. Upgrades take effect immediately, and downgrades apply at the start of your next billing cycle.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What's your contract length?</h4>
+                    <p>All plans are month-to-month with no long-term commitment required. You can cancel anytime with 30 days notice.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How quickly will I see results?</h4>
+                    <p>Most clients see improvements in their online presence within 30-60 days. SEO results typically take 3-6 months to fully materialize as search engines index your new content.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you offer custom packages?</h4>
+                    <p>Yes. If our standard plans don't fit your needs, we offer custom engagements. Contact us to discuss a tailored solution for your specific goals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Professional Reputation?</h2>
+            <p>Join hundreds of professionals who've elevated their online presence and attracted more clients with our content strategy.</p>
+            <a href="checkout.html?plan=professional" class="cta-btn">Start Your Journey</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 First Page Strategy. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+</body>
+</html>

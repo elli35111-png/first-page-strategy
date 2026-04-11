@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lead.first_name }} {{ lead.last_name }} - First Page Strategy Pipeline{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Lead Details</h2>
+    
+    <table>
+        <tr>
+            <th style="width: 150px;">Name</th>
+            <td>{{ lead.first_name }} {{ lead.last_name }}</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>{{ lead.email }}</td>
+        </tr>
+        <tr>
+            <th>Phone</th>
+            <td>{{ lead.phone or '-' }}</td>
+        </tr>
+        <tr>
+            <th>Company</th>
+            <td>{{ lead.company or '-' }}</td>
+        </tr>
+        <tr>
+            <th>Source</th>
+            <td><span class="source-badge source-{{ lead.source }}">{{ lead.source|replace('_', ' ')|title }}</span></td>
+        </tr>
+        <tr>
+            <th>Stage</th>
+            <td><span class="stage-badge stage-{{ lead.stage }}">{{ lead.stage|title }}</span></td>
+        </tr>
+        <tr>
+            <th>Estimated Value</th>
+            <td>${{ "%.2f"|format(lead.estimated_value or 0) }}</td>
+        </tr>
+        <tr>
+            <th>Follow-up Date</th>
+            <td>{{ lead.follow_up_date }}</td>
+        </tr>
+        <tr>
+            <th>Created</th>
+            <td>{{ lead.created_at[:10] }}</td>
+        </tr>
+        <tr>
+            <th>Last Updated</th>
+            <td>{{ lead.updated_at[:10] }}</td>
+        </tr>
+        {% if lead.notes %}
+        <tr>
+            <th>Notes</th>
+            <td>{{ lead.notes }}</td>
+        </tr>
+        {% endif %}
+    </table>
+    
+    <div class="actions" style="margin-top: 20px;">
+        <a href="{{ url_for('edit_lead', lead_id=lead.id) }}" class="btn">Edit Lead</a>
+        <a href="{{ url_for('convert_lead', lead_id=lead.id) }}" class="btn">Convert to Client</a>
+        <a href="{{ url_for('leads_list') }}" class="btn btn-secondary">Back to Leads</a>
+    </div>
+</div>
+{% endblock %}

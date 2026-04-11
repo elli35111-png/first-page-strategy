@@ -1,0 +1,672 @@
+"""
+Stripe Payment Integration for FixMyNameOnline
+
+Handles:
+- Subscription checkout
+- Customer portal
+- Webhook processing
+- Usage billing
+"""
+
+import streamlit as st
+import json
+import urllib.request
+import urllib.parse
+from datetime import datetime, timedelta
+from typing import Dict, Optional, Any
+
+# =============================================================================
+# STRIPE CONFIGURATION
+# =============================================================================
+
+# Fill in your Stripe credentials
+STRIPE_CONFIG = {
+    "publishable_key": "pk_test_xxx",  # Stripe publishable key
+    "secret_key": "sk_test_xxx",  # Stripe secret key (server-side only!)
+    "webhook_secret": "whsec_xxx",  # Stripe webhook secret
+    
+    # Product Price IDs from Stripe Dashboard
+    "prices": {
+        "free": None,  # No subscription
+        "pro": {
+            "monthly": "price_1TJ5veBfFsZbUSgXWQ65LqJc",  # $39/month
+            "yearly": "price_xxx_yearly",  # $390/year (save 17%)
+        },
+        "business": {
+            "monthly": "price_1TJ5zLBfFsZbUSgXyi9MbhGd",  # $89/month
+            "yearly": "price_xxx_yearly",  # $890/year (save 17%)
+        }
+    },
+    
+    # App URLs
+    "urls": {
+        "success": "https://fixmynameonline.com/success",
+        "cancel": "https://fixmynameonline.com/cancel",
+        "webhook": "https://fixmynameonline.com/api/stripe-webhook"
+    }
+}
+
+
+# =============================================================================
+# STRIPE API HELPER
+# =============================================================================
+
+class StripeClient:
+    """Stripe API client for server-side operations."""
+    
+    def __init__(self, secret_key: str = None):
+        self.secret_key = secret_key or STRIPE_CONFIG["secret_key"]
+        self.base_url = "https://api.stripe.com/v1"
+        self.headers = {
+            "Authorization": f"Bearer {self.secret_key}",
+            "Content-Type": "application/x-www-form-urlencoded"
+        }
+    
+    def create_checkout_session(self, price_id: str, customer_email: str = None,
+                                metadata: Dict = None, billing_cycle: str = "monthly") -> Dict:
+        """
+        Create a Stripe Checkout session for subscription.
+        
+        Args:
+            price_id: Stripe Price ID
+            customer_email: Customer email (optional)
+            metadata: Extra data to attach
+            billing_cycle: 'monthly' or 'yearly'
+        
+        Returns:
+            Dict with session_id and url
+        """
+        data = {
+            "mode": "subscription",
+            "payment_method_types[]": "card",
+            "line_items[0][price]": price_id,
+            "line_items[0][quantity]": "1",
+            "allow_promotion_codes": "true",
+            "subscription_data[metadata]": json.dumps(metadata or {}),
+        }
+        
+        if customer_email:
+            data["customer_email"] = customer_email
+        
+        # Add billing cycle metadata
+        data["subscription_data[metadata][billing_cycle]"] = billing_cycle
+        
+        # Success and cancel URLs
+        data["success_url"] = f"{STRIPE_CONFIG['urls']['success']}?session_id={{CHECKOUT_SESSION_ID}}"
+        data["cancel_url"] = f"{STRIPE_CONFIG['urls']['cancel']}"
+        
+        return self._post_form("checkout/sessions", data)
+    
+    def create_customer_portal_session(self, customer_id: str, return_url: str = None) -> Dict:
+        """
+        Create a customer portal session for managing subscription.
+        
+        Args:
+            customer_id: Stripe Customer ID
+            return_url: URL to return to after portal
+        
+        Returns:
+            Dict with portal_url
+        """
+        data = {"customer": customer_id}
+        
+        if return_url:
+            data["return_url"] = return_url
+        
+        return self._post_form("billing_portal/sessions", data)
+    
+    def get_subscription(self, subscription_id: str) -> Dict:
+        """Get subscription details."""
+        return self._get(f"subscriptions/{subscription_id}")
+    
+    def cancel_subscription(self, subscription_id: str, at_period_end: bool = True) -> Dict:
+        """
+        Cancel a subscription.
+        
+        Args:
+            subscription_id: Stripe Subscription ID
+            at_period_end: If True, cancel at end of billing period
+        
+        Returns:
+            Updated subscription object
+        """
+        if at_period_end:
+            data = {"cancel_at_period_end": "true"}
+            return self._post_form(f"subscriptions/{subscription_id}", data)
+        else:
+            return self._delete(f"subscriptions/{subscription_id}")
+    
+    def get_customer(self, customer_id: str) -> Dict:
+        """Get customer details."""
+        return self._get(f"customers/{customer_id}")
+    
+    def get_invoices(self, customer_id: str, limit: int = 10) -> Dict:
+        """Get invoices for a customer."""
+        return self._get(f"invoices?customer={customer_id}&limit={limit}")
+    
+    def _post_form(self, endpoint: str, data: Dict) -> Dict:
+        """Make POST request with form data."""
+        url = f"{self.base_url}/{endpoint}"
+        encoded_data = urllib.parse.urlencode(data)
+        
+        req = urllib.request.Request(
+            url,
+            data=encoded_data.encode('utf-8'),
+            headers=self.headers,
+            method='POST'
+        )
+        
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                return json.loads(response.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            error_body = json.loads(e.read().decode('utf-8'))
+            return {"error": error_body}
+        except Exception as e:
+            return {"error": {"message": str(e)}}
+    
+    def _get(self, endpoint: str) -> Dict:
+        """Make GET request."""
+        url = f"{self.base_url}/{endpoint}"
+        req = urllib.request.Request(url, headers=self.headers, method='GET')
+        
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                return json.loads(response.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            return {"error": json.loads(e.read().decode('utf-8'))}
+        except Exception as e:
+            return {"error": {"message": str(e)}}
+    
+    def _delete(self, endpoint: str) -> Dict:
+        """Make DELETE request."""
+        url = f"{self.base_url}/{endpoint}"
+        req = urllib.request.Request(url, headers=self.headers, method='DELETE')
+        
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                return json.loads(response.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            return {"error": json.loads(e.read().decode('utf-8'))}
+        except Exception as e:
+            return {"error": {"message": str(e)}}
+
+
+# Global Stripe client
+_stripe_client = None
+
+def get_stripe_client() -> Optional[StripeClient]:
+    """Get or create Stripe client instance."""
+    global _stripe_client
+    if _stripe_client is None:
+        if STRIPE_CONFIG["secret_key"] == "sk_test_xxx":
+            return None  # Not configured
+        _stripe_client = StripeClient()
+    return _stripe_client
+
+
+# =============================================================================
+# STRIPE UI COMPONENTS
+# =============================================================================
+
+def render_pricing_table(current_tier: str = "free"):
+    """
+    Render pricing table with subscription options.
+    
+    Args:
+        current_tier: User's current subscription tier
+    """
+    st.subheader("💳 Choose Your Plan")
+    
+    plans = [
+        {
+            "id": "free",
+            "name": "Free",
+            "price": 0,
+            "period": "forever",
+            "features": [
+                "3 content generations/day",
+                "Basic templates",
+                "1 removal request/month",
+                "Email support"
+            ],
+            "color": "#888888",
+            "cta": "Current Plan" if current_tier == "free" else "Downgrade"
+        },
+        {
+            "id": "pro",
+            "name": "Pro",
+            "price": 29,
+            "period": "/month",
+            "features": [
+                "Unlimited content generations",
+                "All templates (20+)",
+                "Unlimited removal requests",
+                "Priority email support",
+                "Advanced analytics",
+                "Custom keywords"
+            ],
+            "color": "#ff0000",
+            "popular": True,
+            "cta": "Current Plan" if current_tier == "pro" else "Upgrade to Pro"
+        },
+        {
+            "id": "business",
+            "name": "Business",
+            "price": 79,
+            "period": "/month",
+            "features": [
+                "Everything in Pro",
+                "API access",
+                "White-label option",
+                "Phone support",
+                "Custom integrations",
+                "Dedicated account manager"
+            ],
+            "color": "#6633ff",
+            "cta": "Current Plan" if current_tier == "business" else "Upgrade to Business"
+        }
+    ]
+    
+    # Render as columns
+    cols = st.columns(3)
+    
+    for i, plan in enumerate(plans):
+        with cols[i]:
+            with st.container():
+                # Header
+                if plan.get("popular"):
+                    st.markdown(f"""
+                    <div style="background: {plan['color']}; color: white; padding: 8px 16px; 
+                                border-radius: 8px 8px 0 0; text-align: center; font-weight: bold;">
+                        ⭐ MOST POPULAR
+                    </div>
+                    """, unsafe_allow_html=True)
+                
+                st.markdown(f"""
+                <div style="background: #1a1a2e; border: 2px solid {plan['color']}; 
+                            border-radius: {('0 0 12px 12px' if plan.get('popular') else '12px')}; 
+                            padding: 20px; text-align: center; height: 100%;">
+                    <h2 style="color: {plan['color']}; margin: 0;">{plan['name']}</h2>
+                    <div style="font-size: 36px; font-weight: bold; color: white; margin: 20px 0;">
+                        ${plan['price']}<span style="font-size: 16px; color: #888;">{plan['period']}</span>
+                    </div>
+                </div>
+                """, unsafe_allow_html=True)
+                
+                # Features
+                st.markdown(f"**Features:**")
+                for feature in plan['features']:
+                    st.markdown(f"✓ {feature}")
+                
+                st.markdown("")  # Spacing
+                
+                # CTA Button
+                if plan['id'] == "free":
+                    if current_tier != "free":
+                        if st.button(plan['cta'], key=f"plan_{plan['id']}", use_container_width=True):
+                            st.warning("Contact support to downgrade your plan.")
+                    else:
+                        st.button(plan['cta'], key=f"plan_{plan['id']}", disabled=True, use_container_width=True)
+                else:
+                    if current_tier == plan['id']:
+                        if st.button("Manage Plan", key=f"manage_{plan['id']}", use_container_width=True):
+                            st.session_state.show_portal = True
+                    else:
+                        if st.button(plan['cta'], key=f"plan_{plan['id']}", type="primary", use_container_width=True):
+                            st.session_state.checkout_plan = plan['id']
+                            st.session_state.show_checkout = True
+
+
+def render_checkout_ui(plan: str, billing_cycle: str = "monthly"):
+    """
+    Render Stripe checkout UI.
+    
+    Args:
+        plan: 'pro' or 'business'
+        billing_cycle: 'monthly' or 'yearly'
+    """
+    client = get_stripe_client()
+    
+    if client is None:
+        st.warning("⚠️ Stripe is not configured. Please add your Stripe API keys.")
+        
+        st.markdown("""
+        **To enable payments:**
+        1. Create a Stripe account at https://dashboard.stripe.com
+        2. Get your API keys from Developers → API keys
+        3. Create products and prices in Stripe Dashboard
+        4. Update `stripe_integration.py` with your credentials
+        """)
+        return
+    
+    # Get price ID
+    price_id = STRIPE_CONFIG["prices"].get(plan, {}).get(billing_cycle)
+    
+    if not price_id:
+        st.error(f"Price not configured for {plan} {billing_cycle}")
+        return
+    
+    # Get user email from session
+    user_email = st.session_state.get('user', {}).get('email', '')
+    
+    # Show billing toggle
+    col_month, col_year = st.columns(2)
+    with col_month:
+        monthly_selected = billing_cycle == "monthly"
+        st.checkbox("Monthly billing", value=monthly_selected, key="billing_monthly", disabled=True)
+    with col_year:
+        yearly_selected = billing_cycle == "yearly"
+        st.checkbox("Yearly billing (Save 17%)", value=yearly_selected, key="billing_yearly", disabled=True)
+    
+    st.info("💡 Yearly billing saves 17% - pay $390/year instead of $468/year")
+    
+    # Create checkout session
+    if st.button("Continue to Payment", type="primary", use_container_width=True):
+        with st.spinner("Preparing checkout..."):
+            metadata = {
+                "user_id": st.session_state.get('user_id', ''),
+                "plan": plan,
+                "billing_cycle": billing_cycle
+            }
+            
+            result = client.create_checkout_session(
+                price_id=price_id,
+                customer_email=user_email,
+                metadata=metadata,
+                billing_cycle=billing_cycle
+            )
+        
+        if "error" in result:
+            st.error(f"Checkout error: {result['error'].get('message', 'Unknown error')}")
+        else:
+            # Redirect to Stripe Checkout
+            checkout_url = result.get("url")
+            st.markdown(f"""
+            <meta http-equiv="refresh" content="0;url='{checkout_url}'">
+            <p>Redirecting to Stripe Checkout... <a href="{checkout_url}">Click here if not redirected</a></p>
+            """, unsafe_allow_html=True)
+
+
+def render_customer_portal():
+    """Render customer portal for managing subscription."""
+    client = get_stripe_client()
+    
+    if client is None:
+        st.warning("Stripe not configured.")
+        return
+    
+    # Get customer ID from user metadata
+    user = st.session_state.get('user', {})
+    customer_id = user.get('stripe_customer_id')
+    
+    if not customer_id:
+        st.info("No active subscription found.")
+        return
+    
+    if st.button("Manage Subscription", type="primary", use_container_width=True):
+        with st.spinner("Opening customer portal..."):
+            result = client.create_customer_portal_session(
+                customer_id=customer_id,
+                return_url="https://fixmynameonline.com/account"
+            )
+        
+        if "error" in result:
+            st.error(f"Portal error: {result['error'].get('message', 'Unknown error')}")
+        else:
+            portal_url = result.get("url")
+            st.markdown(f"""
+            <meta http-equiv="refresh" content="0;url='{portal_url}'">
+            <p>Opening customer portal... <a href="{portal_url}">Click here if not redirected</a></p>
+            """, unsafe_allow_html=True)
+
+
+def render_billing_history():
+    """Render billing history for user."""
+    client = get_stripe_client()
+    
+    if client is None:
+        return
+    
+    user = st.session_state.get('user', {})
+    customer_id = user.get('stripe_customer_id')
+    
+    if not customer_id:
+        return
+    
+    st.subheader("📜 Billing History")
+    
+    with st.spinner("Loading invoices..."):
+        result = client.get_invoices(customer_id)
+    
+    if "error" in result:
+        st.error("Failed to load invoices")
+        return
+    
+    invoices = result.get("data", [])
+    
+    if not invoices:
+        st.info("No invoices yet.")
+        return
+    
+    for invoice in invoices:
+        with st.container():
+            col_inv1, col_inv2, col_inv3 = st.columns([3, 1, 1])
+            
+            with col_inv1:
+                date = datetime.fromtimestamp(invoice.get('created', 0)).strftime("%B %d, %Y")
+                st.markdown(f"**Invoice #{invoice.get('id', '')[:8]}**")
+                st.caption(date)
+            
+            with col_inv2:
+                amount = invoice.get('amount_paid', 0) / 100
+                st.write(f"${amount:.2f}")
+            
+            with col_inv3:
+                invoice_pdf = invoice.get('invoice_pdf')
+                if invoice_pdf:
+                    st.markdown(f"[PDF]({invoice_pdf})")
+            
+            st.divider()
+
+
+# =============================================================================
+# WEBHOOK HANDLER
+# =============================================================================
+
+def handle_stripe_webhook(payload: bytes, signature: str) -> Dict:
+    """
+    Process Stripe webhook events.
+    
+    This should be called from your webhook endpoint.
+    
+    Events handled:
+    - checkout.session.completed
+    - customer.subscription.created
+    - customer.subscription.updated
+    - customer.subscription.deleted
+    - invoice.paid
+    - invoice.payment_failed
+    """
+    import stripe
+    import hashlib
+    import hmac
+    
+    secret_key = STRIPE_CONFIG["secret_key"]
+    webhook_secret = STRIPE_CONFIG["webhook_secret"]
+    
+    if secret_key == "sk_test_xxx":
+        return {"error": "Stripe not configured"}
+    
+    # Verify webhook signature
+    try:
+        event = stripe.Webhook.construct_event(
+            payload, signature, webhook_secret
+        )
+    except ValueError:
+        return {"error": "Invalid payload"}
+    except stripe.error.SignatureVerificationError:
+        return {"error": "Invalid signature"}
+    
+    event_type = event.get('type')
+    data = event.get('data', {}).get('object', {})
+    
+    result = {"handled": True, "type": event_type}
+    
+    # Handle different event types
+    if event_type == 'checkout.session.completed':
+        result.update(handle_checkout_completed(data))
+    
+    elif event_type == 'customer.subscription.created':
+        result.update(handle_subscription_created(data))
+    
+    elif event_type == 'customer.subscription.updated':
+        result.update(handle_subscription_updated(data))
+    
+    elif event_type == 'customer.subscription.deleted':
+        result.update(handle_subscription_deleted(data))
+    
+    elif event_type == 'invoice.paid':
+        result.update(handle_invoice_paid(data))
+    
+    elif event_type == 'invoice.payment_failed':
+        result.update(handle_payment_failed(data))
+    
+    else:
+        result["handled"] = False
+    
+    return result
+
+
+def handle_checkout_completed(session: Dict) -> Dict:
+    """Handle successful checkout."""
+    customer_id = session.get('customer')
+    subscription_id = session.get('subscription')
+    metadata = session.get('metadata', {})
+    
+    # Update user in database with Stripe customer ID
+    # user_id = metadata.get('user_id')
+    # plan = metadata.get('plan')
+    
+    return {
+        "action": "checkout_completed",
+        "customer_id": customer_id,
+        "subscription_id": subscription_id,
+        "plan": metadata.get('plan')
+    }
+
+
+def handle_subscription_created(subscription: Dict) -> Dict:
+    """Handle new subscription."""
+    customer_id = subscription.get('customer')
+    subscription_id = subscription.get('id')
+    status = subscription.get('status')
+    items = subscription.get('items', {}).get('data', [])
+    
+    price_id = items[0].get('price', {}).get('id') if items else None
+    
+    # Determine tier from price
+    tier = "free"
+    prices = STRIPE_CONFIG.get("prices", {})
+    
+    for plan_name, plan_prices in prices.items():
+        if isinstance(plan_prices, dict):
+            if price_id in plan_prices.values():
+                tier = plan_name
+                break
+    
+    # Update user in database
+    # update_user_subscription(user_id, subscription_id, tier, status)
+    
+    return {
+        "action": "subscription_created",
+        "subscription_id": subscription_id,
+        "customer_id": customer_id,
+        "tier": tier,
+        "status": status
+    }
+
+
+def handle_subscription_updated(subscription: Dict) -> Dict:
+    """Handle subscription update (plan change, etc)."""
+    return handle_subscription_created(subscription)
+
+
+def handle_subscription_deleted(subscription: Dict) -> Dict:
+    """Handle subscription cancellation."""
+    subscription_id = subscription.get('id')
+    
+    # Update user in database - downgrade to free
+    # update_user_subscription(user_id, None, 'free', 'canceled')
+    
+    return {
+        "action": "subscription_deleted",
+        "subscription_id": subscription_id
+    }
+
+
+def handle_invoice_paid(invoice: Dict) -> Dict:
+    """Handle successful payment."""
+    customer_id = invoice.get('customer')
+    subscription_id = invoice.get('subscription')
+    amount_paid = invoice.get('amount_paid', 0) / 100
+    
+    return {
+        "action": "invoice_paid",
+        "customer_id": customer_id,
+        "subscription_id": subscription_id,
+        "amount": amount_paid
+    }
+
+
+def handle_payment_failed(invoice: Dict) -> Dict:
+    """Handle failed payment."""
+    customer_id = invoice.get('customer')
+    subscription_id = invoice.get('subscription')
+    
+    # Send notification email to user
+    # notify_payment_failed(customer_id)
+    
+    return {
+        "action": "payment_failed",
+        "customer_id": customer_id,
+        "subscription_id": subscription_id
+    }
+
+
+# =============================================================================
+# USAGE TRACKING
+# =============================================================================
+
+def check_daily_usage() -> bool:
+    """
+    Check if user has exceeded daily content generation limit.
+    Returns True if limit exceeded.
+    """
+    # Free users: 3 per day
+    tier = st.session_state.get('user_tier', 'free')
+    
+    if tier in ['pro', 'business']:
+        return False  # Unlimited
+    
+    # Check daily count
+    from storage import get_settings
+    settings = get_settings()
+    last_reset = settings.get('daily_reset_date', '')
+    today = datetime.now().strftime('%Y-%m-%d')
+    
+    if last_reset != today:
+        # Reset daily counter
+        update_settings({'daily_generations': 0, 'daily_reset_date': today})
+        return False
+    
+    daily_count = settings.get('daily_generations', 0)
+    return daily_count >= 3
+
+
+def increment_usage():
+    """Increment content generation counter."""
+    from storage import get_settings, update_settings
+    settings = get_settings()
+    current = settings.get('daily_generations', 0)
+    update_settings({'daily_generations': current + 1})

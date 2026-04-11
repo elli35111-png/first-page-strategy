@@ -1,0 +1,732 @@
+"""
+FixMyNameOnline - Authentication & Subscription System
+Uses Supabase for auth + Stripe for payments
+
+SETUP REQUIRED:
+1. Create account at https://supabase.com
+2. Create new project
+3. Get your Project URL and anon key from Settings → API
+4. Set up Stripe account at https://stripe.com
+5. Get your Stripe publishable key and webhook secret
+
+FILL IN YOUR CREDENTIALS BELOW:
+"""
+
+import streamlit as st
+import hashlib
+import hmac
+import json
+import time
+import urllib.request
+import urllib.error
+from datetime import datetime, timedelta
+from typing import Optional, Dict, Any
+import uuid
+
+# =============================================================================
+# CONFIGURATION - FILL IN YOUR CREDENTIALS
+# =============================================================================
+
+SUPABASE_URL = "https://nrpaohfxmfgdppldcvyu.supabase.co"  # From Supabase Settings → API
+SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ycGFvaGZ4bWZnZHBwbGRjdnl1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0MzYzMzUsImV4cCI6MjA5MTAxMjMzNX0.XSOp0Z9FzYVLW5NsAvD8S2CfQ--CIruVoEIEkUc4eY0"  # From Supabase Settings → API
+STRIPE_PUBLISHABLE_KEY = "pk_test_YOUR_KEY"  # From Stripe Dashboard
+STRIPE_SECRET_KEY = "sk_test_YOUR_KEY"  # From Stripe Dashboard
+STRIPE_WEBHOOK_SECRET = "whsec_YOUR_WEBHOOK_SECRET"  # Set up later in Stripe Webhooks
+STRIPE_PRICE_IDS = {
+    "free": None,  # No subscription
+    "pro": "price_1TJ5veBfFsZbUSgXWQ65LqJc",  # $39/month Pro plan
+    "business": "price_1TJ5zLBfFsZbUSgXyi9MbhGd",  # $89/month Business plan
+    "premium": "price_1TJ7I2BfFsZbUSgXqROL85SY",  # $149/month Premium plan
+    "business_premium": "price_1TJ7RDBfFsZbUSgXeyaG0XyZ"  # $199/month Business Premium plan
+}
+
+# =============================================================================
+# SUPABASE CLIENT
+# =============================================================================
+
+class SupabaseClient:
+    def __init__(self, url: str, anon_key: str):
+        self.url = url
+        self.anon_key = anon_key
+        self.headers = {
+            "apikey": anon_key,
+            "Authorization": f"Bearer {anon_key}",
+            "Content-Type": "application/json"
+        }
+    
+    def sign_up(self, email: str, password: str, metadata: Dict = None) -> Dict:
+        """Create new user account."""
+        data = {
+            "email": email,
+            "password": password,
+        }
+        if metadata:
+            data["options"] = {"data": metadata}
+        
+        return self._post("/auth/v1/signup", data)
+    
+    def sign_in(self, email: str, password: str) -> Dict:
+        """Sign in existing user."""
+        data = {
+            "email": email,
+            "password": password
+        }
+        return self._post("/auth/v1/token?grant_type=password", data)
+    
+    def sign_out(self) -> Dict:
+        """Sign out current user."""
+        return self._post("/auth/v1/logout", {})
+    
+    def get_user(self, access_token: str) -> Dict:
+        """Get current user info."""
+        headers = {**self.headers, "Authorization": f"Bearer {access_token}"}
+        return self._get("/auth/v1/user", headers=headers)
+    
+    def reset_password(self, email: str) -> Dict:
+        """Send password reset email."""
+        data = {"email": email}
+        return self._post("/auth/v1/recover", data)
+    
+    def update_user(self, access_token: str, metadata: Dict) -> Dict:
+        """Update user metadata."""
+        headers = {**self.headers, "Authorization": f"Bearer {access_token}"}
+        return self._put("/auth/v1/user", metadata, headers=headers)
+    
+    def _post(self, endpoint: str, data: Dict, headers: Dict = None) -> Dict:
+        """Make POST request."""
+        if headers is None:
+            headers = self.headers
+        
+        url = f"{self.url}{endpoint}"
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(data).encode('utf-8'),
+            headers=headers,
+            method='POST'
+        )
+        
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                return json.loads(response.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            error_body = e.read().decode('utf-8')
+            return {"error": {"message": error_body, "code": e.code}}
+        except Exception as e:
+            return {"error": {"message": str(e), "code": 500}}
+    
+    def _get(self, endpoint: str, headers: Dict = None) -> Dict:
+        """Make GET request."""
+        if headers is None:
+            headers = self.headers
+        
+        url = f"{self.url}{endpoint}"
+        req = urllib.request.Request(url, headers=headers, method='GET')
+        
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                return json.loads(response.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            return {"error": {"message": e.read().decode('utf-8'), "code": e.code}}
+        except Exception as e:
+            return {"error": {"message": str(e), "code": 500}}
+    
+    def _put(self, endpoint: str, data: Dict, headers: Dict = None) -> Dict:
+        """Make PUT request."""
+        if headers is None:
+            headers = self.headers
+        
+        url = f"{self.url}{endpoint}"
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(data).encode('utf-8'),
+            headers=headers,
+            method='PUT'
+        )
+        
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                return json.loads(response.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            return {"error": {"message": e.read().decode('utf-8'), "code": e.code}}
+        except Exception as e:
+            return {"error": {"message": str(e), "code": 500}}
+
+
+# =============================================================================
+# SESSION MANAGEMENT (Streamlit)
+# =============================================================================
+
+def init_auth():
+    """Initialize authentication state."""
+    if 'auth_token' not in st.session_state:
+        st.session_state.auth_token = None
+    if 'user' not in st.session_state:
+        st.session_state.user = None
+    if 'user_id' not in st.session_state:
+        st.session_state.user_id = None
+
+
+def get_supabase_client() -> Optional[SupabaseClient]:
+    """Get Supabase client instance."""
+    if SUPABASE_URL == "https://your-project.supabase.co":
+        return None  # Not configured yet
+    return SupabaseClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+
+def is_authenticated() -> bool:
+    """Check if user is logged in."""
+    return st.session_state.get('auth_token') is not None
+
+
+def get_user_tier() -> str:
+    """Get user's subscription tier."""
+    if not is_authenticated():
+        return "anonymous"
+    
+    user = st.session_state.get('user', {})
+    return user.get('tier', 'free')
+
+
+# =============================================================================
+# AUTH UI COMPONENTS
+# =============================================================================
+
+def render_login_form():
+    """Render the login/signup form."""
+    st.subheader("🔐 Account")
+    
+    tab_login, tab_signup = st.tabs(["Sign In", "Sign Up"])
+    
+    with tab_login:
+        with st.form("login_form_sidebar"):
+            email = st.text_input("Email", placeholder="you@example.com", key="sidebar_email")
+            password = st.text_input("Password", type="password", key="sidebar_password")
+            
+            col1, col2 = st.columns([1, 1])
+            with col1:
+                login_btn = st.form_submit_button("Sign In", type="primary", use_container_width=True)
+            with col2:
+                forgot_btn = st.form_submit_button("Forgot Password?", use_container_width=True)
+            
+            if login_btn:
+                handle_login(email, password)
+            
+            if forgot_btn and email:
+                handle_forgot_password(email)
+    
+    with tab_signup:
+        with st.form("signup_form_sidebar"):
+            email = st.text_input("Email", placeholder="you@example.com", key="signup_email_sidebar")
+            password = st.text_input("Password", type="password", help="Min 8 characters")
+            confirm_password = st.text_input("Confirm Password", type="password")
+            
+            st.markdown("**Select Your Plan:**")
+            plan = st.radio(
+                "Plan",
+                options=[("free", "Free - $0/month", "3 content generations/day, basic templates"),
+                        ("pro", "Pro - $39/month", "Unlimited generations, auto-publish, email digest"),
+                        ("business", "Business - $89/month", "Pro + API access, white-label"),
+                        ("premium", "Premium - $149/month", "Business + Medium & Substack manual posting"),
+                        ("business_premium", "Business Premium - $199/month", "Full managed service, we post everything")],
+                format_func=lambda x: x[1],
+                label_visibility="collapsed"
+            )
+            
+            signup_btn = st.form_submit_button("Create Account", type="primary", use_container_width=True)
+            
+            if signup_btn:
+                if password != confirm_password:
+                    st.error("Passwords don't match!")
+                elif len(password) < 8:
+                    st.error("Password must be at least 8 characters")
+                else:
+                    handle_signup(email, password, plan[0])
+
+
+def handle_login(email: str, password: str):
+    """Handle user login."""
+    client = get_supabase_client()
+    
+    if client is None:
+        st.error("Supabase not configured. Please set up your credentials.")
+        return
+    
+    with st.spinner("Signing in..."):
+        result = client.sign_in(email, password)
+    
+    if "error" in result:
+        st.error(f"Login failed: {result['error'].get('message', 'Unknown error')}")
+    else:
+        st.session_state.auth_token = result.get("access_token")
+        st.session_state.user = result.get("user")
+        st.session_state.user_id = result.get("user", {}).get("id")
+        
+        # Fetch full user metadata including tier
+        user_metadata = result.get("user", {}).get("user_metadata", {})
+        st.session_state.user_tier = user_metadata.get("tier", "free")
+        
+        st.success("✅ Signed in successfully!")
+        st.rerun()
+
+
+def handle_signup(email: str, password: str, tier: str):
+    """Handle new user registration."""
+    client = get_supabase_client()
+    
+    if client is None:
+        st.error("Supabase not configured. Please set up your credentials.")
+        return
+    
+    with st.spinner("Creating account..."):
+        metadata = {
+            "tier": tier,
+            "signup_date": datetime.now().isoformat()
+        }
+        result = client.sign_up(email, password, metadata)
+    
+    if "error" in result:
+        st.error(f"Sign up failed: {result['error'].get('message', 'Unknown error')}")
+    else:
+        st.success("✅ Account created! Please check your email to confirm your address.")
+        if tier != "free":
+            st.info("💳 You'll be redirected to Stripe to set up your subscription.")
+
+
+def handle_forgot_password(email: str):
+    """Handle password reset request."""
+    client = get_supabase_client()
+    
+    if client is None:
+        st.error("Supabase not configured.")
+        return
+    
+    result = client.reset_password(email)
+    
+    if "error" in result:
+        st.error(f"Reset failed: {result['error'].get('message', 'Unknown error')}")
+    else:
+        st.success("✅ Password reset email sent! Check your inbox.")
+
+
+def handle_logout():
+    """Handle user logout."""
+    client = get_supabase_client()
+    
+    if client and st.session_state.get('auth_token'):
+        client.sign_out()
+    
+    st.session_state.auth_token = None
+    st.session_state.user = None
+    st.session_state.user_id = None
+    st.session_state.user_tier = None
+    
+    st.success("Signed out successfully!")
+    st.rerun()
+
+
+def render_user_menu():
+    """Render user account menu."""
+    if is_authenticated():
+        user = st.session_state.get('user', {})
+        email = user.get('email', 'Unknown')
+        tier = st.session_state.get('user_tier', 'free')
+        
+        col1, col2 = st.columns([3, 1])
+        with col1:
+            st.markdown(f"**{email}**")
+            st.caption(f"Plan: {tier.upper()}")
+        
+        with col2:
+            if st.button("Sign Out", use_container_width=True):
+                handle_logout()
+        
+        st.divider()
+        
+        # Subscription management
+        st.subheader("💳 Subscription")
+        
+        if tier == "free":
+            st.info("You're on the FREE plan")
+            if st.button("Upgrade to Pro ($39/mo)"):
+                st.info("Stripe checkout coming soon!")
+        elif tier == "pro":
+            st.success("You're on PRO plan")
+            if st.button("Upgrade to Business ($89/mo)"):
+                st.info("Stripe checkout coming soon!")
+        elif tier == "business":
+            st.success("You're on BUSINESS plan")
+        
+        st.divider()
+    else:
+        render_login_form()
+
+
+# =============================================================================
+# USER DASHBOARD
+# =============================================================================
+
+def render_user_dashboard():
+    """Render user dashboard showing their data."""
+    if not is_authenticated():
+        st.warning("Please sign in to view your dashboard. Use the Sign In form in the sidebar.")
+        return
+    
+    user = st.session_state.get('user', {})
+    email = user.get('email', 'Unknown')
+    tier = st.session_state.get('user_tier', 'free')
+    
+    st.subheader(f"📊 Dashboard - {email}")
+    
+    # Quick stats
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        st.metric("Plan", tier.upper())
+    with col2:
+        st.metric("Content Generated", "0")
+    with col3:
+        st.metric("Removal Requests", "0")
+    with col4:
+        st.metric("Days Active", "0")
+    
+    st.divider()
+    
+    # Subscription details
+    st.subheader("💳 Subscription Details")
+    
+    sub_col1, sub_col2 = st.columns([1, 1])
+    with sub_col1:
+        st.markdown("**Current Plan**")
+        st.write(f"📦 {tier.upper()}")
+        
+        if tier == "free":
+            st.write("• 3 content generations/day")
+            st.write("• Basic templates")
+        elif tier == "pro":
+            st.write("• Unlimited generations")
+            st.write("• All templates")
+            st.write("• Priority support")
+        elif tier == "business":
+            st.write("• Everything in Pro")
+            st.write("• API access")
+            st.write("• White-label")
+    
+    with sub_col2:
+        st.markdown("**Usage This Month**")
+        st.write("📝 Content: 0/∞")
+        st.write("🔔 Alerts: 0/∞")
+    
+    st.divider()
+    
+    # Account settings
+    st.subheader("⚙️ Account Settings")
+    
+    with st.expander("Update Profile"):
+        full_name = st.text_input("Full Name", value=user.get('metadata', {}).get('full_name', ''))
+        if st.button("Save Profile"):
+            st.success("Profile updated!")
+    
+    with st.expander("Change Password"):
+        current_pass = st.text_input("Current Password", type="password")
+        new_pass = st.text_input("New Password", type="password")
+        confirm_pass = st.text_input("Confirm New Password", type="password")
+        if st.button("Change Password"):
+            if new_pass != confirm_pass:
+                st.error("Passwords don't match!")
+            elif len(new_pass) < 8:
+                st.error("Password must be at least 8 characters")
+            else:
+                st.success("Password changed!")
+    
+    st.divider()
+    
+    # Billing history
+    st.subheader("📜 Billing History")
+    
+    if tier == "free":
+        st.info("No billing history yet. Upgrade to see your invoices here.")
+    else:
+        st.write("Feature coming soon - connect Stripe for billing history.")
+
+
+# =============================================================================
+# ADMIN PANEL
+# =============================================================================
+
+def render_admin_panel():
+    """Render admin panel for managing users (owner only)."""
+    
+    # Simple admin check - in production, use proper role-based access
+    admin_emails = ["Elli35111@gmail.com"]  # Add admin emails here
+    
+    if not is_authenticated():
+        st.warning("Please sign in to access admin panel.")
+        return
+    
+    user_email = st.session_state.get('user', {}).get('email', '')
+    
+    if user_email not in admin_emails:
+        st.error("Access denied. Admin only.")
+        return
+    
+    st.subheader("🔧 Admin Panel")
+    
+    tab_users, tab_revenue, tab_settings = st.tabs(["Users", "Revenue", "System"])
+    
+    with tab_users:
+        st.subheader("👥 User Management")
+        
+        # Mock user data - in production, fetch from Supabase
+        st.info("Connect Supabase to load real user data.")
+        
+        users_data = [
+            {"email": "user1@example.com", "tier": "free", "joined": "2026-01-15", "status": "active"},
+            {"email": "user2@example.com", "tier": "pro", "joined": "2026-02-20", "status": "active"},
+            {"email": "user3@example.com", "tier": "business", "joined": "2026-03-10", "status": "active"},
+        ]
+        
+        for user in users_data:
+            with st.container():
+                col_u1, col_u2, col_u3, col_u4 = st.columns([3, 1, 1, 1])
+                with col_u1:
+                    st.write(f"**{user['email']}**")
+                with col_u2:
+                    st.write(user['tier'].upper())
+                with col_u3:
+                    st.write(user['joined'])
+                with col_u4:
+                    st.button("View", key=f"user_{user['email']}", use_container_width=True)
+                st.divider()
+        
+        st.metric("Total Users", len(users_data))
+        st.metric("Free Users", len([u for u in users_data if u['tier'] == 'free']))
+        st.metric("Pro Users", len([u for u in users_data if u['tier'] == 'pro']))
+        st.metric("Business Users", len([u for u in users_data if u['tier'] == 'business']))
+    
+    with tab_revenue:
+        st.subheader("💰 Revenue Overview")
+        
+        col_r1, col_r2, col_r3, col_r4 = st.columns(4)
+        
+        with col_r1:
+            st.metric("MRR", "$0")
+        with col_r2:
+            st.metric("ARR", "$0")
+        with col_r3:
+            st.metric("Active Subs", "0")
+        with col_r4:
+            st.metric("Churn Rate", "0%")
+        
+        st.divider()
+        
+        # Ad revenue
+        st.subheader("📢 Ad Revenue")
+        
+        import ads
+        stats = ads.load_ad_stats()
+        total_impressions = stats.get("impressions", {}).get("total", 0)
+        total_clicks = stats.get("clicks", {}).get("total", 0)
+        
+        col_a1, col_a2, col_a3 = st.columns(3)
+        with col_a1:
+            st.metric("Ad Impressions", f"{total_impressions:,}")
+        with col_a2:
+            st.metric("Ad Clicks", f"{total_clicks:,}")
+        with col_a3:
+            ctr = (total_clicks / total_impressions * 100) if total_impressions > 0 else 0
+            estimated = (total_impressions / 1000) * 2.00  # $2 RPM estimate
+            st.metric("Est. Ad Revenue", f"${estimated:.2f}")
+        
+        st.divider()
+        
+        # Revenue by plan
+        st.subheader("📊 Revenue by Plan")
+        st.write("Connect Stripe to see real revenue data.")
+    
+    with tab_settings:
+        st.subheader("⚙️ System Settings")
+        
+        st.markdown("**Supabase Connection**")
+        if SUPABASE_URL == "https://your-project.supabase.co":
+            st.warning("⚠️ Not configured - update auth_system.py with your credentials")
+        else:
+            st.success(f"✅ Connected to {SUPABASE_URL}")
+        
+        st.markdown("**Stripe Connection**")
+        if STRIPE_PUBLISHABLE_KEY == "pk_test_xxx":
+            st.warning("⚠️ Not configured - update auth_system.py with your Stripe keys")
+        else:
+            st.success("✅ Stripe connected")
+        
+        st.divider()
+        
+        st.subheader("🔑 API Credentials")
+        st.caption("Update in auth_system.py")
+        
+        if st.button("Open auth_system.py"):
+            st.info("File location: /Users/ellicakar/fix_my_name_online/auth_system.py")
+
+
+# =============================================================================
+# STRIPE WEBHOOK HANDLER
+# =============================================================================
+
+def handle_stripe_webhook(payload: bytes, signature: str) -> Dict:
+    """
+    Handle Stripe webhook events.
+    Called by your backend when Stripe sends webhook notifications.
+    
+    Events to handle:
+    - customer.subscription.created
+    - customer.subscription.updated
+    - customer.subscription.deleted
+    - invoice.paid
+    - invoice.payment_failed
+    """
+    import stripe
+    
+    if STRIPE_WEBHOOK_SECRET == "***" or not STRIPE_WEBHOOK_SECRET:
+        return {"error": "Stripe not configured"}
+    
+    stripe.api_key = STRIPE_PUBLISHABLE_KEY  # Use secret key in production
+    
+    try:
+        event = stripe.Webhook.construct_event(
+            payload, signature, STRIPE_WEBHOOK_SECRET
+        )
+        
+        if event['type'] == 'customer.subscription.created':
+            # New subscription - upgrade user to paid tier
+            subscription = event['data']['object']
+            customer_id = subscription['customer']
+            price_id = subscription['items']['data'][0]['price']['id']
+            
+            # Determine tier from price_id
+            tier = "free"
+            for name, price in STRIPE_PRICE_IDS.items():
+                if price == price_id:
+                    tier = name
+                    break
+            
+            # Update user in Supabase
+            # user = get_user_by_stripe_customer(customer_id)
+            # update_user_tier(user['id'], tier)
+            
+            return {"success": True, "action": "subscription_created", "tier": tier}
+        
+        elif event['type'] == 'customer.subscription.deleted':
+            # Subscription cancelled - downgrade to free
+            subscription = event['data']['object']
+            # update_user_tier(user['id'], 'free')
+            return {"success": True, "action": "subscription_deleted"}
+        
+        elif event['type'] == 'invoice.paid':
+            # Payment successful - extend subscription
+            return {"success": True, "action": "invoice_paid"}
+        
+        elif event['type'] == 'invoice.payment_failed':
+            # Payment failed - notify user
+            return {"success": True, "action": "payment_failed"}
+        
+        return {"success": True, "action": "unknown_event"}
+    
+    except Exception as e:
+        return {"error": str(e)}
+
+
+# =============================================================================
+# FEATURE FLAGS (per tier)
+# =============================================================================
+
+FEATURES = {
+    "free": {
+        "content_generations_per_day": 3,
+        "templates": ["basic"],
+        "removal_requests": 1,
+        "alerts": 1,
+        "api_access": False,
+        "white_label": False,
+        "priority_support": False,
+    },
+    "pro": {
+        "content_generations_per_day": -1,  # Unlimited
+        "templates": ["basic", "professional", "creative", "all"],
+        "removal_requests": -1,  # Unlimited
+        "alerts": -1,  # Unlimited
+        "api_access": False,
+        "white_label": False,
+        "priority_support": True,
+    },
+    "business": {
+        "content_generations_per_day": -1,
+        "templates": ["basic", "professional", "creative", "all"],
+        "removal_requests": -1,
+        "alerts": -1,
+        "api_access": True,
+        "white_label": True,
+        "priority_support": True,
+    },
+    "premium": {
+        "content_generations_per_day": -1,
+        "templates": ["basic", "professional", "creative", "all"],
+        "removal_requests": -1,
+        "alerts": -1,
+        "api_access": True,
+        "white_label": True,
+        "priority_support": True,
+        "manual_medium_posting": True,
+        "manual_substack_posting": True,
+        "extra_content_pieces": 20,
+    },
+    "business_premium": {
+        "content_generations_per_day": -1,
+        "templates": ["basic", "professional", "creative", "all"],
+        "removal_requests": -1,
+        "alerts": -1,
+        "api_access": True,
+        "white_label": True,
+        "priority_support": True,
+        "manual_medium_posting": True,
+        "manual_substack_posting": True,
+        "extra_content_pieces": 30,
+        "full_managed_service": True,
+        "account_manager": True,
+    }
+}
+
+def has_feature(feature: str) -> bool:
+    """Check if current user has access to a feature."""
+    tier = get_user_tier()
+    if tier == "anonymous":
+        return False
+    
+    features = FEATURES.get(tier, FEATURES["free"])
+    return features.get(feature, False)
+
+
+def check_feature_limit(feature: str) -> bool:
+    """
+    Check if user has exceeded a feature limit.
+    Returns True if action is allowed, False if limit exceeded.
+    """
+    tier = get_user_tier()
+    if tier == "anonymous":
+        return False
+    
+    features = FEATURES.get(tier, FEATURES["free"])
+    limit = features.get(feature, 0)
+    
+    if limit == -1:  # Unlimited
+        return True
+    
+    # Check current usage from session/storage
+    usage_key = f"{feature}_usage"
+    current_usage = st.session_state.get(usage_key, 0)
+    
+    return current_usage < limit
+
+
+def increment_feature_usage(feature: str):
+    """Increment usage counter for a feature."""
+    usage_key = f"{feature}_usage"
+    st.session_state[usage_key] = st.session_state.get(usage_key, 0) + 1

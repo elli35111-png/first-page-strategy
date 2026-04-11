@@ -1,0 +1,24 @@
+{
+  "id": "1caf053f57c0",
+  "name": "Projectile Motion",
+  "category": "general",
+  "summary": "\"\"\"\nManim Template: Physics - Projectile Motion",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "self",
+    "color",
+    "theta",
+    "text",
+    "title",
+    "ground",
+    "ball",
+    "down",
+    "left",
+    "right"
+  ],
+  "created_at": "2026-04-08T22:22:40.799524",
+  "updated_at": "2026-04-08T22:22:40.799524"
+}

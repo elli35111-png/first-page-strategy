@@ -1,0 +1,803 @@
+"""
+Ad Management System for FixMyNameOnline
+Supports: Google AdSense, Amazon Associates, Affiliate Links, Direct Ads, Sponsored Content
+"""
+
+import streamlit as st
+import json
+import os
+import random
+from datetime import datetime, timedelta
+from typing import Dict, List, Optional
+
+# =============================================================================
+# AD NETWORKS & CONFIGURATION
+# =============================================================================
+
+AD_NETWORKS = {
+    "google_adsense": {
+        "enabled": True,
+        "publisher_id": "ca-pub-XXXXXXXXXX",  # Replace with your AdSense Publisher ID
+        "ad_slot_header": "1234567890",  # Replace with your Ad Slot IDs
+        "ad_slot_sidebar": "1234567891",
+        "ad_slot_footer": "1234567892",
+    },
+    "amazon_associates": {
+        "enabled": False,
+        "tracking_id": "your-associate-id",  # Replace with Amazon Associates ID
+    },
+    "affiliate_links": {
+        "enabled": True,
+        "links": [
+            {
+                "id": "semrush",
+                "name": "SEMrush - SEO Tools",
+                "url": "https://semrush.sjv.io/XXXXX",  # Replace with your affiliate link
+                "commission": "15%",
+                "description": "SEO & content marketing tools"
+            },
+            {
+                "id": "canva",
+                "name": "Canva Pro",
+                "url": "https://partner.canva.com/XXXXX",  # Replace with your affiliate link
+                "commission": "30%",
+                "description": "Design tool for content creators"
+            },
+            {
+                "id": "hostinger",
+                "name": "Hostinger Web Hosting",
+                "url": "https://hostinger.sjv.io/XXXXX",  # Replace with your affiliate link
+                "commission": "20%",
+                "description": "Affordable web hosting"
+            },
+            {
+                "id": "nordvpn",
+                "name": "NordVPN",
+                "url": "https://nordvpn.sjv.io/XXXXX",  # Replace with your affiliate link
+                "commission": "30%",
+                "description": "VPN for privacy"
+            },
+            {
+                "id": "notion",
+                "name": "Notion",
+                "url": "https://notion.so/XXXXX",  # Replace with your affiliate link
+                "commission": "50%",
+                "description": "All-in-one workspace"
+            },
+        ]
+    },
+    "direct_ads": {
+        "enabled": True,
+        "campaigns": []  # Load from storage or database
+    },
+    "sponsored_content": {
+        "enabled": True,
+        "listings": [
+            {
+                "id": "seo_audit",
+                "title": "Free SEO Audit Tool",
+                "description": "Get a comprehensive SEO analysis of your online presence",
+                "url": "https://example.com/seo-audit",
+                "badge": "FREE TOOL",
+                "badge_color": "#00cc66"
+            },
+            {
+                "id": "reputation_book",
+                "title": "Online Reputation Management Handbook",
+                "description": "Learn the strategies used by PR professionals",
+                "url": "https://example.com/book",
+                "badge": "E-BOOK",
+                "badge_color": "#ff6600"
+            },
+        ]
+    }
+}
+
+# =============================================================================
+# AD PLACEMENT LOCATIONS
+# =============================================================================
+
+PLACEMENTS = {
+    "header": {
+        "name": "Header Banner",
+        "description": "Top of every page",
+        "size": "728x90",
+        "price": 50,  # Daily rate in USD
+        "available": True
+    },
+    "sidebar": {
+        "name": "Sidebar Widget",
+        "description": "Right sidebar on desktop",
+        "size": "300x250",
+        "price": 30,
+        "available": True
+    },
+    "interstitial_1": {
+        "name": "Interstitial - After Monitor Tab",
+        "description": "Shown after viewing Monitor tab",
+        "size": "Interstitial",
+        "price": 100,
+        "available": True
+    },
+    "interstitial_2": {
+        "name": "Interstitial - After Suppress Tab",
+        "description": "Shown after generating content",
+        "size": "Interstitial",
+        "price": 100,
+        "available": True
+    },
+    "native_content": {
+        "name": "Native Content Block",
+        "description": "In-content recommendation block",
+        "size": "Native",
+        "price": 40,
+        "available": True
+    },
+    "footer": {
+        "name": "Footer Banner",
+        "description": "Bottom of every page",
+        "size": "728x90",
+        "price": 35,
+        "available": True
+    },
+    "sponsored_tool": {
+        "name": "Sponsored Tool Section",
+        "description": "Featured tool recommendation",
+        "size": "Custom",
+        "price": 200,
+        "available": True
+    }
+}
+
+# =============================================================================
+# AD TRACKING (stored in local file)
+# =============================================================================
+
+def get_storage_path():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "ad_stats.json")
+
+def load_ad_stats() -> Dict:
+    """Load ad impression/click statistics."""
+    path = get_storage_path()
+    if os.path.exists(path):
+        with open(path, 'r') as f:
+            return json.load(f)
+    return {
+        "impressions": {},
+        "clicks": {},
+        "last_reset": datetime.now().isoformat()
+    }
+
+def save_ad_stats(stats: Dict):
+    """Save ad statistics."""
+    path = get_storage_path()
+    with open(path, 'w') as f:
+        json.dump(stats, f, indent=2)
+
+def track_impression(ad_id: str, placement: str):
+    """Track an ad impression."""
+    stats = load_ad_stats()
+    key = f"{ad_id}_{placement}"
+    stats["impressions"][key] = stats["impressions"].get(key, 0) + 1
+    stats["impressions"]["total"] = stats["impressions"].get("total", 0) + 1
+    save_ad_stats(stats)
+
+def track_click(ad_id: str, placement: str):
+    """Track an ad click."""
+    stats = load_ad_stats()
+    key = f"{ad_id}_{placement}"
+    stats["clicks"][key] = stats["clicks"].get(key, 0) + 1
+    stats["clicks"]["total"] = stats["clicks"].get("total", 0) + 1
+    save_ad_stats(stats)
+
+# =============================================================================
+# GOOGLE ADSENSE
+# =============================================================================
+
+def google_adsense_header():
+    """Render Google AdSense header ad."""
+    config = AD_NETWORKS["google_adsense"]
+    if not config["enabled"]:
+        return
+    
+    # Check if user has set up their own AdSense
+    if config["publisher_id"] == "ca-pub-XXXXXXXXXX":
+        # Show placeholder ad or partner offers
+        partner_ad_placeholder()
+        return
+    
+    st.markdown(f"""
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-{config['publisher_id']}"
+         crossorigin="anonymous"></script>
+    <!-- Header Ad -->
+    <ins class="adsbygoogle"
+         style="display:block; width:100%; height:90px;"
+         data-ad-client="ca-pub-{config['publisher_id']}"
+         data-ad-slot="{config['ad_slot_header']}"
+         data-ad-format="horizontal"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({{}});
+    </script>
+    """, unsafe_allow_html=True)
+
+def google_adsense_sidebar():
+    """Render Google AdSense sidebar ad."""
+    config = AD_NETWORKS["google_adsense"]
+    if not config["enabled"]:
+        return
+    
+    if config["publisher_id"] == "ca-pub-XXXXXXXXXX":
+        return
+    
+    st.markdown(f"""
+    <ins class="adsbygoogle"
+         style="display:block; width:300px; height:250px;"
+         data-ad-client="ca-pub-{config['publisher_id']}"
+         data-ad-slot="{config['ad_slot_sidebar']}"
+         data-ad-format="rectangle"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({{}});
+    </script>
+    """, unsafe_allow_html=True)
+
+# =============================================================================
+# AFFILIATE LINKS (Contextual Recommendations)
+# =============================================================================
+
+def get_contextual_affiliate() -> Optional[Dict]:
+    """Get a relevant affiliate offer based on context (simulated)."""
+    affiliates = AD_NETWORKS["affiliate_links"]["links"]
+    # In production, use ML/keyword matching to select relevant affiliate
+    return random.choice(affiliates) if affiliates else None
+
+def affiliate_banner():
+    """Show a contextual affiliate recommendation banner."""
+    if not AD_NETWORKS["affiliate_links"]["enabled"]:
+        return
+    
+    affiliate = get_contextual_affiliate()
+    if not affiliate:
+        return
+    
+    st.markdown("""
+    <style>
+    .affiliate-banner {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        border: 1px solid #2d4a22;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 15px 0;
+    }
+    .affiliate-title {
+        font-family: 'Rajdhani', sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: #00ff88;
+        margin-bottom: 8px;
+    }
+    .affiliate-desc {
+        font-size: 14px;
+        color: #aaa;
+        margin-bottom: 12px;
+    }
+    .affiliate-btn {
+        background: linear-gradient(135deg, #00cc66, #00ff88);
+        color: #0a0a0f;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 700;
+        display: inline-block;
+    }
+    .affiliate-commission {
+        font-size: 12px;
+        color: #00ff88;
+        margin-top: 8px;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    
+    track_impression(affiliate["id"], "affiliate_banner")
+    
+    st.markdown(f"""
+    <div class="affiliate-banner">
+        <div class="affiliate-title">▶ {affiliate['name']}</div>
+        <div class="affiliate-desc">{affiliate['description']}</div>
+        <a href="{affiliate['url']}" target="_blank" class="affiliate-btn">Learn More</a>
+        <div class="affiliate-commission">💰 {affiliate['commission']} commission</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+# =============================================================================
+# PARTNER ADS (Placeholder for unsponsored users)
+# =============================================================================
+
+def partner_ad_placeholder():
+    """Show partner offers when AdSense isn't configured."""
+    
+    partners = [
+        {
+            "name": "SEMrush",
+            "tagline": "All-in-one SEO Tool",
+            "url": "https://semrush.sjv.io/25488",  # Replace with your affiliate link
+            "color": "#ff6b35",
+            "icon": "🔍"
+        },
+        {
+            "name": "Hostinger",
+            "tagline": "Fast Web Hosting",
+            "url": "https://hostinger.sjv.io/25488",  # Replace with your affiliate link
+            "color": "#6c5ce7",
+            "icon": "🌐"
+        },
+        {
+            "name": "NordVPN",
+            "tagline": "Secure Your Privacy",
+            "url": "https://nordvpn.sjv.io/25488",  # Replace with your affiliate link
+            "color": "#00a67d",
+            "icon": "🔒"
+        }
+    ]
+    
+    partner = random.choice(partners)
+    
+    st.markdown(f"""
+    <style>
+    .partner-card {{
+        background: linear-gradient(135deg, #1a1a2e 0%, #0d1117 100%);
+        border-left: 4px solid {partner['color']};
+        border-radius: 8px;
+        padding: 15px 20px;
+        margin: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }}
+    .partner-info {{
+        flex: 1;
+    }}
+    .partner-icon {{
+        font-size: 32px;
+        margin-right: 15px;
+    }}
+    .partner-name {{
+        font-family: 'Rajdhani', sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: white;
+    }}
+    .partner-tagline {{
+        font-size: 13px;
+        color: #888;
+    }}
+    .partner-cta {{
+        background: {partner['color']};
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+    }}
+    </style>
+    
+    <a href="{partner['url']}" target="_blank" class="partner-card">
+        <span class="partner-icon">{partner['icon']}</span>
+        <div class="partner-info">
+            <div class="partner-name">{partner['name']}</div>
+            <div class="partner-tagline">{partner['tagline']}</div>
+        </div>
+        <span class="partner-cta">Get Deal →</span>
+    </a>
+    """, unsafe_allow_html=True)
+
+# =============================================================================
+# INTERSTITIAL ADS (Modal-style overlays)
+# =============================================================================
+
+def show_interstitial_ad(key: str = "default"):
+    """Show an interstitial ad (full-width takeover)."""
+    if f"interstitial_shown_{key}" in st.session_state:
+        return
+    
+    if not AD_NETWORKS["affiliate_links"]["enabled"]:
+        return
+    
+    affiliate = get_contextual_affiliate()
+    if not affiliate:
+        return
+    
+    st.session_state[f"interstitial_shown_{key}"] = True
+    
+    track_impression(affiliate["id"], f"interstitial_{key}")
+    
+    st.markdown("""
+    <style>
+    .interstitial-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.9);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .interstitial-card {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        border: 2px solid #00ff88;
+        border-radius: 16px;
+        padding: 40px;
+        max-width: 500px;
+        text-align: center;
+    }
+    .interstitial-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 24px;
+        color: #00ff88;
+        margin-bottom: 20px;
+    }
+    .interstitial-desc {
+        font-size: 16px;
+        color: #ccc;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+    .interstitial-cta {
+        background: linear-gradient(135deg, #00cc66, #00ff88);
+        color: #0a0a0f;
+        padding: 15px 40px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 18px;
+        display: inline-block;
+    }
+    .interstitial-close {
+        color: #666;
+        cursor: pointer;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    
+    st.markdown(f"""
+    <div class="interstitial-card">
+        <div class="interstitial-title">Recommended Tool</div>
+        <div class="interstitial-desc">
+            <strong style="color: #00ff88; font-size: 20px;">{affiliate['name']}</strong><br><br>
+            {affiliate['description']}<br><br>
+            <span style="color: #00ff88;">💰 Earn {affiliate['commission']} commission</span>
+        </div>
+        <a href="{affiliate['url']}" target="_blank" class="interstitial-cta">Try It Free →</a>
+        <div class="interstitial-close" onclick="this.parentElement.style.display='none'">✕ Continue to App</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+# =============================================================================
+# SPONSORED CONTENT BLOCK
+# =============================================================================
+
+def sponsored_content_block():
+    """Show sponsored tool/content recommendations."""
+    if not AD_NETWORKS["sponsored_content"]["enabled"]:
+        return
+    
+    listings = AD_NETWORKS["sponsored_content"]["listings"]
+    if not listings:
+        return
+    
+    st.markdown("""
+    <style>
+    .sponsored-section {
+        background: #0d1117;
+        border: 1px solid #2d333b;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 20px 0;
+    }
+    .sponsored-header {
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 14px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .sponsored-item {
+        background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+        border-radius: 8px;
+        padding: 15px;
+        margin: 10px 0;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .sponsored-badge {
+        font-size: 10px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    .sponsored-title {
+        font-weight: 700;
+        color: white;
+        font-size: 15px;
+    }
+    .sponsored-desc {
+        font-size: 13px;
+        color: #888;
+        margin-top: 4px;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    
+    listing = random.choice(listings)
+    track_impression(listing["id"], "sponsored_block")
+    
+    st.markdown(f"""
+    <div class="sponsored-section">
+        <div class="sponsored-header">
+            <span>⭐</span> Sponsored
+        </div>
+        <div class="sponsored-item">
+            <span class="sponsored-badge" style="background: {listing['badge_color']}; color: white;">{listing['badge']}</span>
+            <div style="flex: 1;">
+                <a href="{listing['url']}" target="_blank" style="text-decoration: none;">
+                    <div class="sponsored-title">{listing['title']}</div>
+                </a>
+                <div class="sponsored-desc">{listing['description']}</div>
+            </div>
+        </div>
+        <a href="{listing['url']}" target="_blank" style="display: block; text-align: right; color: #00ff88; font-size: 14px; margin-top: 10px;">Check it out →</a>
+    </div>
+    """, unsafe_allow_html=True)
+
+# =============================================================================
+# SIDEBAR AD WIDGET
+# =============================================================================
+
+def sidebar_ad_widget():
+    """Render sidebar ad widget."""
+    with st.container():
+        st.markdown("""
+        <style>
+        .sidebar-ad {
+            background: #0d1117;
+            border: 1px solid #2d333b;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .sidebar-ad-label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+        
+        # Check if Google AdSense is configured
+        if AD_NETWORKS["google_adsense"]["enabled"] and AD_NETWORKS["google_adsense"]["publisher_id"] != "ca-pub-XXXXXXXXXX":
+            google_adsense_sidebar()
+        else:
+            # Show affiliate widget
+            partner_ad_widget()
+
+def partner_ad_widget():
+    """Show partner offer in sidebar."""
+    affiliates = AD_NETWORKS["affiliate_links"]["links"]
+    if not affiliates:
+        return
+    
+    affiliate = random.choice(affiliates)
+    track_impression(affiliate["id"], "sidebar_widget")
+    
+    st.markdown(f"""
+    <div class="sidebar-ad">
+        <div class="sidebar-ad-label">Partner Offer</div>
+        <a href="{affiliate['url']}" target="_blank" style="text-decoration: none;">
+            <div style="font-weight: 700; color: #00ff88; margin-bottom: 5px;">{affiliate['name']}</div>
+        </a>
+        <div style="font-size: 12px; color: #888; margin-bottom: 10px;">{affiliate['description']}</div>
+        <a href="{affiliate['url']}" target="_blank" style="display: inline-block; background: #00cc66; color: #0a0a0f; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 700; text-decoration: none;">Get Deal</a>
+        <div style="font-size: 11px; color: #00ff88; margin-top: 8px;">💰 {affiliate['commission']} commission</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+# =============================================================================
+# FOOTER AD
+# =============================================================================
+
+def footer_ad():
+    """Render footer ad banner."""
+    if AD_NETWORKS["google_adsense"]["enabled"] and AD_NETWORKS["google_adsense"]["publisher_id"] != "ca-pub-XXXXXXXXXX":
+        st.markdown("""
+        <style>
+        .footer-ad { margin-top: 30px; text-align: center; }
+        </style>
+        <div class="footer-ad">
+        """, unsafe_allow_html=True)
+        # Would embed Google AdSense here
+        st.markdown("</div>", unsafe_allow_html=True)
+    else:
+        partner = random.choice(AD_NETWORKS["affiliate_links"]["links"]) if AD_NETWORKS["affiliate_links"]["links"] else None
+        if partner:
+            track_impression(partner["id"], "footer")
+            st.markdown(f"""
+            <div style="text-align: center; margin: 30px 0; padding: 15px; background: #0d1117; border-radius: 8px;">
+                <a href="{partner['url']}" target="_blank" style="color: #00ff88; text-decoration: none; font-weight: 700;">
+                    {partner['name']} — {partner['description']} [Get Deal →]
+                </a>
+            </div>
+            """, unsafe_allow_html=True)
+
+# =============================================================================
+# AD REVENUE DASHBOARD (for admin)
+# =============================================================================
+
+def ad_dashboard():
+    """Show ad revenue statistics."""
+    st.subheader("📊 Ad Revenue Dashboard")
+    
+    stats = load_ad_stats()
+    
+    col1, col2, col3, col4 = st.columns(4)
+    
+    total_impressions = stats["impressions"].get("total", 0)
+    total_clicks = stats["clicks"].get("total", 0)
+    ctr = (total_clicks / total_impressions * 100) if total_impressions > 0 else 0
+    
+    # Estimated revenue (very rough estimates)
+    estimated_cpc = 0.05  # Average CPC for display ads
+    estimated_rpm = 2.00  # Average RPM for display ads
+    estimated_revenue = (total_impressions / 1000) * estimated_rpm
+    
+    with col1:
+        st.metric("Impressions", f"{total_impressions:,}")
+    with col2:
+        st.metric("Clicks", f"{total_clicks:,}")
+    with col3:
+        st.metric("CTR", f"{ctr:.2f}%")
+    with col4:
+        st.metric("Est. Revenue", f"${estimated_revenue:.2f}")
+    
+    st.divider()
+    
+    # Top performing ads
+    st.subheader("Top Performing Ads")
+    
+    if stats["impressions"]:
+        ad_performance = []
+        for key, impressions in stats["impressions"].items():
+            if key != "total":
+                clicks = stats["clicks"].get(key, 0)
+                ad_performance.append({
+                    "ad_id": key,
+                    "impressions": impressions,
+                    "clicks": clicks,
+                    "ctr": (clicks / impressions * 100) if impressions > 0 else 0
+                })
+        
+        ad_performance.sort(key=lambda x: x["impressions"], reverse=True)
+        
+        for ad in ad_performance[:10]:
+            with st.container():
+                col_ad, col_imp, col_clicks, col_ctr = st.columns([3, 1, 1, 1])
+                with col_ad:
+                    st.write(f"**{ad['ad_id']}**")
+                with col_imp:
+                    st.write(f"{ad['impressions']:,}")
+                with col_clicks:
+                    st.write(f"{ad['clicks']:,}")
+                with col_ctr:
+                    st.write(f"{ad['ctr']:.1f}%")
+                st.divider()
+    
+    # Ad network status
+    st.subheader("Ad Network Status")
+    
+    status_col1, status_col2 = st.columns(2)
+    with status_col1:
+        ga_status = "✅ Active" if AD_NETWORKS["google_adsense"]["publisher_id"] != "ca-pub-XXXXXXXXXX" else "⚠️ Not configured"
+        st.write(f"**Google AdSense:** {ga_status}")
+        
+        aa_status = "✅ Active" if AD_NETWORKS["amazon_associates"]["enabled"] else "⚠️ Not configured"
+        st.write(f"**Amazon Associates:** {aa_status}")
+    
+    with status_col2:
+        aff_status = "✅ Active" if AD_NETWORKS["affiliate_links"]["enabled"] else "⚠️ Disabled"
+        st.write(f"**Affiliate Links:** {aff_status}")
+        
+        sc_status = "✅ Active" if AD_NETWORKS["sponsored_content"]["enabled"] else "⚠️ Disabled"
+        st.write(f"**Sponsored Content:** {sc_status}")
+    
+    # Setup instructions
+    with st.expander("📝 Ad Setup Instructions"):
+        st.markdown("""
+        **Google AdSense Setup:**
+        1. Apply at https://www.google.com/adsense
+        2. Get your Publisher ID (ca-pub-XXXXXXXXXX)
+        3. Update `ads.py` with your AdSense credentials
+        
+        **Amazon Associates Setup:**
+        1. Join Amazon Associates at https://affiliate-program.amazon.com
+        2. Get your Associate Tag
+        3. Update `ads.py` with your affiliate links
+        
+        **Affiliate Networks (recommended):**
+        - Awin: https://www.awin.com
+        - ShareASale: https://www.shareasale.com
+        - CJ Affiliate: https://www.cjaffiliate.com
+        - Impact: https://impact.com
+        """)
+    
+    # Reset stats button
+    if st.button("🔄 Reset Statistics"):
+        save_ad_stats({"impressions": {}, "clicks": {}, "last_reset": datetime.now().isoformat()})
+        st.success("Statistics reset!")
+        st.rerun()
+
+# =============================================================================
+# MAIN AD INJECTION FUNCTIONS
+# =============================================================================
+
+def inject_header_ad():
+    """Inject ad at top of page."""
+    with st.container():
+        google_adsense_header()
+
+def inject_sidebar_ads():
+    """Inject ads in sidebar."""
+    sidebar_ad_widget()
+
+def inject_content_ad():
+    """Inject native ad within content."""
+    sponsored_content_block()
+
+def inject_footer_ad():
+    """Inject ad at footer."""
+    footer_ad()
+
+def should_show_interstitial(action: str) -> bool:
+    """Determine if interstitial should show - shows only ONCE per session."""
+    # Show interstitial only once per session
+    if "interstitial_shown" not in st.session_state:
+        st.session_state.interstitial_shown = False
+    
+    if st.session_state.interstitial_shown:
+        return False
+    
+    st.session_state.interstitial_shown = True
+    return True
+
+# =============================================================================
+# PREMIUM USER CHECK (hide ads for paid users)
+# =============================================================================
+
+def is_premium_user() -> bool:
+    """Check if current user is premium (hides ads)."""
+    try:
+        from storage import get_settings
+        settings = get_settings()
+        tier = settings.get("tier", "free")
+        return tier in ["pro", "business"]
+    except:
+        return False
+
+def render_ad_or_content(content_func, ad_func):
+    """Render content with ads, or content only for premium users."""
+    if is_premium_user():
+        content_func()
+    else:
+        content_func()
+        ad_func()

@@ -1,0 +1,24 @@
+{
+  "id": "674408fa67da",
+  "name": "Suppress",
+  "category": "general",
+  "summary": "stats\n        st.divider()\n        st.subheader(\"SUMMARY\")\n        col_s1, col_s2, col_s3 = st.columns(3)\n        with col_s1:\n            st.metric(\"Total Batches\", total_batches)\n        with col_s2:\n            st.metric(\"Total Pieces\", total_batches * 20)\n        with col_s3:\n            st.metric(\"Keyword\", keyword)",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "color",
+    "important",
+    "background",
+    "keyword",
+    "border",
+    "content",
+    "data",
+    "font",
+    "import",
+    "button"
+  ],
+  "created_at": "2026-04-08T22:22:40.799706",
+  "updated_at": "2026-04-08T22:22:40.799707"
+}

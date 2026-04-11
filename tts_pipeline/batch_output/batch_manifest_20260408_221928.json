@@ -1,0 +1,35 @@
+{
+  "generated": "2026-04-08T22:19:24.708175",
+  "summary": {
+    "total": 3,
+    "successful": 3,
+    "failed": 0,
+    "success_rate": "100.0%"
+  },
+  "files": [
+    {
+      "script": "calculus_derivative_script.txt",
+      "success": true,
+      "audio": "calculus_derivative_script_221924_audio.aiff",
+      "video": "calculus_derivative_script_221924_video.mp4",
+      "duration": "1.3 minutes (199 words)",
+      "error": null
+    },
+    {
+      "script": "physics_mechanics_script.txt",
+      "success": true,
+      "audio": "physics_mechanics_script_221926_audio.aiff",
+      "video": "physics_mechanics_script_221926_video.mp4",
+      "duration": "1.1 minutes (164 words)",
+      "error": null
+    },
+    {
+      "script": "seo_tips_script.txt",
+      "success": true,
+      "audio": "seo_tips_script_221927_audio.aiff",
+      "video": "seo_tips_script_221927_video.mp4",
+      "duration": "1.1 minutes (166 words)",
+      "error": null
+    }
+  ]
+}

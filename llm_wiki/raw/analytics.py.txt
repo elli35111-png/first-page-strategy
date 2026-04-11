@@ -1,0 +1,460 @@
+"""
+Usage Analytics & Reporting System for FixMyNameOnline
+Tracks user activity, content generation, and reputation metrics
+"""
+
+import streamlit as st
+import json
+import os
+from datetime import datetime, timedelta
+from typing import Dict, List, Optional
+from collections import defaultdict
+
+# =============================================================================
+# ANALYTICS STORAGE
+# =============================================================================
+
+def get_analytics_path():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "analytics_data.json")
+
+def load_analytics() -> Dict:
+    """Load analytics data from storage."""
+    path = get_analytics_path()
+    if os.path.exists(path):
+        with open(path, 'r') as f:
+            return json.load(f)
+    return {
+        "events": [],
+        "daily_stats": {},
+        "user_metrics": {},
+        "content_by_platform": {},
+        "removal_requests": [],
+        "alerts_triggered": []
+    }
+
+def save_analytics(data: Dict):
+    """Save analytics data."""
+    path = get_analytics_path()
+    with open(path, 'w') as f:
+        json.dump(data, f, indent=2)
+
+# =============================================================================
+# EVENT TRACKING
+# =============================================================================
+
+def track_event(event_type: str, metadata: Dict = None):
+    """
+    Track a user event for analytics.
+    
+    Event types:
+    - content_generated
+    - content_copied
+    - removal_request_sent
+    - alert_triggered
+    - platform_published
+    - user_login
+    - user_signup
+    - subscription_upgraded
+    - subscription_downgraded
+    """
+    analytics = load_analytics()
+    
+    event = {
+        "type": event_type,
+        "timestamp": datetime.now().isoformat(),
+        "metadata": metadata or {}
+    }
+    
+    analytics["events"].append(event)
+    
+    # Update daily stats
+    today = datetime.now().strftime("%Y-%m-%d")
+    if today not in analytics["daily_stats"]:
+        analytics["daily_stats"][today] = {
+            "content_generated": 0,
+            "removal_requests": 0,
+            "alerts": 0,
+            "logins": 0
+        }
+    
+    if event_type == "content_generated":
+        analytics["daily_stats"][today]["content_generated"] += 1
+    elif event_type == "removal_request_sent":
+        analytics["daily_stats"][today]["removal_requests"] += 1
+    elif event_type == "alert_triggered":
+        analytics["daily_stats"][today]["alerts"] += 1
+    elif event_type == "user_login":
+        analytics["daily_stats"][today]["logins"] += 1
+    
+    # Update platform-specific stats
+    if event_type == "content_generated" and metadata:
+        platform = metadata.get("platform", "unknown")
+        if platform not in analytics["content_by_platform"]:
+            analytics["content_by_platform"][platform] = 0
+        analytics["content_by_platform"][platform] += 1
+    
+    save_analytics(analytics)
+
+def track_content_generated(keyword: str, content_type: str, platforms: List[str]):
+    """Track content generation event."""
+    track_event("content_generated", {
+        "keyword": keyword,
+        "content_type": content_type,
+        "platforms": platforms,
+        "pieces": len(platforms)
+    })
+
+def track_removal_request(platform: str, content_name: str, legal_basis: str):
+    """Track removal request event."""
+    track_event("removal_request_sent", {
+        "platform": platform,
+        "content_name": content_name,
+        "legal_basis": legal_basis
+    })
+
+def track_alert(keyword: str, source: str, url: str):
+    """Track alert triggered event."""
+    track_event("alert_triggered", {
+        "keyword": keyword,
+        "source": source,
+        "url": url
+    })
+
+def track_publication(platform: str, content_type: str):
+    """Track content publication event."""
+    track_event("platform_published", {
+        "platform": platform,
+        "content_type": content_type
+    })
+
+# =============================================================================
+# ANALYTICS DASHBOARD
+# =============================================================================
+
+def render_analytics_dashboard(time_range: str = "7d"):
+    """
+    Render the analytics dashboard.
+    
+    Args:
+        time_range: '7d', '30d', '90d', 'all'
+    """
+    analytics = load_analytics()
+    
+    # Parse time range
+    days = {
+        "7d": 7,
+        "30d": 30,
+        "90d": 90,
+        "all": 365
+    }.get(time_range, 7)
+    
+    cutoff = datetime.now() - timedelta(days=days)
+    
+    # Filter events by time range
+    recent_events = [
+        e for e in analytics["events"]
+        if datetime.fromisoformat(e["timestamp"]) > cutoff
+    ]
+    
+    # Calculate metrics
+    total_content = sum(1 for e in recent_events if e["type"] == "content_generated")
+    total_removals = sum(1 for e in recent_events if e["type"] == "removal_request_sent")
+    total_alerts = sum(1 for e in recent_events if e["type"] == "alert_triggered")
+    total_publications = sum(1 for e in recent_events if e["type"] == "platform_published")
+    
+    # Content by platform
+    platform_stats = defaultdict(int)
+    for event in recent_events:
+        if event["type"] == "content_generated":
+            platforms = event.get("metadata", {}).get("platforms", [])
+            for p in platforms:
+                platform_stats[p] += 1
+    
+    # Daily trend data
+    daily_data = []
+    for i in range(days):
+        date = (datetime.now() - timedelta(days=days-i-1)).strftime("%Y-%m-%d")
+        stats = analytics["daily_stats"].get(date, {
+            "content_generated": 0,
+            "removal_requests": 0,
+            "alerts": 0
+        })
+        daily_data.append({
+            "date": date,
+            "content": stats.get("content_generated", 0),
+            "removals": stats.get("removal_requests", 0),
+            "alerts": stats.get("alerts", 0)
+        })
+    
+    return {
+        "total_content": total_content,
+        "total_removals": total_removals,
+        "total_alerts": total_alerts,
+        "total_publications": total_publications,
+        "platform_stats": dict(platform_stats),
+        "daily_data": daily_data,
+        "events": recent_events
+    }
+
+
+def render_analytics_ui():
+    """Render the analytics dashboard UI."""
+    st.subheader("📊 Analytics Dashboard")
+    
+    # Time range selector
+    col_range = st.columns([1, 1, 1, 1])
+    time_range = "7d"
+    
+    with col_range[0]:
+        if st.button("7 Days", use_container_width=True):
+            time_range = "7d"
+    with col_range[1]:
+        if st.button("30 Days", use_container_width=True):
+            time_range = "30d"
+    with col_range[2]:
+        if st.button("90 Days", use_container_width=True):
+            time_range = "90d"
+    with col_range[3]:
+        if st.button("All Time", use_container_width=True):
+            time_range = "all"
+    
+    # Get analytics data
+    data = render_analytics_dashboard(time_range)
+    
+    # Top metrics
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        st.metric("Content Generated", data["total_content"])
+    with col2:
+        st.metric("Removal Requests", data["total_removals"])
+    with col3:
+        st.metric("Alerts Triggered", data["total_alerts"])
+    with col4:
+        st.metric("Publications", data["total_publications"])
+    
+    st.divider()
+    
+    # Content by platform
+    if data["platform_stats"]:
+        st.subheader("📱 Content by Platform")
+        
+        platform_col1, platform_col2 = st.columns(2)
+        
+        with platform_col1:
+            # Bar chart of top platforms
+            platforms = sorted(data["platform_stats"].items(), key=lambda x: x[1], reverse=True)[:10]
+            for platform, count in platforms:
+                st.write(f"**{platform}**: {count}")
+        
+        with platform_col2:
+            # Pie chart data
+            total = sum(data["platform_stats"].values())
+            if total > 0:
+                st.write(f"Total pieces: {total}")
+                for platform, count in platforms:
+                    pct = (count / total) * 100
+                    st.progress(pct/100, text=f"{platform}: {pct:.1f}%")
+    
+    st.divider()
+    
+    # Activity timeline
+    st.subheader("📜 Recent Activity")
+    
+    if data["events"]:
+        for event in data["events"][:20]:
+            timestamp = datetime.fromisoformat(event["timestamp"])
+            event_type = event["type"]
+            metadata = event.get("metadata", {})
+            
+            icon = {
+                "content_generated": "📝",
+                "removal_request_sent": "📋",
+                "alert_triggered": "🔔",
+                "platform_published": "🚀",
+                "user_login": "🔐"
+            }.get(event_type, "•")
+            
+            time_str = timestamp.strftime("%b %d, %H:%M")
+            
+            with st.container():
+                col_ev1, col_ev2 = st.columns([1, 4])
+                with col_ev1:
+                    st.write(f"{icon} {time_str}")
+                with col_ev2:
+                    if event_type == "content_generated":
+                        keyword = metadata.get("keyword", "Unknown")
+                        pieces = metadata.get("pieces", 0)
+                        st.write(f"Generated content for **{keyword}** ({pieces} pieces)")
+                    elif event_type == "removal_request_sent":
+                        platform = metadata.get("platform", "Unknown")
+                        st.write(f"Sent removal request to **{platform}**")
+                    elif event_type == "alert_triggered":
+                        keyword = metadata.get("keyword", "Unknown")
+                        st.write(f"Alert triggered for **{keyword}**")
+                    elif event_type == "platform_published":
+                        platform = metadata.get("platform", "Unknown")
+                        st.write(f"Published to **{platform}**")
+                    elif event_type == "user_login":
+                        st.write("User logged in")
+                
+                st.divider()
+    else:
+        st.info("No activity recorded yet.")
+
+
+# =============================================================================
+# REPUTATION SCORE CALCULATION
+# =============================================================================
+
+def calculate_reputation_score() -> int:
+    """
+    Calculate user's reputation score (0-100).
+    
+    Factors:
+    - Content volume (up to 30 points)
+    - Platform diversity (up to 20 points)
+    - Alert response time (up to 20 points)
+    - Removal success rate (up to 30 points)
+    """
+    analytics = load_analytics()
+    
+    score = 0
+    
+    # Content volume (max 30 points)
+    total_content = sum(1 for e in analytics["events"] if e["type"] == "content_generated")
+    score += min(total_content * 2, 30)
+    
+    # Platform diversity (max 20 points)
+    platforms = set()
+    for e in analytics["events"]:
+        if e["type"] == "content_generated":
+            platforms.update(e.get("metadata", {}).get("platforms", []))
+    platform_score = min(len(platforms) * 4, 20)
+    score += platform_score
+    
+    # Removal requests (max 30 points)
+    total_removals = sum(1 for e in analytics["events"] if e["type"] == "removal_request_sent")
+    score += min(total_removals * 10, 30)
+    
+    # Engagement (max 20 points)
+    total_publications = sum(1 for e in analytics["events"] if e["type"] == "platform_published")
+    score += min(total_publications * 5, 20)
+    
+    return min(score, 100)
+
+
+def render_reputation_score_card():
+    """Render a card showing the user's reputation score."""
+    score = calculate_reputation_score()
+    
+    # Determine color based on score
+    if score >= 80:
+        color = "#00cc66"
+        label = "Excellent"
+    elif score >= 60:
+        color = "#ffaa00"
+        label = "Good"
+    elif score >= 40:
+        color = "#ff6600"
+        label = "Fair"
+    else:
+        color = "#ff4444"
+        label = "Needs Work"
+    
+    st.markdown(f"""
+    <div style="background: linear-gradient(135deg, #1a1a2e 0%, #0d1117 100%); 
+                border: 2px solid {color}; border-radius: 16px; padding: 30px; text-align: center;">
+        <div style="font-size: 14px; color: #888; margin-bottom: 10px;">REPUTATION SCORE</div>
+        <div style="font-family: 'Orbitron', sans-serif; font-size: 64px; font-weight: 700; color: {color};">
+            {score}
+        </div>
+        <div style="font-size: 18px; color: {color}; margin-top: 10px;">{label}</div>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    return score
+
+
+# =============================================================================
+# EXPORT & REPORTING
+# =============================================================================
+
+def export_analytics_csv():
+    """Export analytics data as CSV."""
+    analytics = load_analytics()
+    
+    lines = ["Timestamp,Event Type,Keyword,Platform,Details"]
+    
+    for event in analytics["events"]:
+        timestamp = event["timestamp"]
+        event_type = event["type"]
+        metadata = event.get("metadata", {})
+        
+        keyword = metadata.get("keyword", "")
+        platform = metadata.get("platform", "")
+        platforms = ",".join(metadata.get("platforms", []))
+        
+        lines.append(f"{timestamp},{event_type},{keyword},{platform or platforms},{metadata}")
+    
+    return "\n".join(lines)
+
+
+def generate_weekly_report() -> Dict:
+    """Generate a weekly summary report."""
+    analytics = load_analytics()
+    
+    # Get this week's events
+    week_ago = datetime.now() - timedelta(days=7)
+    week_events = [
+        e for e in analytics["events"]
+        if datetime.fromisoformat(e["timestamp"]) > week_ago
+    ]
+    
+    # Calculate metrics
+    content_count = sum(1 for e in week_events if e["type"] == "content_generated")
+    removal_count = sum(1 for e in week_events if e["type"] == "removal_request_sent")
+    alert_count = sum(1 for e in week_events if e["type"] == "alert_triggered")
+    
+    # Top keywords
+    keywords = {}
+    for e in week_events:
+        if e["type"] == "content_generated":
+            kw = e.get("metadata", {}).get("keyword", "Unknown")
+            keywords[kw] = keywords.get(kw, 0) + 1
+    
+    top_keywords = sorted(keywords.items(), key=lambda x: x[1], reverse=True)[:5]
+    
+    return {
+        "period": f"{week_ago.strftime('%Y-%m-%d')} to {datetime.now().strftime('%Y-%m-%d')}",
+        "content_generated": content_count,
+        "removal_requests_sent": removal_count,
+        "alerts_triggered": alert_count,
+        "top_keywords": top_keywords,
+        "reputation_score": calculate_reputation_score()
+    }
+
+
+# =============================================================================
+# INTEGRATION WITH MAIN APP
+# =============================================================================
+
+def add_analytics_to_sidebar():
+    """Add analytics summary to the sidebar."""
+    analytics = load_analytics()
+    
+    # Quick stats
+    today = datetime.now().strftime("%Y-%m-%d")
+    today_stats = analytics["daily_stats"].get(today, {})
+    
+    st.subheader("📈 Quick Stats")
+    
+    col_q1, col_q2 = st.columns(2)
+    with col_q1:
+        st.metric("Today", today_stats.get("content_generated", 0), "content")
+    with col_q2:
+        st.metric("Total", len(analytics["events"]), "events")
+    
+    # Reputation score preview
+    score = calculate_reputation_score()
+    st.progress(score/100, text=f"Reputation: {score}/100")

@@ -1,0 +1,24 @@
+{
+  "id": "86bfe0dfd34f",
+  "name": "Stripe Payment Integration",
+  "category": "general",
+  "summary": "\"\"\"\nStripe Payment Integration for FixMyNameOnline\n\nHandles:\n- Subscription checkout\n- Customer portal\n- Webhook processing\n- Usage billing\n\"\"\"\n\nimport streamlit as st\nimport json\nimport urllib.request\nimport urllib.parse\nfrom datetime import datetime, timedelta\nfrom typing import Dict, Optional, Any\n\n#",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "return",
+    "plan",
+    "subscription",
+    "stripe",
+    "dict",
+    "self",
+    "data",
+    "error",
+    "customer",
+    "true"
+  ],
+  "created_at": "2026-04-08T22:22:40.799783",
+  "updated_at": "2026-04-08T22:22:40.799784"
+}

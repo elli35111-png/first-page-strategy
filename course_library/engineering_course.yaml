@@ -1,0 +1,200 @@
+course_id: engineering_fundamentals_101
+course_title: "Engineering Fundamentals Complete Course"
+subtitle: "Statics, Materials, Fluids, and Thermodynamics - 20 Videos"
+target_audience: "College freshmen/sophomores in engineering, motivated high school students"
+total_videos: 20
+estimated_views_per_video: 22000
+estimated_cpm: 2.50
+
+syllabus:
+  - video: 1
+    title: "What is Engineering? The Art of Solving Problems"
+    topic: "Introduction & Motivation"
+    duration_minutes: 12
+    learning_objectives:
+      - "Understand what engineers do (apply science to practical problems)"
+      - "See the main branches: civil, mechanical, aerospace, chemical"
+      - "Know the roadmap: statics → materials → fluids → thermodynamics"
+
+  - video: 2
+    title: "Force Vectors and Vector Operations"
+    topic: "Statics Prerequisites"
+    duration_minutes: 15
+    learning_objectives:
+      - "Add and subtract forces using vector mathematics"
+      - "Resolve forces into rectangular components"
+      - "Use trig to find resultants and components"
+
+  - video: 3
+    title: "Equilibrium Conditions - The Foundation of Statics"
+    topic: "Statics"
+    duration_minutes: 18
+    learning_objectives:
+      - "Understand the two conditions for equilibrium: ΣF = 0, ΣM = 0"
+      - "Apply equilibrium equations to solve for unknowns"
+      - "Recognize statically determinate vs indeterminate systems"
+
+  - video: 4
+    title: "Free Body Diagrams for Engineering Structures"
+    topic: "Statics"
+    duration_minutes: 16
+    learning_objectives:
+      - "Draw accurate FBDs for beams, frames, and machines"
+      - "Identify support reactions: pins, rollers, fixed supports"
+      - "Correctly place internal and external forces"
+
+  - video: 5
+    title: "Truss Analysis - Method of Joints"
+    topic: "Statics"
+    duration_minutes: 22
+    learning_objectives:
+      - "Understand assumptions for ideal trusses"
+      - "Apply method of joints to find all member forces"
+      - "Identify zero-force members for efficiency"
+
+  - video: 6
+    title: "Truss Analysis - Method of Sections"
+    topic: "Statics"
+    duration_minutes: 20
+    learning_objectives:
+      - "Cut through a truss to expose internal forces"
+      - "Apply equilibrium equations to the cut section"
+      - "Know when to use sections vs joints"
+
+  - video: 7
+    title: "Centroids and Center of Gravity"
+    topic: "Statics"
+    duration_minutes: 18
+    learning_objectives:
+      - "Find centroid of composite areas"
+      - "Understand the relationship between centroid and center of gravity"
+      - "Apply centroids to locate resultant forces"
+
+  - video: 8
+    title: "Moment of Inertia - Area Moments"
+    topic: "Statics"
+    duration_minutes: 20
+    learning_objectives:
+      - "Understand Ix, Iy, and polar moment of inertia"
+      - "Calculate moments of inertia for composite areas"
+      - "Apply parallel axis theorem"
+
+  - video: 9
+    title: "Stress and Strain - The Language of Materials"
+    topic: "Strength of Materials"
+    duration_minutes: 18
+    learning_objectives:
+      - "Define normal stress (σ = F/A) and strain (ε = ΔL/L)"
+      - "Understand Hooke's Law: σ = Eε"
+      - "Recognize ductile vs brittle material behavior"
+
+  - video: 10
+    title: "Axial Loading and Deformation"
+    topic: "Strength of Materials"
+    duration_minutes: 20
+    learning_objectives:
+      - "Analyze bars under axial loading"
+      - "Calculate deformation using ΔL = FL/AE"
+      - "Handle statically indeterminate axially loaded members"
+
+  - video: 11
+    title: "Torsion in Shafts"
+    topic: "Strength of Materials"
+    duration_minutes: 18
+    learning_objectives:
+      - "Understand shear stress in circular shafts under torsion"
+      - "Apply τ = T·r/J"
+      - "Calculate angular deformation: φ = TL/JG"
+
+  - video: 12
+    title: "Bending Stress in Beams"
+    topic: "Strength of Materials"
+    duration_minutes: 22
+    learning_objectives:
+      - "Understand how beams bend under load"
+      - "Apply flexure formula: σ = My/I"
+      - "Identify neutral axis and maximum stresses"
+
+  - video: 13
+    title: "Shear Stress in Beams"
+    topic: "Strength of Materials"
+    duration_minutes: 18
+    learning_objectives:
+      - "Understand transverse shear in beams"
+      - "Apply shear formula: VQ/Ib"
+      - "Recognize where shear stress is important"
+
+  - video: 14
+    title: "Stress Transformation and Mohr's Circle"
+    topic: "Strength of Materials"
+    duration_minutes: 20
+    learning_objectives:
+      - "Transform stress components between coordinate systems"
+      - "Use Mohr's Circle to find principal stresses"
+      - "Apply failure theories for design"
+
+  - video: 15
+    title: "Pressure and Hydrostatics"
+    topic: "Fluid Mechanics"
+    duration_minutes: 18
+    learning_objectives:
+      - "Understand pressure as P = F/A"
+      - "Apply P = ρgh for fluid pressure at depth"
+      - "Calculate forces on submerged surfaces"
+
+  - video: 16
+    title: "Buoyancy and Archimedes' Principle"
+    topic: "Fluid Mechanics"
+    duration_minutes: 16
+    learning_objectives:
+      - "Calculate buoyant force: FB = ρVg"
+      - "Determine if objects float, sink, or are neutrally buoyant"
+      - "Apply to ship and balloon design"
+
+  - video: 17
+    title: "Fluid Dynamics - Continuity and Bernoulli's Equation"
+    topic: "Fluid Mechanics"
+    duration_minutes: 22
+    learning_objectives:
+      - "Apply continuity equation: A₁v₁ = A₂v₂"
+      - "Use Bernoulli's equation for inviscid flow"
+      - "Connect pressure, velocity, and elevation"
+
+  - video: 18
+    title: "Heat, Work, and the First Law of Thermodynamics"
+    topic: "Thermodynamics"
+    duration_minutes: 20
+    learning_objectives:
+      - "Understand heat vs temperature"
+      - "Define work in thermodynamic systems"
+      - "Apply ΔU = Q - W"
+
+  - video: 19
+    title: "Ideal Gas Law and Thermodynamic Processes"
+    topic: "Thermodynamics"
+    duration_minutes: 20
+    learning_objectives:
+      - "Use PV = nRT for ideal gases"
+      - "Analyze isobaric, isochoric, isothermal, and adiabatic processes"
+      - "Calculate work and heat for each process"
+
+  - video: 20
+    title: "Heat Engines and the Second Law of Thermodynamics"
+    topic: "Thermodynamics"
+    duration_minutes: 18
+    learning_objectives:
+      - "Understand heat engines and thermal efficiency"
+      - "Apply Carnot efficiency: η = 1 - Tc/Th"
+      - "Recognize entropy as the arrow of time"
+
+promotional_tags:
+  - "engineering"
+  - "statics"
+  - "strength of materials"
+  - "fluid mechanics"
+  - "thermodynamics"
+  - "mechanical engineering"
+  - "civil engineering"
+  - "university engineering"
+  - "tutorial"
+  - "learn engineering"

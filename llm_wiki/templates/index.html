@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}LLM Wiki - Home{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>🔍 Ask the Wiki</h2>
+    <form id="query-form">
+        <div style="display: flex; gap: 10px;">
+            <input type="text" id="question" placeholder="Ask a question about your knowledge base..." />
+            <button type="submit">Ask</button>
+        </div>
+    </form>
+    <div id="query-results" class="results"></div>
+</div>
+
+<div class="card">
+    <h2>📚 Stats</h2>
+    <div class="grid">
+        <div style="text-align: center; padding: 20px;">
+            <div style="font-size: 48px; color: #3498db;">{{ concepts_count }}</div>
+            <div>Concepts</div>
+        </div>
+        <div style="text-align: center; padding: 20px;">
+            <div style="font-size: 48px; color: #2ecc71;">{{ articles_count }}</div>
+            <div>Articles</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>🔎 Search</h2>
+    <div style="display: flex; gap: 10px;">
+        <input type="text" id="search-input" placeholder="Search keywords..." />
+        <button onclick="doSearch()">Search</button>
+    </div>
+    <div id="search-results" class="results"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function submitQuery(e) {
+    e.preventDefault();
+    const question = document.getElementById('question').value;
+    const res = await fetch('/api/query', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({question})
+    });
+    const data = await res.json();
+    document.getElementById('query-results').innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+}
+
+async function doSearch() {
+    const q = document.getElementById('search-input').value;
+    const res = await fetch('/api/search?q=' + encodeURIComponent(q));
+    const data = await res.json();
+    let html = '';
+    for (const r of data.results || []) {
+        html += '<div class="result-item"><h3>' + r.title + '</h3><p>' + r.summary + '</p></div>';
+    }
+    document.getElementById('search-results').innerHTML = html || 'No results found';
+}
+
+document.getElementById('query-form').addEventListener('submit', submitQuery);
+</script>
+{% endblock %}

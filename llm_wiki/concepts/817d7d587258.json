@@ -1,0 +1,24 @@
+{
+  "id": "817d7d587258",
+  "name": "Triangles",
+  "category": "general",
+  "summary": "\"\"\"\nManim Template: Geometry - Circles and Triangles",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "color",
+    "self",
+    "text",
+    "down",
+    "right",
+    "angle",
+    "title",
+    "circle",
+    "triangle",
+    "theorem"
+  ],
+  "created_at": "2026-04-08T22:22:40.799750",
+  "updated_at": "2026-04-08T22:22:40.799751"
+}

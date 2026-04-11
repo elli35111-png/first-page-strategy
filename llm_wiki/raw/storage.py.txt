@@ -1,0 +1,132 @@
+"""
+Fix My Name Online — Data Storage Module
+Copyright (c) 2026 MadisonJade Pty Ltd. All Rights Reserved.
+"""
+
+import json
+import os
+from datetime import datetime
+from pathlib import Path
+
+DATA_DIR = Path(__file__).parent / "data"
+DATA_DIR.mkdir(exist_ok=True)
+
+LOGS_FILE = DATA_DIR / "logs.json"
+SETTINGS_FILE = DATA_DIR / "settings.json"
+ALERTS_FILE = DATA_DIR / "alerts.json"
+
+
+def _load_json(path, default):
+    if path.exists():
+        try:
+            with open(path, "r") as f:
+                return json.load(f)
+        except (json.JSONDecodeError, IOError):
+            return default
+    return default
+
+
+def _save_json(path, data):
+    with open(path, "w") as f:
+        json.dump(data, f, indent=2, default=str)
+
+
+# --- Logs ---
+def get_logs():
+    return _load_json(LOGS_FILE, [])
+
+
+def add_log(entry):
+    logs = get_logs()
+    entry["id"] = str(datetime.now().timestamp())
+    entry["timestamp"] = datetime.now().isoformat()
+    logs.insert(0, entry)
+    # Keep last 500 entries
+    logs = logs[:500]
+    _save_json(LOGS_FILE, logs)
+    return entry
+
+
+def clear_logs():
+    _save_json(LOGS_FILE, [])
+
+
+# --- Settings ---
+def get_settings():
+    defaults = {
+        "tier": "free",
+        "anthropic_api_key": os.environ.get("ANTHROPIC_API_KEY", ""),
+        "daily_generations": 0,
+        "last_generation_date": None,
+        "pro_unlocked": False,
+        # User profile for auto-fill
+        "full_name": "",
+        "email": "",
+        "phone": "",
+        "address": "",
+    }
+    return {**defaults, **_load_json(SETTINGS_FILE, {})}
+
+
+def update_settings(updates):
+    settings = get_settings()
+    settings.update(updates)
+    _save_json(SETTINGS_FILE, settings)
+    return settings
+
+
+def increment_daily_generations():
+    settings = get_settings()
+    today = datetime.now().date().isoformat()
+    if settings.get("last_generation_date") != today:
+        settings["daily_generations"] = 0
+        settings["last_generation_date"] = today
+    settings["daily_generations"] += 1
+    _save_json(SETTINGS_FILE, settings)
+    return settings["daily_generations"]
+
+
+# --- Alerts ---
+def get_alerts():
+    return _load_json(ALERTS_FILE, [])
+
+
+def add_alert(keyword, frequency="daily"):
+    alerts = get_alerts()
+    alert = {
+        "id": str(datetime.now().timestamp()),
+        "keyword": keyword,
+        "frequency": frequency,
+        "created_at": datetime.now().isoformat(),
+        "last_check": None,
+        "mentions": [],
+    }
+    alerts.append(alert)
+    _save_json(ALERTS_FILE, alerts)
+    return alert
+
+
+def update_alert(alert_id, updates):
+    alerts = get_alerts()
+    for i, a in enumerate(alerts):
+        if a["id"] == alert_id:
+            alerts[i].update(updates)
+            break
+    _save_json(ALERTS_FILE, alerts)
+
+
+def delete_alert(alert_id):
+    alerts = get_alerts()
+    alerts = [a for a in alerts if a["id"] != alert_id]
+    _save_json(ALERTS_FILE, alerts)
+
+
+def add_mention_to_alert(alert_id, mention):
+    alerts = get_alerts()
+    for a in alerts:
+        if a["id"] == alert_id:
+            a.setdefault("mentions", []).insert(0, mention)
+            a["mentions"] = a["mentions"][:50]  # Keep last 50
+            a["last_check"] = datetime.now().isoformat()
+            break
+    _save_json(ALERTS_FILE, alerts)

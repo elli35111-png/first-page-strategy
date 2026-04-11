@@ -1,0 +1,43 @@
+2026-04-11 11:08:16,986 | INFO | ============================================================
+2026-04-11 11:08:16,986 | INFO | JOHNNY v2 — Market Research Agent — Starting
+2026-04-11 11:08:16,986 | INFO | ============================================================
+2026-04-11 11:08:16,995 | INFO | Databases initialized
+2026-04-11 11:08:16,995 | INFO | [1/5] Scanning Google Trends...
+2026-04-11 11:08:16,995 | WARNING | pytrends not installed — using fallback data. Run: pip install pytrends
+2026-04-11 11:08:16,995 | INFO |   → Found 25 trending topics
+2026-04-11 11:08:16,995 | INFO | [2/5] Analyzing YouTube competitors...
+2026-04-11 11:08:16,995 | WARNING | YouTube API init failed: No module named 'googleapiclient'
+2026-04-11 11:08:16,996 | INFO |   → Analyzed 50 competitor videos
+2026-04-11 11:08:16,996 | INFO | [3/5] Researching keywords...
+2026-04-11 11:08:16,996 | INFO |   → Researched 50 keywords
+2026-04-11 11:08:16,996 | INFO | [4/5] Forecasting trends...
+2026-04-11 11:08:16,997 | INFO |   → Generated 3 trend forecasts
+2026-04-11 11:08:16,997 | INFO | [5/5] Generating content topics...
+2026-04-11 11:08:16,997 | INFO |   → Generated 76 ranked content topics
+2026-04-11 11:08:17,002 | INFO | Generating reports...
+2026-04-11 11:08:18,611 | INFO | Telegram alert sent successfully
+2026-04-11 11:08:18,612 | INFO | 
+2026-04-11 11:08:18,613 | INFO | ============================================================
+2026-04-11 11:08:18,613 | INFO | JOHNNY COMPLETE
+2026-04-11 11:08:18,613 | INFO | ============================================================
+2026-04-11 11:08:18,613 | INFO |   ⏱ Execution time: 1.6 seconds
+2026-04-11 11:08:18,613 | INFO |   📊 Topics analyzed: 76
+2026-04-11 11:08:18,613 | INFO |   📈 Trends found: 25
+2026-04-11 11:08:18,613 | INFO |   📺 Competitor videos: 50
+2026-04-11 11:08:18,613 | INFO |   🔑 Keywords researched: 50
+2026-04-11 11:08:18,613 | INFO | 
+2026-04-11 11:08:18,613 | INFO |   🏆 TOP TOPICS:
+2026-04-11 11:08:18,614 | INFO |     1. Limits: Complete Guide
+2026-04-11 11:08:18,614 | INFO |        Views: 747,938 | CPM: $7.0 | Competition: 0.60
+2026-04-11 11:08:18,614 | INFO |     2. Keyword Research: Complete Guide
+2026-04-11 11:08:18,614 | INFO |        Views: 713,679 | CPM: $7.0 | Competition: 0.60
+2026-04-11 11:08:18,614 | INFO |     3. The Secret to F=ma
+2026-04-11 11:08:18,614 | INFO |        Views: 520,431 | CPM: $7.0 | Competition: 0.60
+2026-04-11 11:08:18,614 | INFO |     4. Thermodynamics: Complete Guide
+2026-04-11 11:08:18,614 | INFO |        Views: 506,182 | CPM: $7.0 | Competition: 0.60
+2026-04-11 11:08:18,614 | INFO |     5. How To Rank On Google — Complete Guide
+2026-04-11 11:08:18,614 | INFO |        Views: 98,000 | CPM: $5.0 | Competition: 0.40
+2026-04-11 11:08:18,614 | INFO | 
+2026-04-11 11:08:18,615 | INFO |   📁 Full report: /Users/ellicakar/first_page_strategy/johnny_data/latest_topics.json
+2026-04-11 11:08:18,615 | INFO |   📊 CSV export: /Users/ellicakar/first_page_strategy/johnny_data/topics_export.csv
+2026-04-11 11:08:18,615 | INFO | ============================================================

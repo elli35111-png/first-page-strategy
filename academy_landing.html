@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Page Academy | Learn Engineering & Mathematics</title>
+    <meta name="description" content="Master calculus, physics, and engineering concepts with AI-powered animated videos. Learn at your own pace with expert-crafted educational content.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --secondary: #00bcd4;
+            --accent: #ff6b35;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --gray: #64748b;
+            --gray-light: #94a3b8;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Top Banner Ad */
+        .ad-banner-top {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: var(--gray-light);
+            text-align: center;
+            padding: 8px 16px;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .ad-banner-top a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600 !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(180deg, var(--dark) 0%, var(--dark-light) 100%);
+            color: white;
+            padding: 80px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(26, 115, 232, 0.2);
+            color: var(--secondary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid rgba(0, 188, 212, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--gray-light);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 48px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray-light);
+            margin-top: 4px;
+        }
+
+        /* Ad Sidebar Layout */
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+
+        /* Sidebar Ad */
+        .sidebar-ad {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .ad-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .ad-card.ad-sidebar {
+            min-height: 600px;
+        }
+
+        .ad-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+            margin-bottom: 12px;
+        }
+
+        .ad-placeholder {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px;
+            color: var(--gray);
+            font-size: 13px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .ad-placeholder.large {
+            min-height: 400px;
+        }
+
+        .ad-placeholder .icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        /* Featured Video */
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .section-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .video-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: var(--dark-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-thumbnail .play-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--dark);
+            transition: transform 0.2s;
+        }
+
+        .video-card:hover .play-icon {
+            transform: scale(1.1);
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .video-info {
+            padding: 16px;
+        }
+
+        .video-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .video-topic {
+            background: var(--primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .topic-physics { background: #8b5cf6; }
+        .topic-calculus { background: #10b981; }
+        .topic-math { background: #f59e0b; }
+        .topic-engineering { background: #ef4444; }
+
+        /* In-Content Ad */
+        .ad-in-content {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 32px 0;
+            border: 2px dashed #f59e0b;
+        }
+
+        .ad-in-content .ad-label {
+            color: #92400e;
+        }
+
+        .ad-in-content-inner {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .ad-in-content .ad-icon {
+            width: 60px;
+            height: 60px;
+            background: #f59e0b;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .ad-in-content-text h4 {
+            color: #78350f;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .ad-in-content-text p {
+            color: #92400e;
+            font-size: 13px;
+        }
+
+        /* Topics Section */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .topic-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .topic-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.15);
+        }
+
+        .topic-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .topic-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .topic-card p {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* Email Signup */
+        .email-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a56db 100%);
+            border-radius: 20px;
+            padding: 48px;
+            color: white;
+            text-align: center;
+            margin: 48px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .email-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .email-section h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .email-section p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .email-form input {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 10px;
+            border: none;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .email-form button {
+            background: var(--dark);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .email-form button:hover {
+            background: #000;
+        }
+
+        /* Revenue Calculator */
+        .revenue-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 48px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .revenue-section h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .revenue-section > p {
+            color: var(--gray);
+            margin-bottom: 32px;
+        }
+
+        .calculator {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .calc-input {
+            margin-bottom: 20px;
+        }
+
+        .calc-input label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .calc-input input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .calc-result {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .calc-result .label {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .calc-result .value {
+            font-size: 40px;
+            font-weight: 800;
+            color: #10b981;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .calc-result .sub {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--gray-light);
+            padding: 48px 32px 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            margin-top: 16px;
+            max-width: 300px;
+        }
+
+        .footer-links h4 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        /* Bottom Sticky Ad */
+        .sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--dark);
+            padding: 12px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 90;
+            display: none;
+        }
+
+        .sticky-bar.show {
+            display: flex;
+        }
+
+        .sticky-bar-content {
+            color: white;
+            font-size: 14px;
+        }
+
+        .sticky-bar-cta {
+            background: var(--accent);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Ad Placements Markers (for reference - would be dynamic in production) */
+        .ad-zone {
+            position: relative;
+        }
+
+        .ad-zone::after {
+            content: 'AD PLACEMENT';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .ad-zone:hover::after {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .sidebar-ad {
+                display: none;
+            }
+            .topics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero-stats {
+                gap: 24px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            .email-form {
+                flex-direction: column;
+            }
+            .calculator {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner Ad -->
+    <div class="ad-banner-top">
+        <span>Advertisement</span> — <a href="#">Master SEO in 30 days — Free Course | SEMrush Academy</a>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">FP</div>
+            First Page <span>Academy</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#topics">Topics</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#subscribe" class="nav-cta">Subscribe Free</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 AI-Powered Educational Videos</div>
+            <h1>Master <span>Engineering</span> & <span>Mathematics</span></h1>
+            <p>Calculus, physics, and engineering concepts explained through stunning AI-animated videos. Join 10,000+ students learning the smart way.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">47</div>
+                    <div class="stat-label">Video Courses</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">10K+</div>
+                    <div class="stat-label">Students</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">4.9</div>
+                    <div class="stat-label">Avg Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content + Sidebar Ad Layout -->
+    <div class="content-wrapper">
+        <!-- Main Content -->
+        <main>
+            <!-- Featured Videos Section -->
+            <section class="section" id="courses">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Courses</h2>
+                    <a href="#" class="section-link">View All →</a>
+                </div>
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <div class="play-icon">▶</div>
+                            <span class="video-duration">12:34</span>
+                        </div>
+                        <div class="video-info">
+                            <span class="video-topic topic-calculus">Calculus</span>
+                            <h3 class="video-title">The Chain Rule — Differentiate Any Composite Function</h3>
+                            <div class="video-meta">
+                                <span>24,521 views</span>
+                                <span>2 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <div class="play-icon">▶</div>
+                            <span class="video-duration">18:22</span>
+                        </div>
+                        <div class="video-info">
+                            <span class="video-topic topic-physics">Physics</span>
+                            <h3 class="video-title">Newton's First Law — Objects in Motion</h3>
+                            <div class="video-meta">
+                                <span>18,340 views</span>
+                                <span>1 week ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <div class="play-icon">▶</div>
+                            <span class="video-duration">15:47</span>
+                        </div>
+                        <div class="video-info">
+                            <span class="video-topic topic-physics">Physics</span>
+                            <h3 class="video-title">Newton's Second Law — F = ma Explained</h3>
+                            <div class="video-meta">
+                                <span>15,892 views</span>
+                                <span>2 weeks ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <div class="play-icon">▶</div>
+                            <span class="video-duration">11:58</span>
+                        </div>
+                        <div class="video-info">
+                            <span class="video-topic topic-math">Mathematics</span>
+                            <h3 class="video-title">Quadratic Formula — The Discriminant Explained</h3>
+                            <div class="video-meta">
+                                <span>12,445 views</span>
+                                <span>3 weeks ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- In-Content Ad -->
+            <div class="ad-in-content">
+                <div class="ad-label">Advertisement</div>
+                <div class="ad-in-content-inner">
+                    <div class="ad-icon">📐</div>
+                    <div class="ad-in-content-text">
+                        <h4>Engineering Students: Get 40% Off Wolfram Alpha</h4>
+                        <p>Premium computational engine for math, physics, and engineering. Use code FIRSTPAGE</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topics Section -->
+            <section class="section" id="topics">
+                <div class="section-header">
+                    <h2 class="section-title">Explore Topics</h2>
+                </div>
+                <div class="topics-grid">
+                    <div class="topic-card">
+                        <div class="topic-icon">∫</div>
+                        <h3>Calculus</h3>
+                        <p>Derivatives, integrals, limits</p>
+                    </div>
+                    <div class="topic-card">
+                        <div class="topic-icon">⚡</div>
+                        <h3>Physics</h3>
+                        <p>Mechanics, thermodynamics</p>
+                    </div>
+                    <div class="topic-card">
+                        <div class="topic-icon">📊</div>
+                        <h3>Statistics</h3>
+                        <p>Probability, distributions</p>
+                    </div>
+                    <div class="topic-card">
+                        <div class="topic-icon">🔧</div>
+                        <h3>Engineering</h3>
+                        <p>Circuit analysis, mechanics</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Revenue Calculator -->
+            <section class="revenue-section">
+                <h2>Estimate Your Potential Earnings</h2>
+                <p>Based on current educational content CPM rates ($10-20 CPM for engineering/math)</p>
+                <div class="calculator">
+                    <div class="calc-inputs">
+                        <div class="calc-input">
+                            <label>Monthly Views</label>
+                            <input type="number" id="viewsInput" value="50000" min="0" step="1000">
+                        </div>
+                        <div class="calc-input">
+                            <label>Average CPM ($)</label>
+                            <input type="number" id="cpmInput" value="15" min="0" step="1">
+                        </div>
+                    </div>
+                    <div class="calc-result">
+                        <div class="label">Estimated Monthly Revenue</div>
+                        <div class="value" id="revenueOutput">$750</div>
+                        <div class="sub">Based on 70% RPM retention after YouTube's cut</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Email Signup -->
+            <section class="email-section" id="subscribe">
+                <h2>Get Free Course Updates</h2>
+                <p>Join 10,000+ students. New videos every week, no spam ever.</p>
+                <form class="email-form">
+                    <input type="email" placeholder="Enter your email address">
+                    <button type="submit">Subscribe Free</button>
+                </form>
+            </section>
+        </main>
+
+        <!-- Sidebar Ads -->
+        <aside class="sidebar-ad">
+            <!-- Display Ad 1 -->
+            <div class="ad-card">
+                <div class="ad-label">Advertisement</div>
+                <div class="ad-placeholder">
+                    <div class="icon">🎓</div>
+                    <strong>Online Tutoring Platform</strong>
+                    <p style="margin-top: 8px; font-size: 12px;">Top-rated tutors for calculus & physics — 1st session free</p>
+                </div>
+            </div>
+
+            <!-- Display Ad 2 -->
+            <div class="ad-card">
+                <div class="ad-label">Advertisement</div>
+                <div class="ad-placeholder large">
+                    <div class="icon">📚</div>
+                    <strong>Interactive Math Tool</strong>
+                    <p style="margin-top: 8px; font-size: 12px;">Graphing calculator, solver & more</p>
+                </div>
+            </div>
+
+            <!-- Display Ad 3 -->
+            <div class="ad-card">
+                <div class="ad-label">Advertisement</div>
+                <div class="ad-placeholder">
+                    <div class="icon">💻</div>
+                    <strong>Engineering Software</strong>
+                    <p style="margin-top: 8px; font-size: 12px;">CAD tools for students — free trial</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo" style="color: white;">
+                    <div class="logo-icon">FP</div>
+                    First Page <span>Academy</span>
+                </div>
+                <p>AI-powered educational videos for engineering and mathematics students. Learn faster with animated explanations.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Courses</h4>
+                <ul>
+                    <li><a href="#">Calculus</a></li>
+                    <li><a href="#">Physics</a></li>
+                    <li><a href="#">Engineering</a></li>
+                    <li><a href="#">Statistics</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Advertise</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 First Page Academy. All rights reserved.</span>
+            <span>Monetized with Google AdSense</span>
+        </div>
+    </footer>
+
+    <!-- Bottom Sticky Ad (appears after scrolling) -->
+    <div class="sticky-bar" id="stickyBar">
+        <div class="sticky-bar-content">🎓 <strong>Engineering Students:</strong> Get Wolfram Alpha Pro — 40% off with code FIRSTPAGE</div>
+        <a href="#" class="sticky-bar-cta">Claim Offer</a>
+    </div>
+
+    <script>
+        // Revenue Calculator
+        const viewsInput = document.getElementById('viewsInput');
+        const cpmInput = document.getElementById('cpmInput');
+        const revenueOutput = document.getElementById('revenueOutput');
+
+        function calculateRevenue() {
+            const views = parseInt(viewsInput.value) || 0;
+            const cpm = parseInt(cpmInput.value) || 0;
+            // RPM is approximately CPM * 0.7 (YouTube takes 45%, then 45% of remaining for AdSense)
+            // Actually: RPM = (CPM / 1000) * views * 0.55
+            const rpm = (cpm / 1000) * views * 0.55;
+            revenueOutput.textContent = '$' + Math.round(rpm).toLocaleString();
+        }
+
+        viewsInput.addEventListener('input', calculateRevenue);
+        cpmInput.addEventListener('input', calculateRevenue);
+
+        // Sticky bar appears after scrolling
+        let stickyShown = false;
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 800 && !stickyShown) {
+                document.getElementById('stickyBar').classList.add('show');
+                stickyShown = true;
+            }
+        });
+    </script>
+</body>
+</html>

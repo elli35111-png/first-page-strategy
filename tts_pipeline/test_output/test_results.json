@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-04-08T22:12:18.766961",
+  "elevenlabs_configured": false,
+  "results": [
+    {
+      "script": "calculus_derivative_script.txt",
+      "success": true,
+      "audio_file": "/Users/ellicakar/first_page_strategy/tts_pipeline/test_output/audio/calculus_derivative_script_audio.aiff",
+      "video_file": "/Users/ellicakar/first_page_strategy/tts_pipeline/test_output/video/calculus_derivative_script_video.mp4",
+      "error": null
+    },
+    {
+      "script": "physics_mechanics_script.txt",
+      "success": true,
+      "audio_file": "/Users/ellicakar/first_page_strategy/tts_pipeline/test_output/audio/physics_mechanics_script_audio.aiff",
+      "video_file": "/Users/ellicakar/first_page_strategy/tts_pipeline/test_output/video/physics_mechanics_script_video.mp4",
+      "error": null
+    },
+    {
+      "script": "seo_tips_script.txt",
+      "success": true,
+      "audio_file": "/Users/ellicakar/first_page_strategy/tts_pipeline/test_output/audio/seo_tips_script_audio.aiff",
+      "video_file": "/Users/ellicakar/first_page_strategy/tts_pipeline/test_output/video/seo_tips_script_video.mp4",
+      "error": null
+    }
+  ]
+}

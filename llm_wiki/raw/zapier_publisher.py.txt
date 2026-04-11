@@ -1,0 +1,602 @@
+"""
+Fix My Name Online — Zapier Publishing Integration
+Copyright (c) 2026 MadisonJade Pty Ltd. All Rights Reserved.
+
+Bridges content_generator.py output to zapier_wrapper.py for automated publishing.
+"""
+
+import os
+import sys
+import json
+import streamlit as st
+from typing import Dict, List, Optional, Any
+
+# Add project root to path for imports
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from zapier_wrapper import ZapierClient, ContentPublisher, check_sdk_status
+
+
+# ============================================================================
+# CONTENT TYPE → PLATFORM MAPPING
+# ============================================================================
+
+# Maps content types from content_generator.py to publishing platforms
+CONTENT_TO_PLATFORM_MAP = {
+    "professional_bio": [
+        {"platform": "linkedin", "action": "create_post", "input_key": "text"},
+        {"platform": "wordpress", "action": "create_post", "input_key": "content"},
+    ],
+    "linkedin_post": [
+        {"platform": "linkedin", "action": "create_post", "input_key": "text"},
+    ],
+    "medium_article": [
+        {"platform": "medium", "action": "create_post", "input_key": "content"},
+    ],
+    "twitter_thread": [
+        {"platform": "twitter", "action": "create_tweet", "input_key": "text"},
+    ],
+    "brand_statement": [
+        {"platform": "linkedin", "action": "create_post", "input_key": "text"},
+        {"platform": "wordpress", "action": "create_post", "input_key": "content"},
+    ],
+    "seo_about": [
+        {"platform": "wordpress", "action": "create_post", "input_key": "content"},
+        {"platform": "blogger", "action": "create_post", "input_key": "content"},
+    ],
+    "social_bios": [
+        {"platform": "twitter", "action": "create_tweet", "input_key": "text"},
+        {"platform": "linkedin", "action": "create_post", "input_key": "text"},
+    ],
+    "quora_answer": [
+        {"platform": "reddit", "action": "create_post", "input_key": "text"},  # Quora not in SDK yet
+    ],
+    "youtube_script": [
+        {"platform": "youtube", "action": "update_video_description", "input_key": "description"},
+    ],
+    "reddit_post": [
+        {"platform": "reddit", "action": "create_post", "input_key": "text"},
+    ],
+    "newsletter": [
+        {"platform": "substack", "action": "create_newsletter", "input_key": "body"},
+        {"platform": "mailchimp", "action": "create_campaign", "input_key": "html_content"},
+    ],
+    "guest_blog": [
+        {"platform": "medium", "action": "create_post", "input_key": "content"},
+        {"platform": "wordpress", "action": "create_post", "input_key": "content"},
+    ],
+    "press_release": [
+        {"platform": "wordpress", "action": "create_post", "input_key": "content"},
+    ],
+    "product_description": [
+        {"platform": "facebook", "action": "create_post", "input_key": "message"},
+    ],
+    "reddit_comment": [
+        {"platform": "reddit", "action": "create_post", "input_key": "text"},
+    ],
+    "tiktok_script": [
+        {"platform": "youtube", "action": "update_video_description", "input_key": "description"},
+    ],
+    "industry_insight": [
+        {"platform": "linkedin", "action": "create_post", "input_key": "text"},
+        {"platform": "medium", "action": "create_post", "input_key": "content"},
+    ],
+    "testimonial": [
+        {"platform": "linkedin", "action": "create_post", "input_key": "text"},
+    ],
+    "faq_answer": [
+        {"platform": "reddit", "action": "create_post", "input_key": "text"},
+    ],
+    "linkedin_message": [
+        {"platform": "linkedin", "action": "create_post", "input_key": "text"},
+    ],
+}
+
+
+# ============================================================================
+# PUBLISHER INTERFACE CLASS
+# ============================================================================
+
+class ZapierPublisher:
+    """
+    High-level publisher that takes generated content and publishes to Zapier.
+
+    Usage:
+        publisher = ZapierPublisher()
+        results = publisher.publish_content(generated_content, platforms=["medium", "linkedin"])
+    """
+
+    def __init__(self, connection_map: Dict[str, str] = None):
+        """
+        Initialize the publisher.
+
+        Args:
+            connection_map: Dict mapping platform -> Zapier connection name/id
+                             e.g., {"medium": "my-medium-account", "linkedin": "my-li-account"}
+        """
+        self.connection_map = connection_map or self._load_connection_map()
+        self._client = None
+        self._content_publisher = None
+
+    def _load_connection_map(self) -> Dict[str, str]:
+        """Load connection map from settings/storage."""
+        try:
+            from storage import get_settings
+            settings = get_settings() or {}
+            return settings.get("zapier_connections", {})
+        except:
+            return {}
+
+    def _save_connection_map(self):
+        """Persist connection map to storage."""
+        try:
+            from storage import get_settings, update_settings
+            settings = get_settings() or {}
+            settings["zapier_connections"] = self.connection_map
+            update_settings(settings)
+        except:
+            pass
+
+    @property
+    def client(self) -> ZapierClient:
+        """Lazy initialization of Zapier client."""
+        if self._client is None:
+            self._client = ZapierClient()
+        return self._client
+
+    @property
+    def content_publisher(self) -> ContentPublisher:
+        """Lazy initialization of content publisher."""
+        if self._content_publisher is None:
+            self._content_publisher = ContentPublisher(self.client)
+        return self._content_publisher
+
+    def set_connection(self, platform: str, connection_name: str):
+        """
+        Set the Zapier connection for a platform.
+
+        Args:
+            platform: Platform name (e.g., "medium", "linkedin")
+            connection_name: Zapier connection name or ID
+        """
+        self.connection_map[platform] = connection_name
+        self._save_connection_map()
+
+    def get_available_connections(self) -> List[Dict]:
+        """
+        Get all available Zapier connections for the authenticated user.
+
+        Returns:
+            List of connection objects
+        """
+        return self.client.list_connections()
+
+    def publish_content(
+        self,
+        content: Dict[str, str],
+        content_type: str = None,
+        platforms: List[str] = None,
+        status: str = "draft",
+        show_progress: bool = True
+    ) -> Dict[str, Any]:
+        """
+        Publish generated content to specified platforms.
+
+        Args:
+            content: Dict of content pieces from content_generator.py
+            content_type: Specific content type to publish (e.g., "medium_article")
+                         If None, publishes all content types to appropriate platforms.
+            platforms: List of platforms to publish to. If None, uses all applicable.
+            status: "draft" or "public"
+            show_progress: Whether to print progress (for Streamlit, use st.progress)
+
+        Returns:
+            Dict of results by platform
+        """
+        results = {
+            "success": [],
+            "failed": [],
+            "details": {}
+        }
+
+        # Determine which content types to publish
+        if content_type:
+            content_items = [(content_type, content.get(content_type, ""))]
+        else:
+            content_items = [(k, v) for k, v in content.items() if isinstance(v, str) and v]
+
+        if show_progress:
+            print(f"Publishing {len(content_items)} content types...")
+
+        for content_key, content_value in content_items:
+            if not content_value:
+                continue
+
+            # Get platform mappings for this content type
+            platform_configs = CONTENT_TO_PLATFORM_MAP.get(content_key, [])
+
+            for config in platform_configs:
+                platform = config["platform"]
+
+                # Filter by requested platforms if specified
+                if platforms and platform not in platforms:
+                    continue
+
+                connection = self.connection_map.get(platform)
+                if not connection:
+                    results["failed"].append({
+                        "platform": platform,
+                        "content_type": content_key,
+                        "error": f"No connection configured for {platform}. Run /zapier_setup to connect."
+                    })
+                    continue
+
+                try:
+                    if platform in ["wordpress", "medium", "blogger", "ghost", "tumblr"]:
+                        # Blog post
+                        title = self._extract_title(content_key, content_value)
+                        result = self.content_publisher.publish_blog_post(
+                            platform=platform,
+                            title=title,
+                            content=content_value,
+                            status=status,
+                            connection=connection
+                        )
+
+                    elif platform in ["linkedin", "twitter", "facebook", "reddit"]:
+                        # Social post
+                        result = self.content_publisher.publish_social_post(
+                            platform=platform,
+                            content=content_value[:280] if platform == "twitter" else content_value,
+                            connection=connection
+                        )
+
+                    elif platform in ["substack", "mailchimp"]:
+                        # Newsletter
+                        subject = self._extract_title(content_key, content_value)
+                        result = self.content_publisher.publish_newsletter(
+                            platform=platform,
+                            subject=subject,
+                            content=content_value,
+                            connection=connection
+                        )
+
+                    else:
+                        result = {"success": False, "error": f"Unsupported platform: {platform}"}
+
+                    if result.get("success"):
+                        results["success"].append({
+                            "platform": platform,
+                            "content_type": content_key,
+                            "url": result.get("url", "")
+                        })
+                    else:
+                        results["failed"].append({
+                            "platform": platform,
+                            "content_type": content_key,
+                            "error": result.get("error", "Unknown error")
+                        })
+
+                except Exception as e:
+                    results["failed"].append({
+                        "platform": platform,
+                        "content_type": content_key,
+                        "error": str(e)
+                    })
+
+        results["total_success"] = len(results["success"])
+        results["total_failed"] = len(results["failed"])
+        return results
+
+    def _extract_title(self, content_type: str, content: str) -> str:
+        """Extract a title from content."""
+        # Try first line as title
+        first_line = content.split("\n")[0].strip()
+        if len(first_line) > 5 and len(first_line) < 200:
+            return first_line
+
+        # Fallback to content type based title
+        titles = {
+            "professional_bio": "Professional Biography",
+            "linkedin_post": "LinkedIn Post",
+            "medium_article": "Article",
+            "twitter_thread": "Thread",
+            "brand_statement": "Brand Statement",
+            "seo_about": "About Me",
+            "social_bios": "Social Bio",
+            "quora_answer": "Quora Answer",
+            "youtube_script": "Video Script",
+            "reddit_post": "Reddit Post",
+            "newsletter": "Newsletter",
+            "guest_blog": "Guest Blog Post",
+            "press_release": "Press Release",
+            "product_description": "Product Description",
+            "reddit_comment": "Reddit Comment",
+            "tiktok_script": "TikTok Script",
+            "industry_insight": "Industry Insight",
+            "testimonial": "Testimonial",
+            "faq_answer": "FAQ Answer",
+            "linkedin_message": "LinkedIn Message",
+        }
+        return titles.get(content_type, "Published Content")
+
+    def publish_all(
+        self,
+        all_generated_content: List[Dict],
+        platforms: List[str] = None,
+        status: str = "draft"
+    ) -> Dict[str, Any]:
+        """
+        Publish multiple batches of content.
+
+        Args:
+            all_generated_content: List of content dicts (from generate_bulk)
+            platforms: Platforms to target
+            status: "draft" or "public"
+
+        Returns:
+            Aggregated results
+        """
+        all_results = {
+            "batches": [],
+            "total_success": 0,
+            "total_failed": 0
+        }
+
+        for i, content in enumerate(all_generated_content):
+            batch_result = self.publish_content(
+                content=content,
+                platforms=platforms,
+                status=status,
+                show_progress=False
+            )
+            batch_result["batch"] = i + 1
+            all_results["batches"].append(batch_result)
+            all_results["total_success"] += batch_result.get("total_success", 0)
+            all_results["total_failed"] += batch_result.get("total_failed", 0)
+
+        return all_results
+
+
+# ============================================================================
+# STREAMLIT UI HELPERS
+# ============================================================================
+
+def render_publish_button(content: Dict, platforms: List[str] = None):
+    """
+    Render a publish button in Streamlit.
+
+    Args:
+        content: Generated content dict from content_generator.py
+        platforms: Optional list of platforms to pre-filter
+
+    Returns:
+        True if publishing was triggered
+    """
+    if "zapier_publisher" not in st.session_state:
+        st.session_state.zapier_publisher = ZapierPublisher()
+
+    publisher = st.session_state.zapier_publisher
+
+    # Check SDK status first
+    try:
+        status = check_sdk_status()
+        if not status.get("node_installed"):
+            st.warning("⚠️ Node.js not installed. Install from https://nodejs.org to enable publishing.")
+            return False
+        if not status.get("sdk_installed"):
+            st.warning("⚠️ Zapier SDK not installed. Run: `npm install @zapier/zapier-sdk` in the project directory.")
+            return False
+    except:
+        pass
+
+    # Publish button
+    if st.button("🚀 PUBLISH TO PLATFORMS", type="primary", use_container_width=True):
+        if not publisher.connection_map:
+            st.error("No Zapier connections configured. Click 'Setup Zapier' first.")
+            return False
+
+        with st.spinner("Publishing to platforms..."):
+            results = publisher.publish_content(content, platforms=platforms)
+
+        # Show results
+        if results["total_success"] > 0:
+            st.success(f"✅ Published to {results['total_success']} platform(s)!")
+
+            for r in results["success"]:
+                if r.get("url"):
+                    st.markdown(f"- [{r['platform']}]({r['url']})")
+                else:
+                    st.markdown(f"- {r['platform']} ({r['content_type']})")
+
+        if results["total_failed"] > 0:
+            st.warning(f"⚠️ {results['total_failed']} failed:")
+            for r in results["failed"]:
+                st.markdown(f"- {r['platform']}: {r['error']}")
+
+        return True
+
+    return False
+
+
+def render_zapier_setup_ui():
+    """
+    Render the Zapier setup UI in Streamlit.
+
+    Shows connection status and allows configuring connections.
+    """
+    st.subheader("🔗 Zapier Connections")
+
+    publisher = ZapierPublisher()
+
+    # Check status
+    try:
+        status = check_sdk_status()
+
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            if status.get("node_installed"):
+                st.success("✅ Node.js installed")
+            else:
+                st.error("❌ Node.js not installed")
+        with col2:
+            if status.get("sdk_installed"):
+                st.success("✅ Zapier SDK installed")
+            else:
+                st.warning("⚠️ SDK not installed")
+        with col3:
+            if status.get("authenticated"):
+                st.success("✅ Authenticated")
+            else:
+                st.warning("⚠️ Not authenticated")
+
+        if not status.get("sdk_installed"):
+            if st.button("📦 Install SDK"):
+                with st.spinner("Installing..."):
+                    from zapier_wrapper import install_sdk
+                    if install_sdk():
+                        st.success("SDK installed! Restart the app.")
+                    else:
+                        st.error("Installation failed. Check Node.js and npm.")
+    except Exception as e:
+        st.info(f"Run setup: `cd {os.path.dirname(os.path.abspath(__file__))} && npm install @zapier/zapier-sdk @zapier/zapier-sdk-cli`")
+
+    st.divider()
+
+    # Show available connections
+    st.markdown("### Connected Platforms")
+
+    connections = publisher.get_available_connections()
+
+    if connections:
+        for conn in connections:
+            platform = conn.get("app", conn.get("title", "Unknown"))
+            conn_id = conn.get("id", "")
+            st.write(f"• **{platform}** — {conn_id}")
+    else:
+        st.info("No connections yet. Add apps in your Zapier dashboard.")
+
+    # Connection configuration
+    st.markdown("### Configure Connection for Platform")
+
+    platform_select = st.selectbox(
+        "Select platform to connect",
+        ["medium", "wordpress", "linkedin", "twitter", "blogger", "substack", "reddit", "facebook"]
+    )
+
+    connection_name = st.text_input(
+        "Connection name/alias",
+        placeholder="e.g., my-medium-account",
+        help="The connection name from your Zapier account"
+    )
+
+    if st.button("💾 Save Connection"):
+        publisher.set_connection(platform_select, connection_name)
+        st.success(f"Saved connection for {platform_select}!")
+
+
+# ============================================================================
+# STANDALONE PUBLISH FUNCTION
+# ============================================================================
+
+def publish_to_all_platforms(
+    keyword: str,
+    api_key: str = None,
+    platforms: List[str] = None,
+    tiers: str = "public"
+) -> Dict[str, Any]:
+    """
+    End-to-end: Generate content and publish to all platforms.
+
+    This is the main integration function that ties together:
+    1. content_generator.py (generate_content)
+    2. zapier_wrapper.py (ZapierClient + ContentPublisher)
+
+    Args:
+        keyword: Name/keyword to generate content for
+        api_key: MiniMax API key (optional, uses env if not set)
+        platforms: List of platforms to publish to (default: all)
+        tiers: "draft" or "public"
+
+    Returns:
+        Results dict with generation and publishing outcomes
+    """
+    from content_generator import generate_content
+
+    results = {
+        "keyword": keyword,
+        "generation": None,
+        "publishing": None,
+        "errors": []
+    }
+
+    # Step 1: Generate content
+    try:
+        content = generate_content(keyword, api_key=api_key)
+        if "error" in content:
+            results["errors"].append(content["error"])
+            results["generation"] = {"success": False, "error": content["error"]}
+            return results
+        results["generation"] = {"success": True, "content_types": list(content.keys())}
+    except Exception as e:
+        results["errors"].append(f"Generation failed: {str(e)}")
+        results["generation"] = {"success": False, "error": str(e)}
+        return results
+
+    # Step 2: Publish to Zapier
+    try:
+        publisher = ZapierPublisher()
+        publish_results = publisher.publish_content(
+            content=content,
+            platforms=platforms,
+            status=tiers
+        )
+        results["publishing"] = publish_results
+    except Exception as e:
+        results["errors"].append(f"Publishing failed: {str(e)}")
+        results["publishing"] = {"success": False, "error": str(e)}
+
+    return results
+
+
+# ============================================================================
+# CLI FOR TESTING
+# ============================================================================
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Zapier Publishing Integration")
+    parser.add_argument("--keyword", "-k", help="Keyword to generate and publish")
+    parser.add_argument("--platforms", "-p", nargs="+", help="Platforms to publish to")
+    parser.add_argument("--status", "-s", default="draft", choices=["draft", "public"])
+    parser.add_argument("--setup", action="store_true", help="Run setup")
+
+    args = parser.parse_args()
+
+    if args.setup:
+        print("Checking Zapier SDK status...")
+        from zapier_wrapper import check_sdk_status
+        status = check_sdk_status()
+        print(json.dumps(status, indent=2))
+
+        print("\nListing connections...")
+        publisher = ZapierPublisher()
+        connections = publisher.get_available_connections()
+        print(f"Found {len(connections)} connections")
+        for c in connections:
+            print(f"  - {c}")
+
+    elif args.keyword:
+        print(f"Generating and publishing content for: {args.keyword}")
+        results = publish_to_all_platforms(
+            keyword=args.keyword,
+            platforms=args.platforms,
+            tier=args.status
+        )
+        print(json.dumps(results, indent=2))
+
+    else:
+        print("Usage:")
+        print("  python zapier_publisher.py --setup")
+        print("  python zapier_publisher.py --keyword 'John Smith' --platforms medium linkedin")

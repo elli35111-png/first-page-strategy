@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Page Strategy | Content That Dominates Search Results</title>
+    <meta name="description" content="We create high-authority content that positions professionals as industry leaders and dominates search results. LinkedIn ghostwriting, SEO articles, reputation management content.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a365d;
+            --navy-light: #2c5282;
+            --gold: #d69e2e;
+            --gold-light: #ecc94b;
+            --white: #ffffff;
+            --gray-50: #f7fafc;
+            --gray-100: #edf2f7;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e0;
+            --gray-500: #718096;
+            --gray-700: #4a5568;
+            --gray-800: #2d3748;
+            --charcoal: #1a202c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--gray-800);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* NAV */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--navy);
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--gray-700);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            background: var(--navy);
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 6px;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--navy-light) !important;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 160px 0 100px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray-200);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+            font-weight: 700;
+            padding: 15px 35px;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(214, 158, 46, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+            font-weight: 600;
+            padding: 13px 33px;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* TRUST BAR */
+        .trust-bar {
+            background: var(--gray-50);
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .trust-bar h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gray-500);
+            margin-bottom: 30px;
+        }
+
+        .trust-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            opacity: 0.6;
+        }
+
+        .trust-logos span {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--gray-500);
+        }
+
+        /* PROBLEM/SOLUTION */
+        .problem-solution {
+            padding: 100px 0;
+        }
+
+        .ps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .ps-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .ps-content p {
+            font-size: 1.1rem;
+            color: var(--gray-700);
+            margin-bottom: 20px;
+        }
+
+        .ps-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .ps-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .ps-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .ps-visual {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            border-radius: 16px;
+            padding: 50px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .ps-visual h3 {
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .ps-visual p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* SERVICES */
+        .services {
+            background: var(--gray-50);
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            font-size: 1.15rem;
+            color: var(--gray-500);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--gold);
+        }
+
+        .pricing-card.featured::before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 20px;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .pricing-card .price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .pricing-card .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--gray-500);
+        }
+
+        .pricing-card .description {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+            margin: 15px 0 25px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .pricing-features li {
+            padding: 8px 0;
+            font-size: 0.95rem;
+            color: var(--gray-700);
+        }
+
+        .pricing-features li::before {
+            content: "✓ ";
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .pricing-cta {
+            display: block;
+            text-align: center;
+            background: var(--navy);
+            color: var(--white);
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 25px;
+            transition: background 0.2s;
+        }
+
+        .pricing-cta:hover {
+            background: var(--navy-light);
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            padding: 100px 0;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        .testimonial-card .stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card p {
+            font-size: 1.05rem;
+            font-style: italic;
+            color: var(--gray-700);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .testimonial-card .author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-card .avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-card .name {
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .testimonial-card .role {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        /* PROCESS */
+        .process {
+            background: var(--navy);
+            padding: 100px 0;
+            color: var(--white);
+        }
+
+        .process h2 {
+            color: var(--white);
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .process > .container > p {
+            text-align: center;
+            color: var(--gray-300);
+            max-width: 600px;
+            margin: 0 auto 60px;
+            font-size: 1.1rem;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .process-step {
+            text-align: center;
+        }
+
+        .process-step .number {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin: 0 auto 20px;
+        }
+
+        .process-step h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .process-step p {
+            font-size: 0.9rem;
+            color: var(--gray-300);
+        }
+
+        /* LEAD MAGNET */
+        .lead-magnet {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+        }
+
+        .lm-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .lm-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .lm-content p {
+            font-size: 1.1rem;
+            color: var(--gray-700);
+            margin-bottom: 35px;
+        }
+
+        .lm-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .lm-form input {
+            padding: 16px 20px;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Open Sans', sans-serif;
+            transition: border-color 0.2s;
+        }
+
+        .lm-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .lm-form button {
+            background: var(--navy);
+            color: var(--white);
+            padding: 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .lm-form button:hover {
+            background: var(--navy-light);
+        }
+
+        .lm-form small {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        /* CONTACT */
+        .contact {
+            padding: 100px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .contact > .container > .contact-grid > div > p {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            margin-bottom: 40px;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            font-size: 1.05rem;
+        }
+
+        .contact-info li .icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gray-100);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background: var(--gray-50);
+            padding: 40px;
+            border-radius: 16px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Open Sans', sans-serif;
+            margin-bottom: 15px;
+            background: var(--white);
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            background: var(--navy);
+            color: var(--white);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .contact-form button:hover {
+            background: var(--navy-light);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--charcoal);
+            color: var(--gray-300);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--gray-700);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-steps {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .ps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">First Page<span>Strategy</span></a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#process">How It Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#lead-magnet" class="nav-cta">Get Free Audit</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1>Your Content Strategy for<br><span>Dominating Search Results</span></h1>
+            <p>We help professionals and businesses build powerful online presence through strategic content that positions you as the authority in your industry.</p>
+            <div class="hero-cta">
+                <a href="#lead-magnet" class="btn-primary">Get Your Free Audit</a>
+                <a href="#services" class="btn-secondary">View Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="trust-bar">
+        <div class="container">
+            <h3>Trusted by professionals from</h3>
+            <div class="trust-logos">
+                <span>Fortune 500 Execs</span>
+                <span>•</span>
+                <span>Startup Founders</span>
+                <span>•</span>
+                <span>Medical Practices</span>
+                <span>•</span>
+                <span>Law Firms</span>
+                <span>•</span>
+                <span>Consulting Groups</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM/SOLUTION -->
+    <section class="problem-solution">
+        <div class="container">
+            <div class="ps-grid">
+                <div class="ps-content">
+                    <h2>When Google Shows The Wrong Story About You, Business Suffers</h2>
+                    <p>Your LinkedIn profile buried under content you didn't write. Negative reviews and outdated articles dominating page one. Prospects finding your competitors instead of you.</p>
+                    <p>You know you're an expert in your field. You just need Google to show it.</p>
+                    <ul class="ps-list">
+                        <li>High-authority content that ranks on page one</li>
+                        <li>Professional voice established across all platforms</li>
+                        <li>Consistent publishing that builds credibility over time</li>
+                        <li>Content that tells your story before competitors can</li>
+                    </ul>
+                    <p><strong>We don't just write content.</strong> We build digital authority that makes prospects choose you.</p>
+                </div>
+                <div class="ps-visual">
+                    <h3>What We Build For You</h3>
+                    <p>Imagine Google showing this when someone searches your name:</p>
+                    <br>
+                    <p style="font-size: 1.1rem;"><strong>✓ Your LinkedIn thought leadership article</strong><br>
+                    <strong>✓ A guest post on a major industry publication</strong><br>
+                    <strong>✓ Your column on Medium with thousands of views</strong><br>
+                    <strong>✓ Press mentions and expert commentary</strong><br>
+                    <strong>✓ Your own authoritative blog</strong></p>
+                    <br>
+                    <p>That's the first page we build for you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES / PRICING -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Content That Works As Hard As You Do</h2>
+                <p>Choose the level of content support that matches where you are in your business growth journey.</p>
+            </div>
+
+            <div class="pricing-grid" id="pricing">
+                <!-- STARTER -->
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">$499<span>/month</span></div>
+                    <p class="description">Perfect for professionals starting their content journey.</p>
+                    <ul class="pricing-features">
+                        <li>4 professionally written pieces/month</li>
+                        <li>LinkedIn, Medium, or blog publishing</li>
+                        <li>Basic SEO keyword integration</li>
+                        <li>1 revision cycle per piece</li>
+                        <li>Email support</li>
+                    </ul>
+                    <a href="#contact" class="pricing-cta">Get Started</a>
+                </div>
+
+                <!-- PROFESSIONAL -->
+                <div class="pricing-card featured">
+                    <h3>Professional</h3>
+                    <div class="price">$999<span>/month</span></div>
+                    <p class="description">For established professionals ready to dominate their space.</p>
+                    <ul class="pricing-features">
+                        <li>8 pieces/month (mix of formats)</li>
+                        <li>Multi-platform publishing</li>
+                        <li>Advanced SEO optimization</li>
+                        <li>Social media snippets from articles</li>
+                        <li>Priority 48-hour turnaround</li>
+                        <li>Monthly strategy call</li>
+                    </ul>
+                    <a href="#contact" class="pricing-cta">Get Started</a>
+                </div>
+
+                <!-- EXECUTIVE -->
+                <div class="pricing-card">
+                    <h3>Executive</h3>
+                    <div class="price">$1,999<span>/month</span></div>
+                    <p class="description">Full-service content for executives who delegate and dominate.</p>
+                    <ul class="pricing-features">
+                        <li>12 pieces/month (full calendar)</li>
+                        <li>All platforms + guest post placement</li>
+                        <li>Dedicated content strategist</li>
+                        <li>Thought leadership ghostwriting</li>
+                        <li>Media interview prep content</li>
+                        <li>Quarterly reputation audit</li>
+                        <li>24-hour turnaround</li>
+                    </ul>
+                    <a href="#contact" class="pricing-cta">Get Started</a>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 40px; color: var(--gray-500); font-size: 0.95rem;">
+                All plans include access to our publishing platform. Annual pre-pay = 2 months free.
+            </p>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Clients Say</h2>
+                <p>Real results from professionals who made content work for them.</p>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Within 3 months, my LinkedIn posts started ranking above competitors in my niche. I went from invisible to being recognized at industry conferences."</p>
+                    <div class="author">
+                        <div class="avatar">JR</div>
+                        <div>
+                            <div class="name">James Richardson</div>
+                            <div class="role">Financial Advisor, Dallas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The negative articles that used to dominate my search results are now buried under 12 pieces of my own content. First Page Strategy literally fixed my online reputation."</p>
+                    <div class="author">
+                        <div class="avatar">SK</div>
+                        <div>
+                            <div class="name">Sarah Kim</div>
+                            <div class="role">Tech Executive, San Francisco</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"I was spending $5,000/month on a marketing agency that delivered nothing. First Page Strategy at $999/month has generated more leads than the expensive agency ever did."</p>
+                    <div class="author">
+                        <div class="avatar">MP</div>
+                        <div>
+                            <div class="name">Michael Patel</div>
+                            <div class="role">Law Firm Partner, Chicago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process" id="process">
+        <div class="container">
+            <h2>How It Works</h2>
+            <p>From onboarding to publishing — a seamless system that builds your digital authority.</p>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="number">1</div>
+                    <h4>Discovery Call</h4>
+                    <p>We learn your goals, your voice, and your target audience. Then we build a content strategy that positions you for maximum impact.</p>
+                </div>
+                <div class="process-step">
+                    <div class="number">2</div>
+                    <h4>Content Creation</h4>
+                    <p>Our writers craft compelling, SEO-optimized content in your voice. Every piece is researched, written, and edited to professional standards.</p>
+                </div>
+                <div class="process-step">
+                    <div class="number">3</div>
+                    <h4>Strategic Publishing</h4>
+                    <p>We publish across your platforms with optimal timing and formatting for each channel. LinkedIn, Medium, your blog — all handled.</p>
+                </div>
+                <div class="process-step">
+                    <div class="number">4</div>
+                    <h4>Track & Improve</h4>
+                    <p>Monthly reports show exactly what's working. We adjust strategy based on performance data to continuously improve your results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEAD MAGNET -->
+    <section class="lead-magnet" id="lead-magnet">
+        <div class="container">
+            <div class="lm-content">
+                <h2>Get Your Free Reputation Score</h2>
+                <p>Enter your name or keyword below and we'll analyze what's currently showing on Google — and show you exactly what content strategy would dominate your space.</p>
+                
+                <form class="lm-form" action="#" method="POST">
+                    <input type="text" name="name" placeholder="Your Full Name" required>
+                    <input type="email" name="email" placeholder="Your Email Address" required>
+                    <input type="text" name="keyword" placeholder="Industry or Topic (e.g., 'real estate consultant')" required>
+                    <button type="submit">Get My Free Reputation Score →</button>
+                    <small>We'll email your personalized report within 24 hours.</small>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div>
+                    <h2>Let's Build Your First Page</h2>
+                    <p>Ready to make Google work for you? Get in touch and we'll schedule a strategy call to map out your content empire.</p>
+                    <ul class="contact-info">
+                        <li>
+                            <div class="icon">📧</div>
+                            hello@firstpagestrategy.com
+                        </li>
+                        <li>
+                            <div class="icon">📍</div>
+                            Remote-First Agency<br>Serving Clients Worldwide
+                        </li>
+                        <li>
+                            <div class="icon">⏰</div>
+                            Response Time: Under 4 Hours
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <form class="contact-form" action="#" method="POST">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                        <input type="email" name="email" placeholder="Your Email" required>
+                        <input type="text" name="company" placeholder="Company (Optional)">
+                        <textarea name="message" placeholder="Tell us about your content goals..."></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">First Page<span>Strategy</span></div>
+                    <p>Content that positions you as the authority in your industry. We don't just write words — we build digital credibility that drives business.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">LinkedIn Ghostwriting</a></li>
+                        <li><a href="#">SEO Article Writing</a></li>
+                        <li><a href="#">Reputation Content</a></li>
+                        <li><a href="#">Thought Leadership</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 First Page Strategy. All rights reserved.</span>
+                <span>Built for professionals who demand excellence.</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

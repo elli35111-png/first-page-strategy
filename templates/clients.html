@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Clients - First Page Strategy Pipeline{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Clients</h2>
+    
+    <div class="filter-bar">
+        <a href="{{ url_for('new_client') }}" class="btn">Add New Client</a>
+        <form method="get" style="display: flex; gap: 10px;">
+            <select name="tier">
+                <option value="">All Tiers</option>
+                <option value="starter" {% if current_tier == 'starter' %}selected{% endif %}>Starter</option>
+                <option value="professional" {% if current_tier == 'professional' %}selected{% endif %}>Professional</option>
+                <option value="enterprise" {% if current_tier == 'enterprise' %}selected{% endif %}>Enterprise</option>
+            </select>
+            <button type="submit" class="btn btn-secondary">Filter</button>
+            <a href="{{ url_for('clients_list') }}" class="btn btn-secondary">Clear</a>
+        </form>
+    </div>
+    
+    {% if clients %}
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Company</th>
+            <th>Tier</th>
+            <th>Monthly Retainer</th>
+            <th>Start Date</th>
+            <th>Actions</th>
+        </tr>
+        {% for client in clients %}
+        <tr>
+            <td>{{ client.first_name }} {{ client.last_name }}</td>
+            <td>{{ client.company or '-' }}</td>
+            <td><span class="tier-{{ client.subscription_tier }}">{{ client.subscription_tier|title }}</span></td>
+            <td>${{ "%.0f"|format(client.monthly_retainer) }}</td>
+            <td>{{ client.start_date[:10] }}</td>
+            <td class="actions">
+                <a href="{{ url_for('client_detail', client_id=client.id) }}" class="btn btn-small">View</a>
+                <a href="{{ url_for('edit_client', client_id=client.id) }}" class="btn btn-small btn-secondary">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p class="empty-state">No clients found. <a href="{{ url_for('new_client') }}">Add your first client</a></p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Statistics - First Page Strategy Pipeline{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-box">
+        <div class="value">{{ stats.total_leads }}</div>
+        <div class="label">Total Leads</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">${{ "%.0f"|format(stats.total_pipeline_value) }}</div>
+        <div class="label">Pipeline Value</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">{{ monthly_revenue.active_clients }}</div>
+        <div class="label">Active Clients</div>
+    </div>
+    <div class="stat-box">
+        <div class="value">${{ "%.0f"|format(monthly_revenue.total) }}</div>
+        <div class="label">Monthly Revenue</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Stage Value Summary</h2>
+    {% if stage_summary %}
+    <table>
+        <tr>
+            <th>Stage</th>
+            <th>Lead Count</th>
+            <th>Total Value</th>
+            <th>Avg Value</th>
+            <th>Min Value</th>
+            <th>Max Value</th>
+        </tr>
+        {% for stage in stage_summary %}
+        <tr>
+            <td><span class="stage-badge stage-{{ stage.stage }}">{{ stage.stage|title }}</span></td>
+            <td>{{ stage.lead_count }}</td>
+            <td>${{ "%.2f"|format(stage.total_value or 0) }}</td>
+            <td>${{ "%.2f"|format(stage.avg_value or 0) }}</td>
+            <td>${{ "%.2f"|format(stage.min_value or 0) }}</td>
+            <td>${{ "%.2f"|format(stage.max_value or 0) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p class="empty-state">No stage data available</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Conversion Rates</h2>
+    
+    <h3 style="margin: 15px 0 10px;">Overall</h3>
+    <table>
+        <tr>
+            <th>Total Leads</th>
+            <th>Converted</th>
+            <th>Rate</th>
+        </tr>
+        <tr>
+            <td>{{ conversion_rates.overall.total_leads }}</td>
+            <td>{{ conversion_rates.overall.converted }}</td>
+            <td>{{ "%.1f"|format(conversion_rates.overall.rate) }}%</td>
+        </tr>
+    </table>
+    
+    <h3 style="margin: 15px 0 10px;">By Stage</h3>
+    <table>
+        <tr>
+            <th>Stage</th>
+            <th>Total</th>
+            <th>Converted</th>
+            <th>Rate</th>
+        </tr>
+        {% for stage, data in conversion_rates.by_stage.items() %}
+        <tr>
+            <td><span class="stage-badge stage-{{ stage }}">{{ stage|title }}</span></td>
+            <td>{{ data.total }}</td>
+            <td>{{ data.converted }}</td>
+            <td>{{ "%.1f"|format(data.rate) }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <h3 style="margin: 15px 0 10px;">By Source</h3>
+    <table>
+        <tr>
+            <th>Source</th>
+            <th>Total</th>
+            <th>Converted</th>
+            <th>Rate</th>
+        </tr>
+        {% for source, data in conversion_rates.by_source.items() %}
+        <tr>
+            <td><span class="source-badge source-{{ source }}">{{ source|replace('_', ' ')|title }}</span></td>
+            <td>{{ data.total }}</td>
+            <td>{{ data.converted }}</td>
+            <td>{{ "%.1f"|format(data.rate) }}%</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card">
+    <h2>Revenue by Tier</h2>
+    <table>
+        <tr>
+            <th>Tier</th>
+            <th>Clients</th>
+            <th>Revenue</th>
+        </tr>
+        {% for tier, data in monthly_revenue.by_tier.items() %}
+        <tr>
+            <td><span class="tier-{{ tier }}">{{ tier|title }}</span></td>
+            <td>{{ data.clients }}</td>
+            <td>${{ "%.2f"|format(data.revenue) }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3" class="empty-state">No clients yet</td>
+        </tr>
+        {% endfor %}
+        <tr style="font-weight: bold; background: #f8f9fa;">
+            <td>Total</td>
+            <td>{{ monthly_revenue.active_clients }}</td>
+            <td>${{ "%.2f"|format(monthly_revenue.total) }}</td>
+        </tr>
+    </table>
+</div>
+
+<div class="card">
+    <h2>Recent Client Additions (Last 6 Months)</h2>
+    <table>
+        <tr>
+            <th>Month</th>
+            <th>New Clients</th>
+            <th>New Revenue</th>
+        </tr>
+        {% for month_data in monthly_revenue.recent_clients %}
+        <tr>
+            <td>{{ month_data.month }}</td>
+            <td>{{ month_data.new_clients }}</td>
+            <td>${{ "%.2f"|format(month_data.new_revenue) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

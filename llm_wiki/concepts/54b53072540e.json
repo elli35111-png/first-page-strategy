@@ -1,0 +1,24 @@
+{
+  "id": "54b53072540e",
+  "name": "System",
+  "category": "technology",
+  "summary": "of value progression through stages.\"\"\"\n    db = get_db()\n    cursor = db.cursor()\n    \n    cursor.execute('''\n        SELECT \n            stage,\n            COUNT(*) as lead_count,\n            AVG(estimated_value) as avg_value,\n            SUM(estimated_value) as total_value,\n            MIN(estimated_value) as min_value,\n            MAX(estimated_value) as max_value\n        FROM leads\n        WHERE converted_to_client_id IS NULL\n        GROUP BY stage\n        ORDER BY \n            CASE stage\n                WHEN 'lead' THEN 1\n                WHEN 'qualified' THEN 2\n                WHEN 'proposal' THEN 3\n                WHEN 'contract' THEN 4\n            END\n    ''')\n    \n    return [dict(row) for row in cursor.fetchall()]",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "cursor",
+    "request",
+    "return",
+    "execute",
+    "form",
+    "null",
+    "lead",
+    "leads",
+    "client",
+    "count"
+  ],
+  "created_at": "2026-04-08T22:22:40.799686",
+  "updated_at": "2026-04-08T22:22:40.799686"
+}

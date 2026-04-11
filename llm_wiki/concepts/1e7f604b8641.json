@@ -1,0 +1,25 @@
+{
+  "id": "1e7f604b8641",
+  "name": "Scene",
+  "category": "general",
+  "summary": "#!/usr/bin/env python3\n\"\"\"\nOutro Animation for First Page Strategy\nManim script for end screen with subscribe CTA.\nRun with: manim -pql outro_animation.py OutroAnimation\n\"\"\"",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276",
+    "075b4ff04276"
+  ],
+  "tags": [
+    "self",
+    "play",
+    "subscribe",
+    "manim",
+    "text",
+    "down",
+    "fadein",
+    "animation",
+    "outroanimation",
+    "font"
+  ],
+  "created_at": "2026-04-08T22:22:40.799492",
+  "updated_at": "2026-04-08T22:22:40.799493"
+}

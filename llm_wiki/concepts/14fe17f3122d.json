@@ -1,0 +1,24 @@
+{
+  "id": "14fe17f3122d",
+  "name": "Topic Researcher",
+  "category": "general",
+  "summary": "#!/usr/bin/env python3\n\"\"\"\nTopic Researcher: Research and rank 100+ educational topics by monetization potential.\nEvaluates topics based on: search volume, competition, CPM, and ad-revenue-per-view.\n\"\"\"",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "topic",
+    "topics",
+    "subject",
+    "math",
+    "print",
+    "finance",
+    "physics",
+    "engineering",
+    "metrics",
+    "name"
+  ],
+  "created_at": "2026-04-08T22:22:40.799754",
+  "updated_at": "2026-04-08T22:22:40.799754"
+}

@@ -1,0 +1,551 @@
+"""
+Email Notification System for FixMyNameOnline
+Sends transactional emails for alerts, removal requests, subscriptions
+
+Supports multiple backends:
+- SMTP (Gmail, Outlook, custom SMTP)
+- SendGrid
+- AWS SES
+- Mailgun
+"""
+
+import smtplib
+import json
+import os
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+from datetime import datetime
+from typing import List, Dict, Optional
+from dataclasses import dataclass
+
+# =============================================================================
+# EMAIL CONFIGURATION
+# =============================================================================
+
+# Fill in your SMTP or API credentials here
+EMAIL_CONFIG = {
+    "backend": "smtp",  # Options: smtp, sendgrid, aws_ses, mailgun
+    
+    # SMTP Settings (for Gmail, Outlook, etc.)
+    "smtp": {
+        "host": "smtp.gmail.com",
+        "port": 587,
+        "username": "your-email@gmail.com",  # Your sender email
+        "password": "your-app-password",  # Gmail App Password (not your regular password)
+        "from_name": "FixMyNameOnline",
+        "from_email": "noreply@fixmynameonline.com"
+    },
+    
+    # SendGrid Settings (if using SendGrid)
+    "sendgrid": {
+        "api_key": "SG.xxx",  # Your SendGrid API key
+        "from_email": "noreply@fixmynameonline.com",
+        "from_name": "FixMyNameOnline"
+    },
+    
+    # AWS SES Settings
+    "aws_ses": {
+        "access_key": "AKIA...",
+        "secret_key": "...",
+        "region": "us-east-1",
+        "from_email": "noreply@fixmynameonline.com"
+    },
+    
+    # Mailgun Settings
+    "mailgun": {
+        "api_key": "xxx",
+        "domain": "mg.fixmynameonline.com",
+        "from_email": "noreply@fixmynameonline.com"
+    }
+}
+
+# Email templates
+TEMPLATES = {
+    # Subject lines
+    "subjects": {
+        "welcome": "Welcome to FixMyNameOnline! 🚀",
+        "alert_triggered": "🔔 Alert: {keyword} mentioned online",
+        "removal_request_sent": "📋 Removal request sent for {content_name}",
+        "removal_request_accepted": "✅ Content removed: {content_name}",
+        "removal_request_rejected": "❌ Removal rejected: {content_name}",
+        "subscription_created": "💳 Subscription activated: {plan} plan",
+        "subscription_cancelled": "📭 Subscription cancelled",
+        "payment_failed": "⚠️ Payment failed - Action required",
+        "weekly_report": "📊 Your weekly reputation report",
+        "password_reset": "🔑 Reset your password",
+        "content_published": "✅ Content published: {platform}"
+    },
+    
+    # Email bodies (HTML)
+    "bodies": {
+        "welcome": """
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h1 style="color: #ff0000;">Welcome to FixMyNameOnline!</h1>
+            <p>Hi {first_name},</p>
+            <p>Thank you for joining FixMyNameOnline! You're now equipped with the tools to take control of your online reputation.</p>
+            
+            <h3>Here's what you can do:</h3>
+            <ul>
+                <li><strong>📝 Generate Content</strong> - Create positive content about yourself</li>
+                <li><strong>🔔 Monitor Alerts</strong> - Get notified when your name is mentioned</li>
+                <li><strong>📋 Remove Content</strong> - Send removal requests for harmful content</li>
+                <li><strong>🚀 Publish</strong> - Auto-publish to multiple platforms</li>
+            </ul>
+            
+            <p style="margin-top: 30px;">
+                <a href="{app_url}" style="background: #ff0000; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block;">Get Started →</a>
+            </p>
+            
+            <p style="margin-top: 30px; color: #888; font-size: 12px;">
+                Questions? Reply to this email or visit our <a href="{support_url}">support center</a>.
+            </p>
+        </div>
+        """,
+        
+        "alert_triggered": """
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h1 style="color: #ff6600;">🔔 New Alert: {keyword}</h1>
+            <p>Hi {first_name},</p>
+            <p>We detected a new mention of <strong>"{keyword}"</strong> online.</p>
+            
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <h3 style="margin-top: 0;">{source_name}</h3>
+                <p><strong>URL:</strong> <a href="{source_url}">{source_url}</a></p>
+                <p><strong>Date:</strong> {publish_date}</p>
+                <p><strong>Snippet:</strong></p>
+                <p style="font-style: italic;">"{snippet}"</p>
+            </div>
+            
+            <p style="margin-top: 20px;">
+                <a href="{alert_url}" style="background: #ff6600; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block;">View Alert →</a>
+            </p>
+            
+            <p style="margin-top: 30px; color: #888; font-size: 12px;">
+                You're receiving this because you set up monitoring for "{keyword}".
+            </p>
+        </div>
+        """,
+        
+        "removal_request_sent": """
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h1 style="color: #0066ff;">📋 Removal Request Sent</h1>
+            <p>Hi {first_name},</p>
+            <p>We've sent a removal request on your behalf for:</p>
+            
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <p><strong>Platform:</strong> {platform}</p>
+                <p><strong>Content:</strong> {content_name}</p>
+                <p><strong>URL:</strong> <a href="{content_url}">{content_url}</a></p>
+                <p><strong>Legal Basis:</strong> {legal_basis}</p>
+                <p><strong>Sent:</strong> {sent_date}</p>
+            </div>
+            
+            <h3>What happens next?</h3>
+            <ol>
+                <li>The platform will review your request (typically 24-72 hours)</li>
+                <li>We'll monitor for any response</li>
+                <li>You'll receive updates via email</li>
+            </ol>
+            
+            <p style="margin-top: 30px;">
+                <a href="{tracker_url}" style="background: #0066ff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block;">Track Progress →</a>
+            </p>
+        </div>
+        """,
+        
+        "subscription_created": """
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h1 style="color: #00cc66;">💳 Subscription Activated!</h1>
+            <p>Hi {first_name},</p>
+            <p>Your <strong>{plan}</strong> subscription is now active. Welcome to {plan}!</p>
+            
+            <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <p><strong>Plan:</strong> {plan}</p>
+                <p><strong>Price:</strong> ${price}/month</p>
+                <p><strong>Started:</strong> {start_date}</p>
+                <p><strong>Next billing:</strong> {next_billing}</p>
+            </div>
+            
+            <h3>Your {plan} features:</h3>
+            <ul>
+                {plan_features}
+            </ul>
+            
+            <p style="margin-top: 30px;">
+                <a href="{dashboard_url}" style="background: #00cc66; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block;">Go to Dashboard →</a>
+            </p>
+        </div>
+        """,
+        
+        "weekly_report": """
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h1 style="color: #6633ff;">📊 Your Weekly Reputation Report</h1>
+            <p>Hi {first_name},</p>
+            <p>Here's your weekly summary for <strong>{date_range}</strong>.</p>
+            
+            <div style="display: flex; justify-content: space-around; margin: 30px 0;">
+                <div style="text-align: center;">
+                    <div style="font-size: 36px; font-weight: bold; color: #6633ff;">{content_created}</div>
+                    <div style="color: #888;">Content Created</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 36px; font-weight: bold; color: #ff6600;">{alerts_triggered}</div>
+                    <div style="color: #888;">Alerts</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 36px; font-weight: bold; color: #00cc66;">{removal_requests}</div>
+                    <div style="color: #888;">Removals</div>
+                </div>
+            </div>
+            
+            <h3>Top Keywords Monitored</h3>
+            {keyword_list}
+            
+            <p style="margin-top: 30px;">
+                <a href="{report_url}" style="background: #6633ff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block;">View Full Report →</a>
+            </p>
+        </div>
+        """
+    }
+}
+
+
+@dataclass
+class EmailMessage:
+    """Email message structure."""
+    to_email: str
+    to_name: str
+    subject: str
+    html_body: str
+    text_body: Optional[str] = None
+
+
+class EmailSender:
+    """Handles sending emails via various backends."""
+    
+    def __init__(self, config: Dict = None):
+        self.config = config or EMAIL_CONFIG
+    
+    def send(self, message: EmailMessage) -> Dict:
+        """Send an email using configured backend."""
+        backend = self.config.get("backend", "smtp")
+        
+        if backend == "smtp":
+            return self._send_smtp(message)
+        elif backend == "sendgrid":
+            return self._send_sendgrid(message)
+        elif backend == "aws_ses":
+            return self._send_aws_ses(message)
+        elif backend == "mailgun":
+            return self._send_mailgun(message)
+        else:
+            return {"error": f"Unknown backend: {backend}"}
+    
+    def _send_smtp(self, message: EmailMessage) -> Dict:
+        """Send via SMTP."""
+        smtp_config = self.config.get("smtp", {})
+        
+        try:
+            msg = MIMEMultipart('alternative')
+            msg['Subject'] = message.subject
+            msg['From'] = f"{smtp_config.get('from_name', 'FixMyNameOnline')} <{smtp_config.get('from_email')}>"
+            msg['To'] = f"{message.to_name} <{message.to_email}>"
+            
+            # Attach both HTML and text parts
+            if message.text_body:
+                msg.attach(MIMEText(message.text_body, 'plain'))
+            msg.attach(MIMEText(message.html_body, 'html'))
+            
+            # Connect to SMTP server
+            server = smtplib.SMTP(smtp_config['host'], smtp_config['port'])
+            server.starttls()
+            server.login(smtp_config['username'], smtp_config['password'])
+            server.send_message(msg)
+            server.quit()
+            
+            return {"success": True, "message": "Email sent successfully"}
+        
+        except Exception as e:
+            return {"error": str(e)}
+    
+    def _send_sendgrid(self, message: EmailMessage) -> Dict:
+        """Send via SendGrid API."""
+        sendgrid_config = self.config.get("sendgrid", {})
+        
+        try:
+            import requests
+            
+            data = {
+                "personalizations": [{
+                    "to": [{"email": message.to_email, "name": message.to_name}],
+                    "subject": message.subject
+                }],
+                "from": {
+                    "email": sendgrid_config.get('from_email'),
+                    "name": sendgrid_config.get('from_name')
+                },
+                "content": [{
+                    "type": "text/html",
+                    "value": message.html_body
+                }]
+            }
+            
+            response = requests.post(
+                "https://api.sendgrid.com/v3/mail/send",
+                json=data,
+                headers={
+                    "Authorization": f"Bearer {sendgrid_config['api_key']}",
+                    "Content-Type": "application/json"
+                }
+            )
+            
+            if response.status_code in [200, 201, 202]:
+                return {"success": True, "message": "Email sent successfully"}
+            else:
+                return {"error": f"SendGrid error: {response.text}"}
+        
+        except ImportError:
+            return {"error": "requests library required for SendGrid"}
+        except Exception as e:
+            return {"error": str(e)}
+    
+    def _send_aws_ses(self, message: EmailMessage) -> Dict:
+        """Send via AWS SES."""
+        ses_config = self.config.get("aws_ses", {})
+        
+        try:
+            import boto3
+            
+            client = boto3.client(
+                'ses',
+                aws_access_key_id=ses_config['access_key'],
+                aws_secret_access_key=ses_config['secret_key'],
+                region_name=ses_config['region']
+            )
+            
+            response = client.send_email(
+                Source=ses_config.get('from_email'),
+                Destination={'ToAddresses': [message.to_email]},
+                Message={
+                    'Subject': {'Data': message.subject},
+                    'Body': {'Html': {'Data': message.html_body}}
+                }
+            )
+            
+            return {"success": True, "message_id": response.get('MessageId')}
+        
+        except ImportError:
+            return {"error": "boto3 library required for AWS SES"}
+        except Exception as e:
+            return {"error": str(e)}
+    
+    def _send_mailgun(self, message: EmailMessage) -> Dict:
+        """Send via Mailgun API."""
+        mg_config = self.config.get("mailgun", {})
+        
+        try:
+            import requests
+            
+            response = requests.post(
+                f"https://api.mailgun.net/v3/{mg_config['domain']}/messages",
+                auth=("api", mg_config['api_key']),
+                data={
+                    "from": f"FixMyNameOnline <{mg_config['from_email']}>",
+                    "to": [message.to_email],
+                    "subject": message.subject,
+                    "html": message.html_body
+                }
+            )
+            
+            if response.status_code == 200:
+                return {"success": True, "message": "Email sent successfully"}
+            else:
+                return {"error": f"Mailgun error: {response.text}"}
+        
+        except ImportError:
+            return {"error": "requests library required for Mailgun"}
+        except Exception as e:
+            return {"error": str(e)}
+
+
+# Global email sender instance
+_email_sender = None
+
+def get_email_sender() -> EmailSender:
+    """Get or create email sender instance."""
+    global _email_sender
+    if _email_sender is None:
+        _email_sender = EmailSender()
+    return _email_sender
+
+
+def send_email(to_email: str, to_name: str, template: str, **kwargs) -> Dict:
+    """
+    Send an email using a template.
+    
+    Args:
+        to_email: Recipient email address
+        to_name: Recipient name
+        template: Template name (e.g., 'welcome', 'alert_triggered')
+        **kwargs: Variables to fill in template
+    
+    Returns:
+        Dict with 'success' or 'error'
+    """
+    sender = get_email_sender()
+    
+    subjects = TEMPLATES.get("subjects", {})
+    bodies = TEMPLATES.get("bodies", {})
+    
+    if template not in subjects:
+        return {"error": f"Unknown template: {template}"}
+    
+    # Get subject and body
+    subject = subjects[template].format(**kwargs)
+    html_body = bodies.get(template, "").format(**kwargs)
+    
+    # Generate plain text version (strip HTML)
+    import re
+    text_body = re.sub(r'<[^>]+>', '', html_body)
+    text_body = re.sub(r'\n\n+', '\n\n', text_body)
+    
+    message = EmailMessage(
+        to_email=to_email,
+        to_name=to_name,
+        subject=subject,
+        html_body=html_body,
+        text_body=text_body
+    )
+    
+    return sender.send(message)
+
+
+# =============================================================================
+# CONVENIENCE FUNCTIONS FOR SPECIFIC EMAILS
+# =============================================================================
+
+def send_welcome_email(email: str, first_name: str, plan: str = "Free") -> Dict:
+    """Send welcome email to new user."""
+    return send_email(
+        to_email=email,
+        to_name=first_name,
+        template="welcome",
+        first_name=first_name,
+        plan=plan,
+        app_url="https://fixmynameonline.com",
+        support_url="https://fixmynameonline.com/support"
+    )
+
+
+def send_alert_email(email: str, first_name: str, keyword: str, 
+                     source_name: str, source_url: str, publish_date: str,
+                     snippet: str, alert_id: str) -> Dict:
+    """Send alert when keyword is mentioned."""
+    return send_email(
+        to_email=email,
+        to_name=first_name,
+        template="alert_triggered",
+        first_name=first_name,
+        keyword=keyword,
+        source_name=source_name,
+        source_url=source_url,
+        publish_date=publish_date,
+        snippet=snippet,
+        alert_url=f"https://fixmynameonline.com/alerts/{alert_id}"
+    )
+
+
+def send_removal_request_email(email: str, first_name: str,
+                               platform: str, content_name: str, 
+                               content_url: str, legal_basis: str,
+                               request_id: str) -> Dict:
+    """Send confirmation when removal request is sent."""
+    return send_email(
+        to_email=email,
+        to_name=first_name,
+        template="removal_request_sent",
+        first_name=first_name,
+        platform=platform,
+        content_name=content_name,
+        content_url=content_url,
+        legal_basis=legal_basis,
+        sent_date=datetime.now().strftime("%Y-%m-%d %H:%M"),
+        tracker_url=f"https://fixmynameonline.com/removals/{request_id}"
+    )
+
+
+def send_subscription_email(email: str, first_name: str, plan: str,
+                          price: str, start_date: str, next_billing: str) -> Dict:
+    """Send subscription confirmation."""
+    
+    plan_features = {
+        "Free": "<li>3 content generations/day</li><li>Basic templates</li>",
+        "Pro": "<li>Unlimited content generations</li><li>All templates</li><li>Priority support</li>",
+        "Business": "<li>Everything in Pro</li><li>API access</li><li>White-label</li>"
+    }
+    
+    return send_email(
+        to_email=email,
+        to_name=first_name,
+        template="subscription_created",
+        first_name=first_name,
+        plan=plan,
+        price=price,
+        start_date=start_date,
+        next_billing=next_billing,
+        plan_features=plan_features.get(plan, ""),
+        dashboard_url="https://fixmynameonline.com/dashboard"
+    )
+
+
+def send_weekly_report(email: str, first_name: str, date_range: str,
+                      content_created: int, alerts_triggered: int,
+                      removal_requests: int, keywords: List[str]) -> Dict:
+    """Send weekly activity report."""
+    
+    keyword_html = "<ul>"
+    for kw in keywords[:5]:
+        keyword_html += f"<li>{kw}</li>"
+    keyword_html += "</ul>"
+    
+    return send_email(
+        to_email=email,
+        to_name=first_name,
+        template="weekly_report",
+        first_name=first_name,
+        date_range=date_range,
+        content_created=content_created,
+        alerts_triggered=alerts_triggered,
+        removal_requests=removal_requests,
+        keyword_list=keyword_html,
+        report_url="https://fixmynameonline.com/reports/weekly"
+    )
+
+
+# =============================================================================
+# EMAIL SCHEDULING (for background jobs)
+# =============================================================================
+
+def schedule_weekly_reports():
+    """
+    Schedule weekly reports for all active users.
+    Call this from a cron job or scheduler.
+    """
+    # In production, fetch users from database
+    # For now, this is a placeholder
+    
+    # Example usage:
+    # from datetime import datetime
+    # today = datetime.now()
+    # if today.weekday() == 0:  # Monday
+    #     schedule_weekly_reports()
+    
+    pass
+
+
+def check_failed_payments_and_notify():
+    """
+    Check for failed payments and send notification emails.
+    Call this from Stripe webhook handler.
+    """
+    pass

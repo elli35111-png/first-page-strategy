@@ -1,0 +1,991 @@
+"""
+Fix My Name Online — Zapier SDK Wrapper
+Copyright (c) 2026 MadisonJade Pty Ltd. All Rights Reserved.
+
+Unified interface to Zapier SDK for multi-platform publishing.
+Replaces individual platform credentials with a single Zapier connection.
+"""
+
+import os
+import json
+import subprocess
+import tempfile
+from typing import Dict, List, Optional, Any
+from pathlib import Path
+
+# ============================================================================
+# CONFIGURATION
+# ============================================================================
+
+ZAPIER_SDK_PACKAGE = "@zapier/zapier-sdk"
+ZAPIER_CLI_PACKAGE = "@zapier/zapier-sdk-cli"
+
+# Default paths (can be overridden via environment or init)
+DEFAULT_PROJECT_DIR = Path(__file__).parent.parent / "zapier_integration"
+SDK_TOKEN_FILE = Path.home() / ".zapier" / "sdk_token"
+
+# ============================================================================
+# CORE WRAPPER CLASS
+# ============================================================================
+
+class ZapierClient:
+    """
+    Python wrapper for the Zapier SDK (Node.js).
+
+    Usage:
+        client = ZapierClient()  # Uses local SDK install
+        client.login()           # Authenticate (opens browser)
+        connections = client.list_connections()
+        result = client.execute_action(
+            app="medium",
+            action="create_post",
+            connection="my-medium-account",
+            inputs={"title": "...", "content": "...", "publishStatus": "draft"}
+        )
+    """
+
+    def __init__(
+        self,
+        project_dir: Path = None,
+        credentials: str = None,
+        client_id: str = None,
+        client_secret: str = None,
+    ):
+        """
+        Initialize the Zapier client.
+
+        Args:
+            project_dir: Directory for SDK project (default: ./zapier_integration)
+            credentials: Direct Zapier token (skip login if set)
+            client_id: OAuth client ID (for server/serverless deployments)
+            client_secret: OAuth client secret (pair with client_id)
+        """
+        self.project_dir = project_dir or DEFAULT_PROJECT_DIR
+        self._credentials = credentials
+        self._client_id = client_id or os.getenv("ZAPIER_CLIENT_ID")
+        self._client_secret = client_secret or os.getenv("ZAPIER_CLIENT_SECRET")
+        self._initialized = False
+
+    # --------------------------------------------------------------------------
+    # INITIALIZATION & SETUP
+    # --------------------------------------------------------------------------
+
+    def ensure_project(self) -> bool:
+        """Ensure the SDK project exists with package.json."""
+        if self._initialized:
+            return True
+
+        self.project_dir.mkdir(parents=True, exist_ok=True)
+        pkg_file = self.project_dir / "package.json"
+
+        if not pkg_file.exists():
+            self._run_npm_command(
+                ["init", "-y"],
+                cwd=self.project_dir,
+                capture=False  # Interactive, show output
+            )
+            # Remove the auto-generated package.json and create proper one
+            pkg_file.unlink(missing_ok=True)
+
+        if not pkg_file.exists():
+            self._create_package_json()
+
+        # Install SDK if not present
+        if not self._sdk_installed():
+            print("Installing Zapier SDK...")
+            self._install_sdk()
+
+        self._initialized = True
+        return True
+
+    def _create_package_json(self):
+        """Create package.json with SDK dependencies."""
+        pkg = {
+            "name": "fix-my-name-online-zapier",
+            "version": "1.0.0",
+            "description": "Zapier SDK integration for FixMyNameOnline",
+            "private": True,
+            "scripts": {
+                "zapier": "zapier-sdk"
+            },
+            "dependencies": {
+                ZAPIER_SDK_PACKAGE: "*"
+            },
+            "devDependencies": {
+                ZAPIER_CLI_PACKAGE: "*",
+                "@types/node": "*",
+                "typescript": "*"
+            }
+        }
+
+        pkg_file = self.project_dir / "package.json"
+        with open(pkg_file, "w") as f:
+            json.dump(pkg, f, indent=2)
+
+    def _sdk_installed(self) -> bool:
+        """Check if SDK is installed in project."""
+        node_modules = self.project_dir / "node_modules" / ZAPIER_SDK_PACKAGE.replace("/", "-")
+        return node_modules.exists() or (self.project_dir / "node_modules").exists()
+
+    def _install_sdk(self):
+        """Install SDK packages via npm."""
+        self._run_npm_command(
+            ["install"],
+            cwd=self.project_dir,
+            capture=False
+        )
+
+    # --------------------------------------------------------------------------
+    # AUTHENTICATION
+    # --------------------------------------------------------------------------
+
+    def login(self, timeout: int = 300) -> bool:
+        """
+        Authenticate via browser (opens browser window).
+
+        For local development only. Stores token locally.
+
+        Args:
+            timeout: Login timeout in seconds (default: 300)
+
+        Returns:
+            True if login successful
+        """
+        self.ensure_project()
+
+        print("Opening browser for Zapier login...")
+        result = self._run_zapier_command(
+            ["login", "--timeout", str(timeout)],
+            capture=False
+        )
+
+        if result.get("exit_code") == 0:
+            print("Login successful!")
+            return True
+        else:
+            print(f"Login failed: {result.get('stderr', 'Unknown error')}")
+            return False
+
+    def create_client_credentials(self) -> Dict[str, str]:
+        """
+        Create OAuth client credentials for server/serverless deployments.
+
+        Returns:
+            {"clientId": "...", "clientSecret": "..."}
+        """
+        self.ensure_project()
+
+        result = self._run_zapier_command(["create-client-credentials"])
+
+        if result.get("exit_code") == 0:
+            # Parse output for client ID and secret
+            output = result.get("stdout", "")
+            # The CLI outputs credentials in a parseable format
+            try:
+                # Try to extract from JSON output
+                data = json.loads(output)
+                return data
+            except:
+                # Fallback: parse text output
+                lines = output.split("\n")
+                creds = {}
+                for line in lines:
+                    if "client-id" in line.lower():
+                        creds["clientId"] = line.split(":")[-1].strip()
+                    elif "client-secret" in line.lower():
+                        creds["clientSecret"] = line.split(":")[-1].strip()
+                if creds:
+                    return creds
+
+        raise RuntimeError(f"Failed to create client credentials: {result.get('stderr')}")
+
+    def set_credentials(self, credentials: str = None, client_id: str = None, client_secret: str = None):
+        """Set credentials directly (token or client credentials)."""
+        self._credentials = credentials
+        self._client_id = client_id
+        self._client_secret = client_secret
+
+    # --------------------------------------------------------------------------
+    # CONNECTION MANAGEMENT
+    # --------------------------------------------------------------------------
+
+    def list_connections(self, owner: str = "me", include_shared: bool = False) -> List[Dict]:
+        """
+        List user's connected app connections.
+
+        Args:
+            owner: Filter by owner ("me" or workspace name)
+            include_shared: Include shared connections
+
+        Returns:
+            List of connection objects with id, title, app, expired status
+        """
+        self.ensure_project()
+
+        cmd = ["list-connections", "--owner", owner, "--json"]
+
+        if include_shared:
+            cmd.append("--can-include-shared-connections")
+
+        result = self._run_zapier_command(cmd)
+
+        if result.get("exit_code") == 0:
+            try:
+                # Parse JSON output
+                lines = result["stdout"].strip().split("\n")
+                connections = []
+                for line in lines:
+                    if line.strip().startswith("[") or line.strip().startswith("{"):
+                        try:
+                            connections.append(json.loads(line))
+                        except:
+                            pass
+
+                # If output is a single JSON array
+                if not connections:
+                    try:
+                        connections = json.loads(result["stdout"].strip())
+                    except:
+                        pass
+
+                return connections if connections else []
+            except Exception as e:
+                print(f"Error parsing connections: {e}")
+                return []
+        else:
+            print(f"Failed to list connections: {result.get('stderr')}")
+            return []
+
+    def get_connection(self, connection_id: str) -> Dict:
+        """Get details of a specific connection."""
+        self.ensure_project()
+
+        result = self._run_zapier_command([
+            "get-connection", connection_id, "--json"
+        ])
+
+        if result.get("exit_code") == 0:
+            return json.loads(result["stdout"].strip())
+        return {}
+
+    # --------------------------------------------------------------------------
+    # ACTION DISCOVERY
+    # --------------------------------------------------------------------------
+
+    def list_apps(self) -> List[Dict]:
+        """List all available apps in Zapier's catalog."""
+        self.ensure_project()
+
+        result = self._run_zapier_command(["list-apps", "--json"])
+
+        if result.get("exit_code") == 0:
+            try:
+                return json.loads(result["stdout"].strip())
+            except:
+                return []
+        return []
+
+    def get_action(self, app: str, action: str, action_type: str = "create") -> Dict:
+        """
+        Get details about a specific action.
+
+        Args:
+            app: App slug (e.g., "medium", "linkedin") or ID
+            action: Action key (e.g., "create_post")
+            action_type: Action type ("create", "read", "search", "update", "delete")
+
+        Returns:
+            Action definition with input fields
+        """
+        self.ensure_project()
+
+        result = self._run_zapier_command([
+            "get-action", app, action_type, action, "--json"
+        ])
+
+        if result.get("exit_code") == 0:
+            try:
+                return json.loads(result["stdout"].strip())
+            except:
+                return {}
+        return {}
+
+    def list_actions(self, app: str, action_type: str = None) -> List[Dict]:
+        """
+        List all actions for an app.
+
+        Args:
+            app: App slug (e.g., "medium")
+            action_type: Optional filter ("create", "read", "search", etc.)
+
+        Returns:
+            List of action definitions
+        """
+        self.ensure_project()
+
+        cmd = ["list-actions", app, "--json"]
+        if action_type:
+            cmd.append(action_type)
+
+        result = self._run_zapier_command(cmd)
+
+        if result.get("exit_code") == 0:
+            try:
+                return json.loads(result["stdout"].strip())
+            except:
+                return []
+        return []
+
+    def get_input_schema(self, app: str, action: str, action_type: str = "create") -> Dict:
+        """
+        Get JSON Schema for action input fields.
+
+        Useful for validating inputs before calling execute_action.
+        """
+        self.ensure_project()
+
+        result = self._run_zapier_command([
+            "get-input-fields-schema", app, action_type, action, "--json"
+        ])
+
+        if result.get("exit_code") == 0:
+            try:
+                return json.loads(result["stdout"].strip())
+            except:
+                return {}
+        return {}
+
+    # --------------------------------------------------------------------------
+    # ACTION EXECUTION
+    # --------------------------------------------------------------------------
+
+    def execute_action(
+        self,
+        app: str,
+        action: str,
+        action_type: str = "create",
+        connection: str = None,
+        inputs: Dict = None,
+        dry_run: bool = False
+    ) -> Dict[str, Any]:
+        """
+        Execute an action on a connected app.
+
+        Args:
+            app: App slug (e.g., "medium", "wordpress")
+            action: Action key (e.g., "create_post", "send_message")
+            action_type: Action type ("create", "read", "search", etc.)
+            connection: Connection alias or ID (e.g., "my-medium")
+            inputs: Input data for the action
+            dry_run: If True, validate without executing
+
+        Returns:
+            {"success": bool, "data": ..., "error": ...}
+        """
+        self.ensure_project()
+
+        # Build the JavaScript code to execute
+        js_code = self._build_execution_script(app, action, action_type, connection, inputs, dry_run)
+
+        result = self._run_node_script(js_code)
+
+        if result.get("exit_code") == 0:
+            try:
+                output = json.loads(result["stdout"].strip())
+                # SDK returns {data: ..., meta: {...}} or similar
+                if "error" in output:
+                    return {"success": False, "error": output["error"]}
+                return {"success": True, "data": output}
+            except json.JSONDecodeError as e:
+                return {"success": True, "data": result["stdout"]}
+            except Exception as e:
+                return {"success": False, "error": str(e)}
+        else:
+            return {
+                "success": False,
+                "error": result.get("stderr", "Unknown error"),
+                "exit_code": result.get("exit_code")
+            }
+
+    def _build_execution_script(
+        self,
+        app: str,
+        action: str,
+        action_type: str,
+        connection: str,
+        inputs: Dict,
+        dry_run: bool
+    ) -> str:
+        """Build JavaScript code to execute the action via SDK."""
+
+        # Build credentials object
+        if self._client_id and self._client_secret:
+            creds = f'{{ clientId: "{self._client_id}", clientSecret: "{self._client_secret}" }}'
+        elif self._credentials:
+            creds = f'"{self._credentials}"'
+        else:
+            creds = "undefined"  # Will use default (browser login or env)
+
+        # Build inputs object
+        inputs_json = json.dumps(inputs or {}, ensure_ascii=False)
+
+        # Build options
+        options_parts = [f'app: "{app}"', f'actionType: "{action_type}"', f'action: "{action}"']
+        if connection:
+            options_parts.append(f'connection: "{connection}"')
+        if dry_run:
+            options_parts.append("dryRun: true")
+        options_parts.append(f"inputs: {inputs_json}")
+
+        options_str = "{ " + ", ".join(options_parts) + " }"
+
+        script = f"""
+        const {{ createZapierSdk }} = require("@zapier/zapier-sdk");
+
+        async function execute() {{
+            const zapier = createZapierSdk({{
+                credentials: {creds}
+            }});
+
+            try {{
+                const result = await zapier.executeAction({options_str});
+                console.log(JSON.stringify(result));
+            }} catch (error) {{
+                console.error(JSON.stringify({{ error: error.message || String(error) }}));
+                process.exit(1);
+            }}
+        }}
+
+        execute();
+        """
+
+        return script
+
+    # --------------------------------------------------------------------------
+    # COMMAND EXECUTION HELPERS
+    # --------------------------------------------------------------------------
+
+    def _run_command(
+        self,
+        cmd: List[str],
+        cwd: Path = None,
+        capture: bool = True,
+        timeout: int = 120
+    ) -> Dict:
+        """
+        Run a shell command and return output.
+
+        Args:
+            cmd: Command as list of strings
+            cwd: Working directory
+            capture: If True, capture stdout/stderr. If False, let output stream.
+            timeout: Max seconds to wait
+
+        Returns:
+            {"stdout": str, "stderr": str, "exit_code": int}
+        """
+        try:
+            result = subprocess.run(
+                cmd,
+                cwd=cwd or self.project_dir,
+                capture_output=capture,
+                text=True,
+                timeout=timeout
+            )
+            return {
+                "stdout": result.stdout or "",
+                "stderr": result.stderr or "",
+                "exit_code": result.returncode
+            }
+        except subprocess.TimeoutExpired:
+            return {"stdout": "", "stderr": "Command timed out", "exit_code": -1}
+        except Exception as e:
+            return {"stdout": "", "stderr": str(e), "exit_code": -1}
+
+    def _run_npm_command(
+        self,
+        args: List[str],
+        cwd: Path = None,
+        capture: bool = True
+    ) -> Dict:
+        """Run npm command with common options."""
+        cmd = ["npm"] + args
+        # Add --prefix for npm commands that need it
+        if "--prefix" not in cmd and "-C" not in cmd:
+            pass  # npm will use cwd
+        return self._run_command(cmd, cwd=cwd, capture=capture)
+
+    def _run_zapier_command(
+        self,
+        args: List[str],
+        capture: bool = True
+    ) -> Dict:
+        """Run zapier-sdk CLI command."""
+        # Build command with credentials if set
+        sdk_bin = self.project_dir / "node_modules" / ".bin" / "zapier-sdk"
+        cmd = [str(sdk_bin)] + args
+
+        # Add credential flags if available
+        if self._credentials:
+            cmd.extend(["--credentials", self._credentials])
+        elif self._client_id and self._client_secret:
+            cmd.extend(["--credentials-client-id", self._client_id])
+            cmd.extend(["--credentials-client-secret", self._client_secret])
+
+        # Add JSON flag to most commands (except login)
+        if "--json" not in cmd and args[0] != "login":
+            cmd.append("--json")
+
+        return self._run_command(cmd, capture=capture)
+
+    def _run_node(
+        self,
+        args: List[str],
+        cwd: Path = None
+    ) -> Dict:
+        """Run node command."""
+        cmd = ["node"] + args
+        return self._run_command(cmd, cwd=cwd)
+
+    def _run_node_script(self, js_code: str) -> Dict:
+        """Execute JavaScript code via Node.js."""
+        return self._run_node(
+            ["-e", js_code],
+            cwd=self.project_dir
+        )
+
+    # --------------------------------------------------------------------------
+    # UTILITY METHODS
+    # --------------------------------------------------------------------------
+
+    def test_connection(self) -> bool:
+        """Test if the client is properly authenticated."""
+        self.ensure_project()
+
+        result = self._run_zapier_command(["get-profile", "--json"])
+
+        if result.get("exit_code") == 0:
+            try:
+                profile = json.loads(result["stdout"].strip())
+                print(f"Connected as: {profile.get('email', profile.get('name', 'Unknown'))}")
+                return True
+            except:
+                return True  # If we got output, it's working
+        return False
+
+    def get_available_apps(self, category: str = None) -> List[str]:
+        """
+        Get list of popular apps for quick reference.
+
+        Args:
+            category: Optional category ("social", "blogging", "marketing", etc.)
+
+        Returns:
+            List of app slugs
+        """
+        # Common apps for content publishing
+        common_apps = {
+            "blogging": ["wordpress", "medium", "blogger", "tumblr", "ghost"],
+            "social": ["linkedin", "twitter", "facebook", "instagram", "reddit"],
+            "newsletter": ["substack", "mailchimp", "convertkit"],
+            "video": ["youtube", "tiktok"],
+            "productivity": ["google-docs", "slack", "notion"]
+        }
+
+        if category and category in common_apps:
+            return common_apps[category]
+        elif category:
+            return common_apps.get(category, [])
+
+        # Return all known apps
+        all_apps = []
+        for apps in common_apps.values():
+            all_apps.extend(apps)
+        return sorted(list(set(all_apps)))
+
+
+# ============================================================================
+# CONTENT PUBLISHING HELPERS
+# ============================================================================
+
+class ContentPublisher:
+    """
+    High-level content publishing interface for FixMyNameOnline.
+    Wraps ZapierClient with content-type-specific methods.
+    """
+
+    def __init__(self, zapier_client: ZapierClient = None):
+        self.client = zapier_client or ZapierClient()
+
+    def publish_blog_post(
+        self,
+        platform: str,
+        title: str,
+        content: str,
+        tags: List[str] = None,
+        status: str = "draft",
+        connection: str = None
+    ) -> Dict:
+        """
+        Publish a blog post to any supported blogging platform.
+
+        Args:
+            platform: "wordpress", "medium", "blogger", "ghost", "tumblr"
+            title: Post title
+            content: HTML content
+            tags: List of tags
+            status: "draft" or "public"
+            connection: Connection name/ID
+
+        Returns:
+            {"success": bool, "url": "...", "error": "..."}
+        """
+        # Platform-specific input mappings
+        platform_inputs = {
+            "wordpress": {
+                "title": title,
+                "content": content,
+                "status": status,
+            },
+            "medium": {
+                "title": title,
+                "content": content,
+                "publishStatus": status,
+                "tags": tags or [],
+            },
+            "blogger": {
+                "title": title,
+                "content": content,
+                "status": status,
+            },
+            "ghost": {
+                "title": title,
+                "html": content,
+                "status": status,
+            },
+            "tumblr": {
+                "title": title,
+                "body": content,
+                "state": status,
+                "tags": tags or [],
+            }
+        }
+
+        if platform not in platform_inputs:
+            return {"success": False, "error": f"Unsupported blogging platform: {platform}"}
+
+        # Map platform to Zapier app key
+        app_key = platform  # Usually same, but some differ
+
+        # Action keys for common blog post creation
+        action_keys = {
+            "wordpress": "create_post",
+            "medium": "create_post",
+            "blogger": "create_post",
+            "ghost": "create_post",
+            "tumblr": "create_text_post"
+        }
+
+        result = self.client.execute_action(
+            app=app_key,
+            action=action_keys.get(platform, "create_post"),
+            action_type="create",
+            connection=connection,
+            inputs=platform_inputs[platform]
+        )
+
+        if result.get("success"):
+            # Extract URL from result
+            data = result.get("data", {})
+            url = data.get("url") or data.get("link") or data.get("permalink") or ""
+            return {"success": True, "url": url, "data": data}
+        else:
+            return {"success": False, "error": result.get("error", "Unknown error")}
+
+    def publish_social_post(
+        self,
+        platform: str,
+        content: str,
+        connection: str = None
+    ) -> Dict:
+        """
+        Publish a post to social media platforms.
+
+        Args:
+            platform: "linkedin", "twitter", "facebook", "reddit"
+            content: Post text content
+            connection: Connection name/ID
+
+        Returns:
+            {"success": bool, "url": "...", "error": "..."}
+        """
+        platform_configs = {
+            "linkedin": {
+                "app": "linkedin",
+                "action": "create_post",
+                "inputs": {"text": content}
+            },
+            "twitter": {
+                "app": "twitter",
+                "action": "create_tweet",
+                "inputs": {"text": content}
+            },
+            "facebook": {
+                "app": "facebook-pages",
+                "action": "create_post",
+                "inputs": {"message": content}
+            },
+            "reddit": {
+                "app": "reddit",
+                "action": "create_post",
+                "inputs": {
+                    "title": content[:300],  # Reddit title limit
+                    "text": content
+                }
+            }
+        }
+
+        if platform not in platform_configs:
+            return {"success": False, "error": f"Unsupported social platform: {platform}"}
+
+        config = platform_configs[platform]
+        result = self.client.execute_action(
+            app=config["app"],
+            action=config["action"],
+            action_type="create",
+            connection=connection,
+            inputs=config["inputs"]
+        )
+
+        if result.get("success"):
+            data = result.get("data", {})
+            url = data.get("post_url") or data.get("url") or data.get("permalink") or ""
+            return {"success": True, "url": url, "data": data}
+        else:
+            return {"success": False, "error": result.get("error", "Unknown error")}
+
+    def publish_newsletter(
+        self,
+        platform: str,
+        subject: str,
+        content: str,
+        connection: str = None
+    ) -> Dict:
+        """
+        Publish a newsletter to Substack or other newsletter platforms.
+
+        Args:
+            platform: "substack", "mailchimp"
+            subject: Email subject line
+            content: Email body (HTML)
+            connection: Connection name/ID
+
+        Returns:
+            {"success": bool, "url": "...", "error": "..."}
+        """
+        if platform == "substack":
+            result = self.client.execute_action(
+                app="substack",
+                action="create_newsletter",
+                action_type="create",
+                connection=connection,
+                inputs={
+                    "subject": subject,
+                    "body": content
+                }
+            )
+        elif platform == "mailchimp":
+            result = self.client.execute_action(
+                app="mailchimp",
+                action="create_campaign",
+                action_type="create",
+                connection=connection,
+                inputs={
+                    "subject_line": subject,
+                    "html_content": content
+                }
+            )
+        else:
+            return {"success": False, "error": f"Unsupported newsletter platform: {platform}"}
+
+        if result.get("success"):
+            return {"success": True, "data": result.get("data", {})}
+        else:
+            return {"success": False, "error": result.get("error", "Unknown error")}
+
+    def publish_to_all(
+        self,
+        platforms: List[str],
+        content_type: str,
+        content: Dict,
+        connection_map: Dict[str, str] = None
+    ) -> Dict[str, Dict]:
+        """
+        Publish the same content to multiple platforms at once.
+
+        Args:
+            platforms: List of platform names to publish to
+            content_type: "blog_post", "social", "newsletter"
+            content: Content data (title, body, tags, etc.)
+            connection_map: Map of platform -> connection name
+
+        Returns:
+            Dict of platform -> result
+        """
+        connection_map = connection_map or {}
+        results = {}
+
+        for platform in platforms:
+            conn = connection_map.get(platform)
+
+            if content_type == "blog_post":
+                result = self.publish_blog_post(
+                    platform=platform,
+                    title=content.get("title", ""),
+                    content=content.get("content", ""),
+                    tags=content.get("tags", []),
+                    status=content.get("status", "draft"),
+                    connection=conn
+                )
+            elif content_type == "social":
+                result = self.publish_social_post(
+                    platform=platform,
+                    content=content.get("content", ""),
+                    connection=conn
+                )
+            elif content_type == "newsletter":
+                result = self.publish_newsletter(
+                    platform=platform,
+                    subject=content.get("subject", ""),
+                    content=content.get("content", ""),
+                    connection=conn
+                )
+            else:
+                result = {"success": False, "error": f"Unknown content type: {content_type}"}
+
+            results[platform] = result
+
+        return results
+
+
+# ============================================================================
+# ADMIN & SETUP HELPERS
+# ============================================================================
+
+def check_sdk_status() -> Dict:
+    """
+    Check if Zapier SDK is properly installed and authenticated.
+
+    Returns:
+        Status dict with installation and auth info
+    """
+    status = {
+        "sdk_installed": False,
+        "authenticated": False,
+        "node_installed": False,
+        "npm_installed": False,
+        "version": None,
+        "profile": None,
+        "errors": []
+    }
+
+    # Check Node.js
+    result = subprocess.run(
+        ["node", "--version"],
+        capture_output=True,
+        text=True
+    )
+    if result.returncode == 0:
+        status["node_installed"] = True
+        status["node_version"] = result.stdout.strip()
+    else:
+        status["errors"].append("Node.js not installed")
+
+    # Check npm
+    result = subprocess.run(
+        ["npm", "--version"],
+        capture_output=True,
+        text=True
+    )
+    if result.returncode == 0:
+        status["npm_installed"] = True
+        status["npm_version"] = result.stdout.strip()
+    else:
+        status["errors"].append("npm not installed")
+
+    # Check if SDK is installed
+    project_dir = DEFAULT_PROJECT_DIR
+    if (project_dir / "node_modules").exists():
+        status["sdk_installed"] = True
+
+    # Try to get profile (tests auth)
+    try:
+        client = ZapierClient()
+        if client.test_connection():
+            status["authenticated"] = True
+    except Exception as e:
+        status["errors"].append(str(e))
+
+    return status
+
+
+def install_sdk(project_dir: Path = None) -> bool:
+    """
+    Install Zapier SDK in the project directory.
+
+    Returns:
+        True if installation successful
+    """
+    project_dir = project_dir or DEFAULT_PROJECT_DIR
+    client = ZapierClient(project_dir=project_dir)
+    return client.ensure_project()
+
+
+# ============================================================================
+# CLI INTERFACE (for testing)
+# ============================================================================
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Zapier SDK Wrapper for FixMyNameOnline")
+    parser.add_argument("command", choices=["status", "login", "connections", "apps", "test"])
+    parser.add_argument("--platform", help="Platform app name")
+    parser.add_argument("--action", help="Action key")
+    parser.add_argument("--connection", help="Connection name")
+
+    args = parser.parse_args()
+
+    if args.command == "status":
+        status = check_sdk_status()
+        print(json.dumps(status, indent=2))
+
+    elif args.command == "login":
+        client = ZapierClient()
+        if client.login():
+            print("Login successful!")
+        else:
+            print("Login failed")
+
+    elif args.command == "connections":
+        client = ZapierClient()
+        connections = client.list_connections()
+        print(json.dumps(connections, indent=2))
+
+    elif args.command == "apps":
+        client = ZapierClient()
+        apps = client.get_available_apps()
+        print("Available apps:", ", ".join(apps))
+
+    elif args.command == "test":
+        client = ZapierClient()
+        if args.platform and args.action:
+            result = client.execute_action(
+                app=args.platform,
+                action=args.action,
+                action_type="create",
+                connection=args.connection
+            )
+            print(json.dumps(result, indent=2))
+        else:
+            print("--platform and --action required for test command")

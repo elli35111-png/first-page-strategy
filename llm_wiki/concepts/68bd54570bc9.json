@@ -1,0 +1,24 @@
+{
+  "id": "68bd54570bc9",
+  "name": "Integration Module\nProvides",
+  "category": "general",
+  "summary": "days: Number of days of analytics\n    \n    Returns:\n        Performance summary dict\n    \"\"\"\n    publisher = YouTubePublisher()\n    zapier = ZapierYouTubeIntegration()\n    \n    end_date = datetime.now().strftime('%Y-%m-%d')\n    start_date = (datetime.now() - timedelta(days=days)).strftime('%Y-%m-%d')\n    \n    if video_id:\n        # Get specific video analytics\n        try:\n            analytics = publisher.get_video_analytics(video_id, start_date, end_date)\n            \n            # Trigger analytics update via Zapier\n            zapier.trigger_analytics_update(video_id, analytics)\n            \n            return {\n                'video_id': video_id,\n                'period': f'{start_date} to {end_date}',\n                'analytics': analytics,\n                'zapier_notified': True\n            }\n        except Exception as e:\n            return {'error': str(e), 'video_id': video_id}\n    else:\n        # Get channel overview\n        try:\n            channel_stats = publisher.get_channel_statistics()\n            \n            # Get local video records\n            videos = get_published_videos(limit=50)\n            \n            return {\n                'period': f'{start_date} to {end_date}',\n                'channel': channel_stats,\n                'local_videos': len(videos),\n                'videos': videos\n            }\n        except Exception as e:\n            return {'error': str(e)}",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "self",
+    "video",
+    "dict",
+    "zapier",
+    "return",
+    "youtube",
+    "data",
+    "videos",
+    "none",
+    "title"
+  ],
+  "created_at": "2026-04-08T22:22:40.799399",
+  "updated_at": "2026-04-08T22:22:40.799399"
+}

@@ -1,0 +1,955 @@
+"""
+Fix My Name Online — Multi-Platform Publisher
+Copyright (c) 2026 MadisonJade Pty Ltd. All Rights Reserved.
+
+Automated publishing to high-authority platforms for reputation management.
+"""
+
+import os
+import json
+import re
+from datetime import datetime
+from typing import List, Dict, Optional
+import xmlrpc.client
+
+# ============================================================================
+# WORDPRESS PUBLISHER
+# ============================================================================
+
+class WordPressPublisher:
+    """Publish content to WordPress via REST API or XML-RPC."""
+    
+    def __init__(self, site_url: str, username: str, app_password: str):
+        self.site_url = site_url.rstrip('/')
+        self.username = username
+        self.app_password = app_password
+        self.api_url = f"{self.site_url}/wp-json/wp/v2"
+        
+    def _get_headers(self) -> dict:
+        import base64
+        credentials = f"{self.username}:{self.app_password}"
+        token = base64.b64encode(credentials.encode()).decode()
+        return {
+            "Authorization": f"Basic {token}",
+            "Content-Type": "application/json"
+        }
+    
+    def create_post(self, title: str, content: str, status: str = "draft", 
+                    categories: List[int] = None, tags: List[int] = None,
+                    featured_image: str = None) -> dict:
+        """Create a new WordPress post."""
+        import requests
+        
+        post_data = {
+            "title": title,
+            "content": content,
+            "status": status,  # 'draft', 'publish', 'pending', 'private'
+        }
+        
+        if categories:
+            post_data["categories"] = categories
+        if tags:
+            post_data["tags"] = tags
+            
+        try:
+            response = requests.post(
+                f"{self.api_url}/posts",
+                headers=self._get_headers(),
+                json=post_data,
+                timeout=30
+            )
+            
+            if response.status_code in [200, 201]:
+                return {"success": True, "data": response.json()}
+            else:
+                return {"success": False, "error": f"HTTP {response.status_code}: {response.text}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+    
+    def create_page(self, title: str, content: str, status: str = "draft",
+                    parent_id: int = None) -> dict:
+        """Create a new WordPress page."""
+        import requests
+        
+        post_data = {
+            "title": title,
+            "content": content,
+            "status": status,
+            "type": "page"
+        }
+        
+        if parent_id:
+            post_data["parent"] = parent_id
+            
+        try:
+            response = requests.post(
+                f"{self.api_url}/posts",
+                headers=self._get_headers(),
+                json=post_data,
+                timeout=30
+            )
+            
+            if response.status_code in [200, 201]:
+                return {"success": True, "data": response.json()}
+            else:
+                return {"success": False, "error": f"HTTP {response.status_code}: {response.text}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+    
+    def upload_media(self, image_url: str, title: str = None) -> dict:
+        """Upload media to WordPress from URL."""
+        import requests
+        
+        try:
+            # Fetch image
+            img_response = requests.get(image_url, timeout=30)
+            if img_response.status_code != 200:
+                return {"success": False, "error": "Failed to fetch image"}
+            
+            filename = image_url.split('/')[-1].split('?')[0]
+            files = {
+                "file": (filename, img_response.content, "image/jpeg")
+            }
+            data = {"title": title or filename}
+            
+            response = requests.post(
+                f"{self.api_url}/media",
+                headers=self._get_headers(),
+                files=files,
+                data=data,
+                timeout=60
+            )
+            
+            if response.status_code in [200, 201]:
+                return {"success": True, "data": response.json()}
+            else:
+                return {"success": False, "error": f"HTTP {response.status_code}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+
+# ============================================================================
+# LINKEDIN PUBLISHER  
+# ============================================================================
+
+class LinkedInPublisher:
+    """Publish content to LinkedIn via API."""
+    
+    def __init__(self, access_token: str):
+        self.access_token = access_token
+        self.api_base = "https://api.linkedin.com/v2"
+        self.uurn_base = "https://api.linkedin.com/v2/me"
+        
+    def _get_headers(self) -> dict:
+        return {
+            "Authorization": f"Bearer {self.access_token}",
+            "Content-Type": "application/json",
+            "X-Restli-Protocol-Version": "2.0.0"
+        }
+    
+    def create_text_post(self, text: str) -> dict:
+        """Create a text post on LinkedIn."""
+        import requests
+        
+        try:
+            # First get the user urn
+            user_response = requests.get(self.uurn_base, headers=self._get_headers())
+            if user_response.status_code != 200:
+                return {"success": False, "error": "Failed to get LinkedIn profile"}
+            
+            user_urn = user_response.json().get("id")
+            
+            # Create post
+            post_data = {
+                "author": f"urn:li:person:{user_urn}",
+                "lifecycleState": "PUBLISHED",
+                "specificContent": {
+                    "com.linkedin.ugc.ShareContent": {
+                        "shareCommentary": {"text": text},
+                        "shareMediaCategory": "NONE"
+                    }
+                },
+                "visibility": {
+                    "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"
+                }
+            }
+            
+            response = requests.post(
+                f"{self.api_base}/ugcPosts",
+                headers=self._get_headers(),
+                json=post_data,
+                timeout=30
+            )
+            
+            if response.status_code in [200, 201, 204]:
+                return {"success": True, "post_url": f"https://linkedin.com/feed/update/{response.headers.get('x-restli-id', '')}"}
+            else:
+                return {"success": False, "error": f"HTTP {response.status_code}: {response.text}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+    
+    def create_article(self, title: str, content: str, description: str = None) -> dict:
+        """Create an article on LinkedIn."""
+        import requests
+        
+        try:
+            user_response = requests.get(self.uurn_base, headers=self._get_headers())
+            if user_response.status_code != 200:
+                return {"success": False, "error": "Failed to get LinkedIn profile"}
+            
+            user_urn = user_response.json().get("id")
+            
+            article_data = {
+                "author": f"urn:li:person:{user_urn}",
+                "lifecycleState": "PUBLISHED",
+                "visibility": {
+                    "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"
+                },
+                "content": {
+                    "contentEntities": [{
+                        "entity": content
+                    }]
+                } if content.startswith("http") else None,
+                "title": title,
+                "description": description or title
+            }
+            
+            response = requests.post(
+                f"{self.api_base}/articles",
+                headers=self._get_headers(),
+                json=article_data,
+                timeout=30
+            )
+            
+            if response.status_code in [200, 201]:
+                return {"success": True, "data": response.json()}
+            else:
+                return {"success": False, "error": f"HTTP {response.status_code}: {response.text}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+
+# ============================================================================
+# MEDIUM PUBLISHER
+# ============================================================================
+
+class MediumPublisher:
+    """Publish content to Medium."""
+    
+    def __init__(self, user_token: str):
+        self.user_token = user_token
+        self.api_url = "https://api.medium.com/v1"
+        
+    def _get_headers(self) -> dict:
+        return {
+            "Authorization": f"Bearer {self.user_token}",
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        }
+    
+    def get_user(self) -> dict:
+        """Get the authenticated user's info."""
+        import requests
+        try:
+            response = requests.get(f"{self.api_url}/me", headers=self._get_headers())
+            if response.status_code == 200:
+                return {"success": True, "data": response.json()}
+            return {"success": False, "error": f"HTTP {response.status_code}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+    
+    def create_post(self, title: str, content: str, tags: List[str] = None,
+                    publish_status: str = "draft", canonical_url: str = None) -> dict:
+        """Create a post on Medium."""
+        import requests
+        
+        try:
+            # Get user info first
+            user_result = self.get_user()
+            if not user_result.get("success"):
+                return user_result
+            
+            user_id = user_result["data"]["data"]["id"]
+            
+            post_data = {
+                "title": title,
+                "contentFormat": "html",
+                "content": content,
+                "tags": tags or [],
+                "publishStatus": publish_status,  # 'draft', 'public', 'unlisted'
+            }
+            
+            if canonical_url:
+                post_data["canonicalUrl"] = canonical_url
+            
+            response = requests.post(
+                f"{self.api_url}/users/{user_id}/posts",
+                headers=self._get_headers(),
+                json=post_data,
+                timeout=30
+            )
+            
+            if response.status_code == 201:
+                data = response.json()
+                return {"success": True, "url": data["data"]["url"], "data": data}
+            else:
+                return {"success": False, "error": f"HTTP {response.status_code}: {response.text}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+
+# ============================================================================
+# TWITTER/X PUBLISHER
+# ============================================================================
+
+class TwitterPublisher:
+    """Publish content to Twitter/X."""
+    
+    def __init__(self, api_key: str, api_secret: str, access_token: str, access_token_secret: str):
+        self.api_key = api_key
+        self.api_secret = api_secret
+        self.access_token = access_token
+        self.access_token_secret = access_token_secret
+        
+    def create_tweet(self, text: str) -> dict:
+        """Post a single tweet."""
+        try:
+            import tweepy
+            client = tweepy.Client(
+                consumer_key=self.api_key,
+                consumer_secret=self.api_secret,
+                access_token=self.access_token,
+                access_token_secret=self.access_token_secret
+            )
+            
+            response = client.create_tweet(text=text)
+            if response.data:
+                tweet_id = response.data['id']
+                return {"success": True, "tweet_url": f"https://twitter.com/i/status/{tweet_id}"}
+            return {"success": False, "error": "No tweet ID returned"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+    
+    def create_thread(self, tweets: List[str]) -> dict:
+        """Post a thread of tweets."""
+        try:
+            import tweepy
+            client = tweepy.Client(
+                consumer_key=self.api_key,
+                consumer_secret=self.api_secret,
+                access_token=self.access_token,
+                access_token_secret=self.access_token_secret
+            )
+            
+            # Get the first tweet ID as reply_to (for threading)
+            first_response = client.create_tweet(text=tweets[0])
+            if not first_response.data:
+                return {"success": False, "error": "Failed to post first tweet"}
+            
+            last_tweet_id = first_response.data['id']
+            tweet_urls = [f"https://twitter.com/i/status/{last_tweet_id}"]
+            
+            # Reply with subsequent tweets
+            for tweet in tweets[1:]:
+                response = client.create_tweet(text=tweet, in_reply_to_tweet_id=last_tweet_id)
+                if response.data:
+                    last_tweet_id = response.data['id']
+                    tweet_urls.append(f"https://twitter.com/i/status/{last_tweet_id}")
+            
+            return {"success": True, "thread_url": tweet_urls[0], "all_urls": tweet_urls}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+
+# ============================================================================
+# YOUTUBE PUBLISHER
+# ============================================================================
+
+class YouTubePublisher:
+    """Publish video descriptions to YouTube."""
+    
+    def __init__(self, api_key: str, channel_id: str = None):
+        self.api_key = api_key
+        self.channel_id = channel_id
+        
+    def update_video_description(self, video_id: str, description: str, 
+                                 title: str = None) -> dict:
+        """Update a YouTube video's description."""
+        import requests
+        
+        try:
+            # YouTube Data API v3 - videos.update
+            video_data = {
+                "id": video_id,
+                "snippet": {
+                    "title": title or "My Video",
+                    "description": description
+                }
+            }
+            
+            response = requests.post(
+                f"https://www.googleapis.com/youtube/v3/videos",
+                params={
+                    "key": self.api_key,
+                    "part": "snippet"
+                },
+                json=video_data,
+                timeout=30
+            )
+            
+            if response.status_code == 200:
+                return {"success": True, "video_url": f"https://youtube.com/watch?v={video_id}"}
+            else:
+                return {"success": False, "error": f"HTTP {response.status_code}: {response.text}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+    
+    def create_video_metadata(self, title: str, description: str, 
+                              tags: List[str] = None) -> dict:
+        """Create video metadata (for API-based uploads, not actual upload)."""
+        return {
+            "title": title,
+            "description": description,
+            "tags": tags or [],
+            " готовность": "ready_for_upload"
+        }
+
+
+# ============================================================================
+# REDDIT PUBLISHER
+# ============================================================================
+
+class RedditPublisher:
+    """Publish content to Reddit."""
+    
+    def __init__(self, client_id: str, client_secret: str, 
+                 username: str, password: str):
+        self.client_id = client_id
+        self.client_secret = client_secret
+        self.username = username
+        self.password = password
+        self.api_url = "https://oauth.reddit.com"
+        self.access_token = None
+        
+    def authenticate(self) -> bool:
+        """Get Reddit API access token."""
+        import requests
+        import base64
+        
+        try:
+            auth = base64.b64encode(
+                f"{self.client_id}:{self.client_secret}".encode()
+            ).decode()
+            
+            response = requests.post(
+                "https://www.reddit.com/api/v1/access_token",
+                headers={
+                    "Authorization": f"Basic {auth}",
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                data={
+                    "grant_type": "password",
+                    "username": self.username,
+                    "password": self.password
+                },
+                timeout=30
+            )
+            
+            if response.status_code == 200:
+                self.access_token = response.json()["access_token"]
+                return True
+            return False
+        except:
+            return False
+    
+    def _get_headers(self) -> dict:
+        return {
+            "Authorization": f"Bearer {self.access_token}",
+            "Content-Type": "application/json",
+            "User-Agent": "FixMyNameOnline/1.0"
+        }
+    
+    def create_post(self, subreddit: str, title: str, content: str,
+                    post_type: str = "self") -> dict:
+        """Create a post on Reddit."""
+        import requests
+        
+        if not self.access_token:
+            if not self.authenticate():
+                return {"success": False, "error": "Authentication failed"}
+        
+        try:
+            post_data = {
+                "sr": subreddit,
+                "title": title,
+                "kind": post_type,  # 'self', 'link', 'image'
+                "text": content if post_type == "self" else None,
+                "url": content if post_type == "link" else None,
+                "reshow": "1"
+            }
+            
+            response = requests.post(
+                f"{self.api_url}/api/submit",
+                headers=self._get_headers(),
+                data=post_data,
+                timeout=30
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                if data.get("json", {}).get("errors"):
+                    return {"success": False, "error": str(data["json"]["errors"])}
+                permalink = data.get("json", {}).get("data", {}).get("permalink", "")
+                return {"success": True, "post_url": f"https://reddit.com{permalink}"}
+            else:
+                return {"success": False, "error": f"HTTP {response.status_code}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+
+# ============================================================================
+# QUORA PUBLISHER
+# ============================================================================
+
+class QuoraPublisher:
+    """Publish content to Quora."""
+    
+    def __init__(self, email: str, password: str):
+        self.email = email
+        self.password = password
+        self.session = None
+        
+    def login(self) -> bool:
+        """Login to Quora."""
+        import requests
+        
+        try:
+            self.session = requests.Session()
+            response = self.session.get("https://www.quora.com", timeout=30)
+            
+            # Quora uses various anti-bot measures - this is simplified
+            # Real implementation would needSelenium or proper session handling
+            return {"success": False, "error": "Quora requires browser automation - use Selenium approach"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+    
+    def create_answer(self, question_text: str, answer_text: str) -> dict:
+        """Answer a question on Quora."""
+        # Simplified - real implementation needs Selenium
+        return {
+            "success": False, 
+            "error": "Quora requires browser automation. Use the generated answer content manually."
+        }
+
+
+# ============================================================================
+# TUMBLR PUBLISHER
+# ============================================================================
+
+class TumblrPublisher:
+    """Publish content to Tumblr."""
+    
+    def __init__(self, consumer_key: str, consumer_secret: str,
+                 oauth_token: str, oauth_secret: str, blog_name: str):
+        self.consumer_key = consumer_key
+        self.consumer_secret = consumer_secret
+        self.oauth_token = oauth_token
+        self.oauth_secret = oauth_secret
+        self.blog_name = blog_name  # your-blog.tumblr.com
+        
+    def create_post(self, title: str, body: str, state: str = "draft",
+                    tags: List[str] = None) -> dict:
+        """Create a text post on Tumblr."""
+        import requests
+        
+        try:
+            from requests_oauthlib import OAuth1
+            auth = OAuth1(
+                self.consumer_key,
+                self.consumer_secret,
+                self.oauth_token,
+                self.oauth_secret
+            )
+            
+            post_data = {
+                "title": title,
+                "body": body,
+                "state": state,  # 'draft', 'published', 'queue', 'submission'
+                "tags": ",".join(tags) if tags else None
+            }
+            
+            response = requests.post(
+                f"https://api.tumblr.com/v2/blog/{self.blog_name}/posts",
+                auth=auth,
+                data=post_data,
+                timeout=30
+            )
+            
+            if response.status_code == 201:
+                return {"success": True, "post_url": f"https://{self.blog_name}/post/{response.json()['response']['id']}"}
+            return {"success": False, "error": f"HTTP {response.status_code}: {response.text}"}
+        except ImportError:
+            return {"success": False, "error": "requests_oauthlib not installed"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+
+# ============================================================================
+# BLOGGER PUBLISHER
+# ============================================================================
+
+class BloggerPublisher:
+    """Publish content to Blogger/Blogspot using OAuth 2.0."""
+    
+    def __init__(self, blog_id: str, access_token: str):
+        self.blog_id = blog_id
+        self.access_token = access_token
+        self.api_url = "https://www.googleapis.com/blogger/v3"
+        
+    def _get_headers(self) -> dict:
+        return {
+            "Authorization": f"Bearer {self.access_token}",
+            "Content-Type": "application/json"
+        }
+    
+    def create_post(self, title: str, content: str, labels: List[str] = None,
+                    publish: bool = False) -> dict:
+        """Create a post on Blogger."""
+        import requests
+        
+        try:
+            post_data = {
+                "kind": "blogger#post",
+                "title": title,
+                "content": content,
+            }
+            if labels:
+                post_data["labels"] = labels
+            
+            response = requests.post(
+                f"{self.api_url}/blogs/{self.blog_id}/posts",
+                headers=self._get_headers(),
+                json=post_data,
+                timeout=30
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                return {"success": True, "post_url": data.get("url"), "data": data}
+            return {"success": False, "error": f"HTTP {response.status_code}: {response.text}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+    
+    def list_posts(self, max_posts: int = 10) -> dict:
+        """List recent posts on the blog."""
+        import requests
+        
+        try:
+            response = requests.get(
+                f"{self.api_url}/blogs/{self.blog_id}/posts",
+                headers=self._get_headers(),
+                params={"maxResults": max_posts},
+                timeout=30
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                return {"success": True, "posts": data.get("items", [])}
+            return {"success": False, "error": f"HTTP {response.status_code}: {response.text}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+
+# ============================================================================
+# SUBSTACK PUBLISHER
+# ============================================================================
+
+class SubstackPublisher:
+    """Publish content to Substack."""
+    
+    def __init__(self, session_cookie: str):
+        self.session_cookie = session_cookie
+        self.api_url = "https://substack.com/api/v1"
+        
+    def create_post(self, title: str, content: str, 
+                    publish: bool = False) -> dict:
+        """Create a post on Substack (via web scraping - limited)."""
+        import requests
+        
+        try:
+            # Substack requires browser-based publishing
+            # This uses their internal API (may not work without proper auth)
+            response = requests.post(
+                f"{self.api_url}/posts",
+                headers={
+                    "Cookie": f"session={self.session_cookie}",
+                    "Content-Type": "application/json"
+                },
+                json={
+                    "title": title,
+                    "body": content,
+                    "publish": publish
+                },
+                timeout=30
+            )
+            
+            if response.status_code == 200:
+                return {"success": True, "data": response.json()}
+            return {"success": False, "error": f"HTTP {response.status_code}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+
+# ============================================================================
+# FACEBOOK PUBLISHER
+# ============================================================================
+
+class FacebookPublisher:
+    """Publish content to Facebook Pages."""
+    
+    def __init__(self, access_token: str, page_id: str):
+        self.access_token = access_token
+        self.page_id = page_id
+        self.api_url = f"https://graph.facebook.com/v18.0/{page_id}"
+        
+    def create_post(self, message: str, link: str = None,
+                    scheduled_publish_time: int = None) -> dict:
+        """Create a post on Facebook Page."""
+        import requests
+        
+        try:
+            post_data = {"message": message}
+            
+            if link:
+                post_data["link"] = link
+                
+            if scheduled_publish_time:
+                post_data["scheduled_publish_time"] = scheduled_publish_time
+                post_data["published"] = "false"
+            
+            response = requests.post(
+                f"{self.api_url}/feed",
+                params={"access_token": self.access_token},
+                json=post_data,
+                timeout=30
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                return {"success": True, "post_id": data.get("id")}
+            return {"success": False, "error": f"HTTP {response.status_code}: {response.text}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+
+# ============================================================================
+# INSTAGRAM PUBLISHER
+# ============================================================================
+
+class InstagramPublisher:
+    """Publish content to Instagram (via Graph API for Business accounts)."""
+    
+    def __init__(self, access_token: str, account_id: str):
+        self.access_token = access_token
+        self.account_id = account_id
+        self.api_url = f"https://graph.facebook.com/v18.0/{account_id}"
+        
+    def create_post(self, image_url: str, caption: str,
+                    scheduled_publish_time: int = None) -> dict:
+        """Create an Instagram post (requires Facebook Business account)."""
+        import requests
+        
+        try:
+            # Create media container
+            media_data = {
+                "image_url": image_url,
+                "caption": caption,
+                "access_token": self.access_token
+            }
+            
+            media_response = requests.post(
+                f"{self.api_url}/media",
+                json=media_data,
+                timeout=30
+            )
+            
+            if media_response.status_code != 200:
+                return {"success": False, "error": f"Media creation failed: {media_response.text}"}
+            
+            media_id = media_response.json().get("id")
+            
+            # Publish the media
+            publish_data = {
+                "creation_id": media_id,
+                "access_token": self.access_token
+            }
+            
+            publish_response = requests.post(
+                f"{self.api_url}/media_publish",
+                json=publish_data,
+                timeout=30
+            )
+            
+            if publish_response.status_code == 200:
+                return {"success": True, "instagram_post_id": publish_response.json().get("id")}
+            return {"success": False, "error": f"Publish failed: {publish_response.text}"}
+        except Exception as e:
+            return {"success": False, "error": str(e)}
+
+
+# ============================================================================
+# PLATFORM CONFIGURATION & CONTENT MAPPING
+# ============================================================================
+
+PLATFORM_CONFIG = {
+    "wordpress": {
+        "name": "WordPress",
+        "icon": "🌐",
+        "description": "Full blog posts - highest SEO impact",
+        "class": WordPressPublisher,
+        "credentials": ["site_url", "username", "app_password"],
+        "content_types": ["seo_about", "guest_blog", "professional_bio", "faq_answer"],
+        "auto_publish": True
+    },
+    "medium": {
+        "name": "Medium", 
+        "icon": "📝",
+        "description": "Articles with built-in audience",
+        "class": MediumPublisher,
+        "credentials": ["user_token"],
+        "content_types": ["medium_article", "industry_insight", "guest_blog"],
+        "auto_publish": True
+    },
+    "linkedin": {
+        "name": "LinkedIn",
+        "icon": "💼",
+        "description": "Professional network - high Google authority",
+        "class": LinkedInPublisher,
+        "credentials": ["access_token"],
+        "content_types": ["linkedin_post", "professional_bio", "brand_statement"],
+        "auto_publish": True
+    },
+    "twitter": {
+        "name": "Twitter/X",
+        "icon": "🐦",
+        "description": "Micro-content and threads",
+        "class": TwitterPublisher,
+        "credentials": ["api_key", "api_secret", "access_token", "access_token_secret"],
+        "content_types": ["twitter_thread", "social_bios"],
+        "auto_publish": True
+    },
+    "reddit": {
+        "name": "Reddit",
+        "icon": "🤖",
+        "description": "Community engagement and Q&A",
+        "class": RedditPublisher,
+        "credentials": ["client_id", "client_secret", "username", "password"],
+        "content_types": ["reddit_post", "quora_answer", "reddit_comment"],
+        "auto_publish": True
+    },
+    "quora": {
+        "name": "Quora",
+        "icon": "❓",
+        "description": "Q&A platform - high visibility",
+        "class": QuoraPublisher,
+        "credentials": ["email", "password"],
+        "content_types": ["quora_answer", "faq_answer"],
+        "auto_publish": False,
+        "note": "Requires manual posting or Selenium setup"
+    },
+    "youtube": {
+        "name": "YouTube",
+        "icon": "📺",
+        "description": "Video descriptions for existing videos",
+        "class": YouTubePublisher,
+        "credentials": ["api_key", "channel_id"],
+        "content_types": ["youtube_script", "tiktok_script"],
+        "auto_publish": False,
+        "note": "Updates descriptions on existing videos"
+    },
+    "tumblr": {
+        "name": "Tumblr",
+        "icon": "📷",
+        "description": "Blog posts with social features",
+        "class": TumblrPublisher,
+        "credentials": ["consumer_key", "consumer_secret", "oauth_token", "oauth_secret", "blog_name"],
+        "content_types": ["seo_about", "industry_insight", "brand_statement"],
+        "auto_publish": True
+    },
+    "blogger": {
+        "name": "Blogger",
+        "icon": "📰",
+        "description": "Google's blogging platform - high SEO",
+        "class": BloggerPublisher,
+        "credentials": ["blog_id", "access_token"],
+        "content_types": ["seo_about", "guest_blog", "professional_bio"],
+        "auto_publish": True,
+        "oauth": True,
+        "note": "Uses Google OAuth 2.0 for authentication"
+    },
+    "substack": {
+        "name": "Substack",
+        "icon": "📧",
+        "description": "Newsletter platform with monetization",
+        "class": SubstackPublisher,
+        "credentials": ["session_cookie"],
+        "content_types": ["newsletter", "industry_insight"],
+        "auto_publish": False,
+        "note": "API access limited - may need manual posting"
+    },
+    "facebook": {
+        "name": "Facebook Pages",
+        "icon": "👥",
+        "description": "Social posts to Page followers",
+        "class": FacebookPublisher,
+        "credentials": ["access_token", "page_id"],
+        "content_types": ["linkedin_post", "brand_statement", "newsletter"],
+        "auto_publish": True
+    },
+    "instagram": {
+        "name": "Instagram",
+        "icon": "📸",
+        "description": "Photo/video posts (requires Business account)",
+        "class": InstagramPublisher,
+        "credentials": ["access_token", "account_id"],
+        "content_types": ["social_bios", "tiktok_script"],
+        "auto_publish": True,
+        "note": "Requires Facebook Business account linked to Instagram"
+    }
+}
+
+
+def get_platform_content_mapping() -> Dict[str, List[str]]:
+    """Get which content types work best with each platform."""
+    return {platform: config["content_types"] 
+            for platform, config in PLATFORM_CONFIG.items()}
+
+
+def save_platform_credentials(platform: str, credentials: dict) -> bool:
+    """Save platform credentials to storage."""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from storage import get_settings, update_settings
+    
+    settings = get_settings() or {}
+    if "platform_credentials" not in settings:
+        settings["platform_credentials"] = {}
+    settings["platform_credentials"][platform] = credentials
+    update_settings(settings)
+    return True
+
+
+def load_platform_credentials(platform: str = None) -> dict:
+    """Load saved credentials for a platform. If platform is None, returns all."""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from storage import get_settings
+    
+    settings = get_settings() or {}
+    creds = settings.get("platform_credentials", {})
+    
+    if platform is None:
+        return creds
+    if platform == "all":
+        return creds
+    return creds.get(platform, {})

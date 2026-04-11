@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-04-08T22:44:52.103856",
+  "api_key_provided": true,
+  "voice_id": "21m00Tcm4TlvDq8ikWAM",
+  "total_scripts": 3,
+  "successful": 3,
+  "failed": 0,
+  "results": [
+    {
+      "script": "calculus_derivative_script.txt",
+      "audio_file": "/Users/ellicakar/first_page_strategy/tts_pipeline/test_output/audio/calculus_derivative_script.mp3",
+      "duration": 97.47737,
+      "word_count": 213,
+      "file_size": 1560703,
+      "status": "success"
+    },
+    {
+      "script": "physics_mechanics_script.txt",
+      "audio_file": "/Users/ellicakar/first_page_strategy/tts_pipeline/test_output/audio/physics_mechanics_script.mp3",
+      "duration": 83.591837,
+      "word_count": 178,
+      "file_size": 1338349,
+      "status": "success"
+    },
+    {
+      "script": "seo_tips_script.txt",
+      "audio_file": "/Users/ellicakar/first_page_strategy/tts_pipeline/test_output/audio/seo_tips_script.mp3",
+      "duration": 90.093424,
+      "word_count": 180,
+      "file_size": 1442421,
+      "status": "success"
+    }
+  ],
+  "errors": []
+}

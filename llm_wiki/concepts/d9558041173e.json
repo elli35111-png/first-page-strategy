@@ -1,0 +1,24 @@
+{
+  "id": "d9558041173e",
+  "name": "Usage Analytics",
+  "category": "general",
+  "summary": "report.\"\"\"\n    analytics = load_analytics()\n    \n    # Get this week's events\n    week_ago = datetime.now() - timedelta(days=7)\n    week_events = [\n        e for e in analytics[\"events\"]\n        if datetime.fromisoformat(e[\"timestamp\"]) > week_ago\n    ]\n    \n    # Calculate metrics\n    content_count = sum(1 for e in week_events if e[\"type\"] == \"content_generated\")\n    removal_count = sum(1 for e in week_events if e[\"type\"] == \"removal_request_sent\")\n    alert_count = sum(1 for e in week_events if e[\"type\"] == \"alert_triggered\")\n    \n    # Top keywords\n    keywords = {}\n    for e in week_events:\n        if e[\"type\"] == \"content_generated\":\n            kw = e.get(\"metadata\", {}).get(\"keyword\", \"Unknown\")\n            keywords[kw] = keywords.get(kw, 0) + 1\n    \n    top_keywords = sorted(keywords.items(), key=lambda x: x[1], reverse=True)[:5]\n    \n    return {\n        \"period\": f\"{week_ago.strftime('%Y-%m-%d')} to {datetime.now().strftime('%Y-%m-%d')}\",\n        \"content_generated\": content_count,\n        \"removal_requests_sent\": removal_count,\n        \"alerts_triggered\": alert_count,\n        \"top_keywords\": top_keywords,\n        \"reputation_score\": calculate_reputation_score()\n    }",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "analytics",
+    "platform",
+    "event",
+    "metadata",
+    "score",
+    "data",
+    "platforms",
+    "type",
+    "keyword",
+    "events"
+  ],
+  "created_at": "2026-04-08T22:22:40.799763",
+  "updated_at": "2026-04-08T22:22:40.799764"
+}

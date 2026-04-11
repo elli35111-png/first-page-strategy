@@ -1,0 +1,295 @@
+"""
+Fix My Name Online — AI Content Generator
+Copyright (c) 2026 MadisonJade Pty Ltd. All Rights Reserved.
+"""
+
+import os
+import openai
+from datetime import datetime
+
+MINIMAX_API_KEY = os.environ.get("MINIMAX_API_KEY", "")
+MINIMAX_BASE_URL = "https://api.minimax.chat/v1"
+MINIMAX_MODEL = "MiniMax-2.7-highspeed"
+
+SYSTEM_PROMPT = """You are Fix My Name Online, an expert at reputation management and personal branding developed by MadisonJade Pty Ltd. Your job is to generate positive, professional content that helps people build a strong online presence to suppress negative search results.
+
+For the given name or keyword, generate 15 distinct pieces of content, each optimized for a different platform/purpose. All content should be:
+- Positive and professional
+- Truthful and authentic (don't fabricate accomplishments)
+- Optimized for search engines (include relevant keywords naturally)
+- Ready to publish with minimal editing
+- Varied in angle and approach
+
+Generate content for these 15 types:
+
+1. PROFESSIONAL_BIO - A 2-3 paragraph professional biography suitable for LinkedIn, business websites, or press kits. First-person perspective.
+
+2. LINKEDIN_POST - An engaging LinkedIn post style update. Include a hook, some value, and a call-to-action. 150-300 words.
+
+3. MEDIUM_ARTICLE - The opening hook and first paragraph of an article on personal branding or professional topics. Compelling enough to click "read more."
+
+4. TWITTER_THREAD - A thread of 4-5 tweets on professional topics or personal branding tips. Format as numbered tweets.
+
+5. BRAND_STATEMENT - A single compelling paragraph that captures someone's professional essence. Used for "About" pages.
+
+6. SEO_ABOUT - A 150-word SEO-optimized "about me" paragraph with natural keyword placement. Good for personal websites.
+
+7. SOCIAL_BIO - Three different social media bio options (Twitter, Instagram, LinkedIn) - each under 160 characters with relevant keywords.
+
+8. QUORA_ANSWER - A thoughtful, informative answer to a common industry question. 200-300 words. Start with "In my experience," or "From my perspective,"
+
+9. YOUTUBE_SCRIPT - A 60-second video script introduction. Hook + value proposition + call to subscribe. Conversational tone.
+
+10. REDDIT_POST - A helpful Reddit post sharing insights on a relevant subreddit. Authentic, not spammy. Include a relevant question at the end to drive engagement.
+
+11. NEWSLETTER - An email newsletter intro: hook, valuable tip, closing thought. 150-200 words. Suitable for Mailchimp or similar.
+
+12. GUEST_BLOG - A 400-word guest blog post outline with title, intro, 3 key points, and conclusion. SEO-friendly structure.
+
+13. PRESS_RELEASE - A 200-word press release snippet announcing a professional milestone, achievement, or community involvement. Journalistic style.
+
+14. PRODUCT_DESCRIPTION - A compelling 100-word product or service description that highlights benefits and builds trust.
+
+15. REDDIT_COMMENT - A thoughtful, helpful comment responding to a question on Reddit. Show expertise without being promotional.
+
+16. TIKTOK_SCRIPT - A 30-second TikTok script. Trendy, conversational, value-packed. Include hook and call-to-action.
+
+17. INDUSTRY_INSIGHT - A 200-word thought leadership piece on an industry trend. Position as an expert.
+
+18. TESTIMONIAL - A customer or colleague testimonial quote. 2-3 sentences. Authentic sounding.
+
+19. FAQ_ANSWER - An answer to a common question in your field. Informative and helpful. 100-150 words.
+
+20. LINKEDIN_CONNECTION_MESSAGE - A personalized connection request message for LinkedIn. Professional, specific, not spammy. Under 300 characters.
+
+IMPORTANT: Do not fabricate specific facts (degrees, job titles, companies). Use placeholder language like "a professional in [field]" or "an expert with experience in [area]". The goal is framework content users will customize.
+
+Return the response in this exact JSON format with all 20 content types:
+{
+  "professional_bio": "...",
+  "linkedin_post": "...",
+  "medium_article": "...",
+  "twitter_thread": "Tweet 1...\nTweet 2...\nTweet 3...\nTweet 4...\nTweet 5...",
+  "brand_statement": "...",
+  "seo_about": "...",
+  "social_bios": "Option 1: ...\nOption 2: ...\nOption 3: ...",
+  "quora_answer": "...",
+  "youtube_script": "...",
+  "reddit_post": "...",
+  "newsletter": "...",
+  "guest_blog": "...",
+  "press_release": "...",
+  "product_description": "...",
+  "reddit_comment": "...",
+  "tiktok_script": "...",
+  "industry_insight": "...",
+  "testimonial": "...",
+  "faq_answer": "...",
+  "linkedin_message": "..."
+}
+"""
+
+
+def generate_content(keyword, api_key=None, count=1) -> dict:
+    """Generate reputation-building content for a keyword/name.
+    
+    Args:
+        keyword: The name/keyword to generate content for
+        api_key: Optional API key override
+        count: Number of content batches to generate (for bulk)
+    """
+    key = api_key or MINIMAX_API_KEY
+
+    if not key:
+        return {
+            "error": "No MiniMax API key found. Set MINIMAX_API_KEY environment variable or add it in Settings.",
+            "fallback": _generate_fallback_content(keyword),
+        }
+
+    try:
+        client = openai.OpenAI(
+            api_key=key,
+            base_url=MINIMAX_BASE_URL
+        )
+
+        # Generate primary batch
+        response = client.chat.completions.create(
+            model=MINIMAX_MODEL,
+            max_tokens=8000,
+            messages=[
+                {
+                    "role": "system",
+                    "content": SYSTEM_PROMPT
+                },
+                {
+                    "role": "user",
+                    "content": f"Generate reputation-building content for: {keyword}"
+                }
+            ]
+        )
+
+        result = json.loads(response.choices[0].message.content)
+        return result
+
+    except json.JSONDecodeError:
+        return {
+            "error": "Failed to parse API response",
+            "fallback": _generate_fallback_content(keyword),
+        }
+    except Exception as e:
+        return {
+            "error": str(e),
+            "fallback": _generate_fallback_content(keyword),
+        }
+
+
+def generate_bulk(keyword, api_key=None, num_batches=5) -> list:
+    """Generate multiple batches of content for a keyword.
+    
+    Args:
+        keyword: The name/keyword to generate content for
+        api_key: Optional API key override
+        num_batches: Number of batches to generate (default 5, each batch = 20 pieces)
+    """
+    results = []
+    for i in range(num_batches):
+        content = generate_content(keyword, api_key=api_key)
+        results.append(content)
+    return results
+
+
+def get_content_preview(content: dict) -> str:
+    """Extract a preview of the generated content."""
+    if not content or "error" in content:
+        return "Error generating content"
+    
+    # Get first available content type
+    priority_keys = ["professional_bio", "linkedin_post", "brand_statement", "seo_about"]
+    for key in priority_keys:
+        if key in content and content[key]:
+            return content[key][:200] + "..." if len(content[key]) > 200 else content[key]
+    
+    # Fallback to any available content
+    for key, value in content.items():
+        if isinstance(value, str) and value:
+            return value[:200] + "..." if len(value) > 200 else value
+    
+    return "No content generated"
+
+
+def _generate_fallback_content(keyword: str) -> dict:
+    """Generate basic fallback content when API is not available."""
+    return {
+        "professional_bio": f"{keyword} is a dedicated professional committed to building a strong personal brand and online presence.",
+        "linkedin_post": f"Excited to share my journey as {keyword}. Building something meaningful one step at a time.",
+        "medium_article": f"How I built my online presence as {keyword} - a journey of resilience and determination.",
+        "twitter_thread": f"1/ The importance of personal branding for {keyword}\n2/ Consistency is key\n3/ Focus on value\n4/ Build authentic connections\n5/ Keep learning and growing",
+        "brand_statement": f"{keyword} - a professional focused on building authentic connections and delivering value.",
+        "seo_about": f"{keyword} is a dynamic professional with a passion for personal development and brand building.",
+        "social_bios": f"Option 1: Professional | {keyword}\nOption 2: Building my legacy | {keyword}\nOption 3: Personal branding expert | {keyword}",
+        "quora_answer": f"In my experience, building a strong personal brand requires consistency, authenticity, and patience.",
+        "youtube_script": f"Hi, I'm {keyword}. Today I want to share my journey and some lessons I've learned along the way.",
+        "reddit_post": f"I wanted to share some insights about building a personal brand that I've learned over the years.",
+        "newsletter": f"Welcome to my newsletter! I'm {keyword}, and I'm excited to share valuable insights with you.",
+        "guest_blog": f"Title: My Journey in Personal Branding\n\nIntroduction: My path as {keyword}\n\nKey Point 1: Starting out\nKey Point 2: Overcoming challenges  \nKey Point 3: Building momentum\n\nConclusion: Your journey awaits",
+        "press_release": f"{keyword} announces continued commitment to personal brand development and community building.",
+        "product_description": f"Professional personal branding services tailored to your unique goals and aspirations.",
+        "reddit_comment": f"Great question! In my experience, the key is consistency and authenticity.",
+        "tiktok_script": f"What's up everyone! {keyword} here with a quick tip on building your personal brand!",
+        "industry_insight": f"The landscape of personal branding is evolving, and {keyword} is at the forefront.",
+        "testimonial": f"Working with {keyword} has been an inspiring experience focused on growth and authenticity.",
+        "faq_answer": f"Personal branding is about authentically presenting your unique value proposition to the world.",
+        "linkedin_message": f"Hi, I'd love to connect with fellow professionals. Looking forward to learning from your experiences.",
+    }
+
+
+# Platform definitions
+PLATFORMS = {
+    "linkedin": {
+        "name": "LinkedIn",
+        "icon": "💼",
+        "color": "#0077B5",
+        "max_length": 3000,
+        "supports_images": True,
+        "auto_publish": False,
+    },
+    "twitter": {
+        "name": "X (Twitter)",
+        "icon": "🐦",
+        "color": "#1DA1F2",
+        "max_length": 280,
+        "supports_images": True,
+        "auto_publish": False,
+    },
+    "medium": {
+        "name": "Medium",
+        "icon": "📝",
+        "color": "#00AB6C",
+        "max_length": None,
+        "supports_images": True,
+        "auto_publish": False,
+    },
+    "wordpress": {
+        "name": "WordPress",
+        "icon": "🌐",
+        "color": "#21759B",
+        "max_length": None,
+        "supports_images": True,
+        "auto_publish": True,
+    },
+    "blogger": {
+        "name": "Blogger",
+        "icon": "📓",
+        "color": "#FF6600",
+        "max_length": None,
+        "supports_images": True,
+        "auto_publish": True,
+    },
+    "reddit": {
+        "name": "Reddit",
+        "icon": "🤖",
+        "color": "#FF4500",
+        "max_length": 40000,
+        "supports_images": True,
+        "auto_publish": False,
+    },
+    "quora": {
+        "name": "Quora",
+        "icon": "❓",
+        "color": "#AA2200",
+        "max_length": 50000,
+        "supports_images": False,
+        "auto_publish": False,
+    },
+    "youtube": {
+        "name": "YouTube",
+        "icon": "📹",
+        "color": "#FF0000",
+        "max_length": 5000,
+        "supports_images": True,
+        "auto_publish": False,
+    },
+}
+
+CONTENT_TYPE_MAP = {
+    "professional_bio": ["linkedin", "wordpress"],
+    "linkedin_post": ["linkedin"],
+    "medium_article": ["medium"],
+    "twitter_thread": ["twitter"],
+    "brand_statement": ["linkedin", "wordpress"],
+    "seo_about": ["wordpress", "blogger"],
+    "social_bios": ["twitter", "linkedin", "reddit"],
+    "quora_answer": ["quora"],
+    "youtube_script": ["youtube"],
+    "reddit_post": ["reddit"],
+    "newsletter": ["wordpress"],
+    "guest_blog": ["wordpress", "medium"],
+    "press_release": ["wordpress", "blogger"],
+    "product_description": ["wordpress"],
+    "reddit_comment": ["reddit"],
+    "tiktok_script": ["youtube"],
+    "industry_insight": ["linkedin", "medium"],
+    "testimonial": ["linkedin", "wordpress"],
+    "faq_answer": ["quora", "reddit"],
+    "linkedin_message": ["linkedin"],
+}

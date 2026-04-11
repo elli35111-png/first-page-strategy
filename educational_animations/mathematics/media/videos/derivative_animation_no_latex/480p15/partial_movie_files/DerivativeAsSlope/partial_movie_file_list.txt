@@ -1,0 +1,9 @@
+# This file is used internally by FFMPEG.
+file 'file:/Users/ellicakar/first_page_strategy/educational_animations/mathematics/media/videos/derivative_animation_no_latex/480p15/partial_movie_files/DerivativeAsSlope/1584795214_1432596116_2044577078.mp4'
+file 'file:/Users/ellicakar/first_page_strategy/educational_animations/mathematics/media/videos/derivative_animation_no_latex/480p15/partial_movie_files/DerivativeAsSlope/4072820271_758367785_2537000550.mp4'
+file 'file:/Users/ellicakar/first_page_strategy/educational_animations/mathematics/media/videos/derivative_animation_no_latex/480p15/partial_movie_files/DerivativeAsSlope/4072820271_4217992463_186636997.mp4'
+file 'file:/Users/ellicakar/first_page_strategy/educational_animations/mathematics/media/videos/derivative_animation_no_latex/480p15/partial_movie_files/DerivativeAsSlope/4072820271_463048831_4105388551.mp4'
+file 'file:/Users/ellicakar/first_page_strategy/educational_animations/mathematics/media/videos/derivative_animation_no_latex/480p15/partial_movie_files/DerivativeAsSlope/4072820271_4217992463_2322581042.mp4'
+file 'file:/Users/ellicakar/first_page_strategy/educational_animations/mathematics/media/videos/derivative_animation_no_latex/480p15/partial_movie_files/DerivativeAsSlope/4072820271_2101277490_2984469075.mp4'
+file 'file:/Users/ellicakar/first_page_strategy/educational_animations/mathematics/media/videos/derivative_animation_no_latex/480p15/partial_movie_files/DerivativeAsSlope/4072820271_2844360058_4116130600.mp4'
+file 'file:/Users/ellicakar/first_page_strategy/educational_animations/mathematics/media/videos/derivative_animation_no_latex/480p15/partial_movie_files/DerivativeAsSlope/4072820271_3788991129_192819939.mp4'

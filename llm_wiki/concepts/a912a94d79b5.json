@@ -1,0 +1,24 @@
+{
+  "id": "a912a94d79b5",
+  "name": "Statistics",
+  "category": "general",
+  "summary": "\"\"\"\nManim Template: Statistics - Distributions",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "self",
+    "color",
+    "title",
+    "text",
+    "down",
+    "formula",
+    "distribution",
+    "curve",
+    "mean",
+    "sqrt"
+  ],
+  "created_at": "2026-04-08T22:22:40.799337",
+  "updated_at": "2026-04-08T22:22:40.799338"
+}

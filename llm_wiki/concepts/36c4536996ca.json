@@ -1,0 +1,24 @@
+{
+  "id": "36c4536996ca",
+  "name": "Node",
+  "category": "general",
+  "summary": "streamlit>=1.28.0\nopenai>=1.12.0\nrequests>=2.31.0\npython-dateutil>=2.8.0\nfeedparser>=6.0.0\nllama-cpp-python>=0.2.0\nhuggingface-hub>=0.20.0\ngoogle-search-results>=2.4.0",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "zapier",
+    "python",
+    "streamlit",
+    "openai",
+    "requests",
+    "dateutil",
+    "feedparser",
+    "llama",
+    "huggingface",
+    "google"
+  ],
+  "created_at": "2026-04-08T22:22:40.799444",
+  "updated_at": "2026-04-08T22:22:40.799444"
+}

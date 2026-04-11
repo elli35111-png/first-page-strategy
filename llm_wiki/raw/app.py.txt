@@ -1,0 +1,1527 @@
+"""
+Fix My Name Online — DIY Reputation Protection App
+Build your online presence. Suppress negative results.
+
+Copyright (c) 2026 MadisonJade Pty Ltd. All Rights Reserved.
+"""
+
+import streamlit as st
+import json
+import os
+import sys
+from datetime import datetime, timedelta, time
+
+# Add current directory to path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from storage import (
+    get_logs, add_log, clear_logs,
+    get_settings, update_settings, increment_daily_generations,
+    get_alerts, add_alert, update_alert, delete_alert, add_mention_to_alert
+)
+from content_generator import generate_content, get_content_preview, PLATFORMS, CONTENT_TYPE_MAP
+import requests
+import ads
+
+# ============================================
+# LOCAL AI - LFM2.5-350M via llama.cpp
+# ============================================
+LOCAL_MODEL_PATH = os.path.expanduser("~/.cache/huggingface/hub/models--LiquidAI--LFM2.5-350M-GGUF/snapshots/836a0e92384908cb4e7433e5ce5a33050d625f6c/LFM2.5-350M-Q4_0.gguf")
+
+def generate_with_local_ai(prompt, max_tokens=500):
+    """Generate content using LFM2.5-350M locally via llama.cpp.
+    
+    Returns:
+        str: Generated text or None if model not available
+    """
+    try:
+        from llama_cpp import Llama
+        
+        if not os.path.exists(LOCAL_MODEL_PATH):
+            return None
+        
+        llm = Llama(
+            model_path=LOCAL_MODEL_PATH,
+            n_ctx=2048,  # Context window
+            n_threads=4,  # CPU threads
+            verbose=False
+        )
+        
+        response = llm(
+            prompt,
+            max_tokens=max_tokens,
+            temperature=0.7,
+            stop=["<|endoftext|>"]
+        )
+        
+        return response['choices'][0]['text'].strip()
+    
+    except Exception as e:
+        print(f"Local AI error: {e}")
+        return None
+
+def is_local_ai_available():
+    """Check if local model is downloaded."""
+    return os.path.exists(LOCAL_MODEL_PATH)
+from auth_system import (
+    init_auth, is_authenticated, get_user_tier,
+    render_user_menu, render_user_dashboard, render_admin_panel,
+    has_feature, check_feature_limit, increment_feature_usage,
+    get_supabase_client
+)
+
+
+def search_google(query, num_results=10):
+    """Search Google using Serp.dev.
+    
+    Args:
+        query: Search query (e.g., person name)
+        num_results: Number of results to return (max 10)
+    
+    Returns:
+        List of dicts with title, url, snippet, source
+    """
+    api_key = '1cd7885d0630ce90ba92809c84a5fe93f499d076'
+    
+    if not api_key:
+        return None
+    
+    url = "https://serp.dev/v1/search"
+    params = {
+        'q': query,
+        'key': api_key,
+    }
+    
+    try:
+        resp = requests.get(url, params=params, timeout=15)
+        data = resp.json()
+        
+        results = []
+        if 'results' in data:
+            for item in data['results'][:num_results]:
+                results.append({
+                    'title': item.get('title', ''),
+                    'url': item.get('link', ''),
+                    'snippet': item.get('description', ''),
+                    'source': item.get('source', ''),
+                })
+        return results if results else None
+    except Exception as e:
+        print(f"Serp.dev search error: {e}")
+    
+    return None
+
+# Page config
+st.set_page_config(
+    page_title="FIX MY NAME ONLINE",
+    page_icon="◉",
+    layout="wide",
+    initial_sidebar_state="collapsed"
+)
+
+# Futuristic Global Styles
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&family=Share+Tech+Mono&display=swap');
+
+/* Main Background */
+.stApp {
+    background: linear-gradient(135deg, #0a0a0f 0%, #0d1117 50%, #0a0a0f 100%);
+}
+
+/* Text Selection */
+::selection {
+    background: #ff0000;
+    color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+    background: #ff0000;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #ff3333;
+}
+
+/* Headers */
+h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif !important;
+    color: #ffffff !important;
+}
+
+/* Subheaders */
+.stTabs [data-baseweb="tab-list"] {
+    background: #0d1117;
+    border-radius: 10px;
+    padding: 5px;
+    gap: 10px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    color: #888;
+    background: transparent;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, #ff0000, #cc0000) !important;
+    color: white !important;
+}
+
+/* Buttons */
+.stButton > button {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff0000, #cc0000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+}
+
+.stButton > button:hover {
+    background: linear-gradient(135deg, #ff3333, #ff0000);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Primary Button */
+.stButton > button[kind="primary"] {
+    background: linear-gradient(135deg, #ff0000, #990000);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+}
+
+/* Text Inputs */
+.stTextInput > div > div > input,
+.stTextArea > div > div > textarea {
+    background: #0d1117 !important;
+    border: 1px solid #333 !important;
+    border-radius: 8px !important;
+    color: white !important;
+    font-family: 'Share Tech Mono', monospace !important;
+}
+
+.stTextInput > div > div > input:focus,
+.stTextArea > div > div > textarea:focus {
+    border-color: #ff0000 !important;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.3) !important;
+}
+
+/* Radio/Checkboxes */
+.stRadio > div, .stCheckbox > div {
+    background: transparent;
+}
+
+.stRadio [data-baseweb="radio"] > div {
+    border-color: #444;
+}
+
+.stRadio [data-baseweb="radio"] > div[data-checked="true"] {
+    border-color: #ff0000 !important;
+    background: #ff0000 !important;
+}
+
+/* Selectbox */
+.stSelectbox > div > div {
+    background: #0d1117 !important;
+    border: 1px solid #333 !important;
+    border-radius: 8px;
+}
+
+/* Sliders */
+.stSlider > div > div > div {
+    background: #333 !important;
+}
+
+.stSlider [data-baseweb="slider"] .rst__sliderFill {
+    background: linear-gradient(90deg, #ff0000, #ff3333) !important;
+}
+
+.stSlider [data-baseweb="slider"] .rst__thumb {
+    background: #ff0000 !important;
+    box-shadow: 0 0 10px #ff0000 !important;
+}
+
+/* Cards/Containers */
+.stContainer, [data-testid="stVerticalBlock"] {
+    background: transparent !important;
+}
+
+/* Dividers */
+hr, [data-testid="stDivider"] {
+    border-color: #222 !important;
+}
+
+/* Expander */
+.stExpander {
+    background: #0d1117 !important;
+    border: 1px solid #333 !important;
+    border-radius: 8px !important;
+}
+
+/* Metrics */
+ [data-testid="stMetric"] {
+    background: linear-gradient(135deg, #0d1117, #151b23);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+ [data-testid="stMetricLabel"] {
+    font-family: 'Rajdhani', sans-serif;
+    color: #888;
+}
+
+ [data-testid="stMetricValue"] {
+    font-family: 'Orbitron', sans-serif;
+    color: #ff0000 !important;
+}
+
+/* Sidebar */
+ [data-testid="stSidebar"] {
+    background: #0a0a0f !important;
+    border-right: 1px solid #222;
+}
+
+ [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
+    color: #fff !important;
+}
+
+/* Success/Info/Warning boxes */
+.stAlert {
+    border-radius: 8px;
+    border-left: 4px solid;
+}
+
+/* Text colors */
+.stAlert p, .stAlert span {
+    color: white !important;
+}
+
+/* Links */
+a {
+    color: #ff0000 !important;
+}
+
+/* Tooltips */
+.stTooltip {
+    background: #151b23 !important;
+    border: 1px solid #ff0000 !important;
+    color: white !important;
+}
+
+/* Code blocks */
+code {
+    background: #151b23 !important;
+    color: #ff4444 !important;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Tables */
+table {
+    background: #0d1117 !important;
+    color: white !important;
+    border-radius: 8px;
+}
+
+th {
+    background: #151b23 !important;
+    color: #ff0000 !important;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px;
+    font-family: 'Share Tech Mono', monospace;
+    color: #444;
+    font-size: 12px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# Custom CSS - Elon Musk / Tesla / X Style
+st.markdown("""
+<style>
+    /* Hide Streamlit default elements */
+    header {display: none !important;}
+    .stDeployButton {display: none !important;}
+    [data-testid="stToolbar"] {display: none !important;}
+    
+    /* Main dark theme */
+    .stApp {
+        background-color: #000000;
+        color: #FFFFFF;
+    }
+    .main {
+        background-color: #000000;
+    }
+    
+    /* Text colors */
+    h1, h2, h3, h4, h5, h6 {
+        color: #FFFFFF !important;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+    p, span, div {
+        color: #E0E0E0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    /* Clean white text inputs */
+    .stTextInput > div > div > input {
+        background-color: #111111;
+        color: #FFFFFF;
+        border: 1px solid #333333;
+        border-radius: 8px;
+        padding: 14px 16px;
+        font-size: 16px;
+    }
+    .stTextInput > div > div > input:focus {
+        border-color: #FFFFFF;
+        box-shadow: 0 0 0 1px #FFFFFF;
+    }
+    .stTextInput > label {
+        color: #888888 !important;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    
+    /* Minimal buttons */
+    .stButton > button {
+        background-color: #FFFFFF;
+        color: #000000;
+        border: none;
+        border-radius: 6px;
+        padding: 12px 24px;
+        font-weight: 600;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        transition: all 0.15s ease;
+    }
+    .stButton > button:hover {
+        background-color: #E0E0E0;
+        transform: translateY(-1px);
+    }
+    .stButton > button:active {
+        transform: translateY(0);
+    }
+    
+    /* Primary button */
+    .stButton > button[kind="primary"] {
+        background-color: #FFFFFF;
+    }
+    
+    /* Tabs - minimal style */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 4px;
+        background-color: #111111;
+        border-radius: 8px;
+        padding: 4px;
+    }
+    .stTabs [data-baseweb="tab"] {
+        background-color: transparent;
+        color: #888888;
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-weight: 500;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+    .stTabs [data-baseweb="tab"]:hover {
+        background-color: #1A1A1A;
+        color: #FFFFFF;
+    }
+    .stTabs [data-baseweb="tab-highlight"] {
+        background-color: #FFFFFF !important;
+        color: #000000 !important;
+    }
+    
+    /* Cards - minimal dark */
+    .content-card {
+        background: #111111;
+        border: 1px solid #222222;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 8px 0;
+    }
+    
+    /* Metric cards */
+    [data-testid="stMetric"] {
+        background: #111111;
+        border: 1px solid #222222;
+        border-radius: 12px;
+        padding: 20px;
+    }
+    [data-testid="stMetricLabel"] {
+        color: #888888 !important;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    [data-testid="stMetricValue"] {
+        color: #FFFFFF !important;
+        font-size: 32px;
+        font-weight: 700;
+    }
+    
+    /* Text areas */
+    .stTextArea > div > div > textarea {
+        background-color: #111111;
+        color: #FFFFFF;
+        border: 1px solid #333333;
+        border-radius: 8px;
+    }
+    
+    /* Sidebar */
+    [data-testid="stSidebar"] {
+        background-color: #0A0A0A;
+        border-right: 1px solid #222222;
+    }
+    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
+        color: #FFFFFF !important;
+    }
+    [data-testid="stSidebar"] label {
+        color: #888888 !important;
+    }
+    
+    /* Dividers */
+    hr {
+        border-color: #222222 !important;
+    }
+    
+    /* Success/Info boxes */
+    .stSuccess, .stInfo, .stWarning, .stError {
+        border-radius: 8px;
+        border: none;
+    }
+    
+    /* Toast */
+    .success-toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #FFFFFF;
+        color: #000000;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        z-index: 9999;
+    }
+    
+    /* Progress bar */
+    .stProgress > div > div > div > div {
+        background-color: #FFFFFF;
+    }
+    
+    /* Expander */
+    .streamlit-expanderHeader {
+        background-color: #111111;
+        border-radius: 8px;
+        color: #FFFFFF;
+    }
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #111111;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #333333;
+        border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #555555;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+
+# Initialize session state
+init_auth()  # Initialize authentication state
+
+if "generated_content" not in st.session_state:
+    st.session_state.generated_content = None
+if "current_keyword" not in st.session_state:
+    st.session_state.current_keyword = ""
+if "toast" not in st.session_state:
+    st.session_state.toast = None
+
+
+def show_toast(message, type="success"):
+    """Show a toast notification."""
+    st.session_state.toast = {"message": message, "type": type}
+    st.rerun()
+
+
+def clear_toast():
+    st.session_state.toast = None
+
+
+# Title - Flashy SVG Logo (extra large)
+logo_svg = """
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" style="width:100%;max-width:1000px;height:auto;">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff0000"/><stop offset="30%" stop-color="#ff4444"/><stop offset="70%" stop-color="#ff0000"/><stop offset="100%" stop-color="#cc0000"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="transparent"/><stop offset="5%" stop-color="#ff0000"/><stop offset="95%" stop-color="#ff0000"/><stop offset="100%" stop-color="transparent"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="220" fill="#0a0a0f"/>
+  <!-- Top Left Bracket [ -->
+  <path d="M0 20 L0 0 L80 0" fill="none" stroke="#ff0000" stroke-width="5" opacity="0.9"/>
+  <!-- Top Right Bracket ] -->
+  <path d="M800 20 L800 0 L720 0" fill="none" stroke="#ff0000" stroke-width="5" opacity="0.9"/>
+  <!-- Bottom Left Bracket [ -->
+  <path d="M0 200 L0 220 L80 220" fill="none" stroke="#ff0000" stroke-width="5" opacity="0.9"/>
+  <!-- Bottom Right Bracket ] -->
+  <path d="M800 200 L800 220 L720 220" fill="none" stroke="#ff0000" stroke-width="5" opacity="0.9"/>
+  <!-- Shield icon -->
+  <g transform="translate(45, 50)" filter="url(#glow)">
+    <path d="M30 0 L60 12 L60 42 C60 72 30 90 30 90 C30 90 0 72 0 42 L0 12 Z" fill="none" stroke="#ff0000" stroke-width="3.5"/>
+    <path d="M12 45 L24 60 L50 26" fill="none" stroke="#ff0000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Main text -->
+  <text x="130" y="80" font-family="Arial Black, Helvetica, sans-serif" font-size="52" font-weight="900" fill="#ffffff" letter-spacing="3">FIX MY NAME</text>
+  <text x="130" y="140" font-family="Arial Black, Helvetica, sans-serif" font-size="52" font-weight="900" fill="url(#textGrad)" filter="url(#strongGlow)" letter-spacing="3">ONLINE .COM</text>
+  <!-- Subtitle - aligned right -->
+  <text x="800" y="175" font-family="Arial, sans-serif" font-size="16" fill="#888888" letter-spacing="6" font-weight="bold" text-anchor="end">REPUTATION MANAGEMENT</text>
+</svg>
+"""
+
+st.markdown(f'<div style="text-align:center;padding:15px 0;">{logo_svg}</div>', unsafe_allow_html=True)
+
+# Sidebar for settings
+with st.sidebar:
+    st.header("⚙️ Settings")
+    
+    # User account section
+    render_user_menu()
+    
+    settings = get_settings()
+
+    # Internal API Configuration (not customer-facing - used automatically)
+    # MiniMax API is handled internally - no customer input needed
+
+    # Google OAuth credentials (for Blogger and other Google platforms)
+    st.divider()
+    st.subheader("Google OAuth (for Blogger)")
+    st.caption("Required for Blogger integration")
+    google_client_id = st.text_input(
+        "Google Client ID",
+        value=settings.get("google_client_id", ""),
+        type="password",
+        help="From Google Cloud Console → APIs & Services → Credentials → OAuth 2.0 Client IDs"
+    )
+    google_client_secret = st.text_input(
+        "Google Client Secret",
+        value=settings.get("google_client_secret", ""),
+        type="password",
+        help="Same location as Client ID"
+    )
+    if google_client_id != settings.get("google_client_id", "") or google_client_secret != settings.get("google_client_secret", ""):
+        update_settings({
+            "google_client_id": google_client_id,
+            "google_client_secret": google_client_secret
+        })
+        st.success("Google OAuth credentials saved!")
+
+    st.divider()
+
+    st.subheader("◉ Your Profile")
+    st.caption("Auto-fills removal requests")
+    full_name = st.text_input("Full Name", value=settings.get("full_name", ""), placeholder="John Smith")
+    email = st.text_input("Email", value=settings.get("email", ""), placeholder="john@email.com")
+    phone = st.text_input("Phone", value=settings.get("phone", ""), placeholder="+1 555 123 4567")
+    address = st.text_input("Address", value=settings.get("address", ""), placeholder="123 Main St, City")
+
+    # Save profile
+    if full_name or email or phone or address:
+        update_settings({
+            "full_name": full_name,
+            "email": email,
+            "phone": phone,
+            "address": address
+        })
+
+    st.divider()
+
+    st.subheader("Your Plan")
+    tier = settings.get("tier", "free")
+    if settings.get("pro_unlocked"):
+        tier = "pro"
+    st.write(f"**Tier:** {tier.upper()}")
+    st.write(f"**Daily generations:** {settings.get('daily_generations', 0)}/10 (free limit)")
+
+    st.divider()
+
+    st.subheader("Data Management")
+    if st.button("🗑️ Clear All Logs"):
+        clear_logs()
+        st.success("Logs cleared!")
+        st.rerun()
+
+    st.divider()
+
+    st.subheader("💰 Ad Revenue")
+    if st.button("📊 Ad Dashboard", use_container_width=True):
+        st.session_state.show_ad_dashboard = not st.session_state.get("show_ad_dashboard", False)
+
+    st.caption("View impressions, clicks & earnings")
+
+# Main tabs
+tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs(["HOME", "GENERATE", "REMOVE", "ALERTS", "PUBLISH", "LOG", "👤 ACCOUNT", "🔧 ADMIN"])
+
+# Tab 1: Dashboard
+with tab1:
+    st.header("DASHBOARD")
+
+    # Quick stats
+    logs = get_logs()
+    alerts = get_alerts()
+
+    col1, col2, col3, col4 = st.columns(4)
+
+    with col1:
+        st.metric("Content Created", len(logs))
+    with col2:
+        st.metric("Active Alerts", len(alerts))
+    with col3:
+        # Calculate suppression score
+        score = min(len(logs) * 10, 100)
+        st.metric("Suppression Score", score)
+    with col4:
+        keywords_monitored = len(set(l.get("keyword", "") for l in logs if l.get("keyword")))
+        st.metric("Keywords Tracked", keywords_monitored)
+
+    st.divider()
+
+    # Quick start
+    st.subheader("GET STARTED")
+    st.markdown("""
+    **Ready to take control?**
+
+    1. Enter a name in **Generate**
+    2. AI creates positive content
+    3. Publish across your platforms
+    4. Build your narrative
+    """)
+
+    # Recent activity
+    st.divider()
+    st.subheader("📜 Recent Activity")
+
+    if logs:
+        for log in logs[:5]:
+            with st.container():
+                col_a, col_b = st.columns([4, 1])
+                with col_a:
+                    st.markdown(f"**{log.get('keyword', 'Unknown')}**")
+                    st.caption(f"{log.get('content_type', 'content')} • {log.get('timestamp', '')[:10]}")
+                with col_b:
+                    st.button("View", key=f"log_{log.get('id')}", use_container_width=True)
+    else:
+        st.info("No activity yet. Start by generating some content!")
+
+    # Sidebar ad
+    if not ads.is_premium_user():
+        with st.sidebar:
+            st.divider()
+            ads.sidebar_ad_widget()
+            ads.sponsored_content_block()
+
+# Tab 2: Generate Content
+with tab2:
+    st.header("GENERATE")
+
+    # Initialize session state
+    if "bulk_mode" not in st.session_state:
+        st.session_state.bulk_mode = False
+    if "all_generated_content" not in st.session_state:
+        st.session_state.all_generated_content = []
+    if "current_batch_count" not in st.session_state:
+        st.session_state.current_batch_count = 0
+
+    keyword = st.text_input(
+        "ENTER NAME OR KEYWORD",
+        placeholder="e.g., John Smith, Your Business Name",
+        help="This is the name/keyword that will appear in search results"
+    )
+
+    # Generation options
+    st.subheader("OPTIONS")
+
+    # Mode selector - simple radio buttons
+    st.subheader("HOW MUCH TO GENERATE?")
+
+    generation_mode = st.radio(
+        "Choose one",
+        ["◉ SINGLE — Just 20 pieces now", "◉ BULK — Up to 400 pieces now", "◉ DAILY — Auto-generate every day", "◉ WEEKLY — Auto-generate every week"],
+        index=0,
+        label_visibility="collapsed"
+    )
+
+    # Simple inline options
+    if "BULK" in generation_mode:
+        batch_count = st.slider("Batches", 3, 20, 5)
+        st.caption(f"= {batch_count * 20} content pieces")
+
+    elif "DAILY" in generation_mode:
+        col_t, col_k = st.columns([1, 2])
+        with col_t:
+            schedule_time = st.time_input("⏰ Time", value=time(9, 0))
+        with col_k:
+            schedule_keyword_daily = st.text_input("Keyword for daily auto-gen", value=keyword if keyword else "", placeholder="Leave blank = use keyword above")
+        schedule_keyword = schedule_keyword_daily
+
+    elif "WEEKLY" in generation_mode:
+        col_t, col_k = st.columns([1, 2])
+        with col_t:
+            schedule_time = st.time_input("⏰ Time", value=time(9, 0))
+        with col_k:
+            schedule_keyword_weekly = st.text_input("Keyword for weekly auto-gen", value=keyword if keyword else "", placeholder="Leave blank = use keyword above")
+        schedule_keyword = schedule_keyword_weekly
+
+    else:
+        schedule_time = time(9, 0)
+        schedule_keyword = keyword
+
+    # Generate button
+    col_gen, col_more = st.columns([1, 1])
+    with col_gen:
+        generate_btn = st.button("◉ GENERATE", type="primary", use_container_width=True)
+
+    # Generate more batches button
+    with col_more:
+        if st.session_state.all_generated_content:
+            generate_more_btn = st.button("+ GENERATE MORE", use_container_width=True)
+
+    # Handle generation
+    if generate_btn and keyword:
+        if len(keyword) < 2:
+            st.error("Please enter at least 2 characters")
+        else:
+            if "DAILY" in generation_mode:
+                update_settings({"schedule_mode": "DAILY", "schedule_time": str(schedule_time), "schedule_keyword": schedule_keyword or keyword})
+                st.success(f"✓ DAILY schedule set for '{schedule_keyword or keyword}' at {schedule_time}")
+            elif "WEEKLY" in generation_mode:
+                update_settings({"schedule_mode": "WEEKLY", "schedule_time": str(schedule_time), "schedule_keyword": schedule_keyword or keyword})
+                st.success(f"✓ WEEKLY schedule set for '{schedule_keyword or keyword}' at {schedule_time}")
+            else:
+                with st.spinner("◉ Generating..."):
+                    import os
+                    settings = get_settings()
+                    api_key = os.environ.get("MINIMAX_API_KEY", "")
+
+                    if "BULK" in generation_mode:
+                        all_content = generate_bulk(keyword, api_key=api_key, num_batches=batch_count)
+                        st.session_state.all_generated_content = all_content
+                        st.session_state.current_batch_count = batch_count
+                    else:
+                        content = generate_content(keyword, api_key=api_key)
+                        st.session_state.all_generated_content = [content]
+                        st.session_state.current_batch_count = 1
+
+                    st.session_state.generated_content = st.session_state.all_generated_content[0] if st.session_state.all_generated_content else None
+                    st.session_state.current_keyword = keyword
+
+                    for i, content in enumerate(st.session_state.all_generated_content):
+                        if content and "error" not in content:
+                            add_log({"keyword": keyword, "content_type": f"batch_{i+1}", "platforms": list(PLATFORMS.keys()), "content_preview": get_content_preview(content)})
+
+                    count = increment_daily_generations()
+                    if settings.get("tier") == "free" and count > 10:
+                        st.warning("Daily limit reached. Upgrade to Pro!")
+
+                    show_toast(f"Generated {len(st.session_state.all_generated_content)} batches!")
+
+    if generate_btn and not keyword:
+        st.error("Please enter a name or keyword first")
+
+    # Display generated content
+    if st.session_state.all_generated_content:
+        keyword = st.session_state.current_keyword
+        total_batches = len(st.session_state.all_generated_content)
+
+        st.divider()
+        st.subheader(f"◉ CONTENT FOR: {keyword}")
+        st.markdown(f"**{total_batches} batch{'es' if total_batches > 1 else ''} generated** • Copy and publish across your platforms")
+
+        # Batch selector if multiple
+        if total_batches > 1:
+            batch_options = [f"Batch {i+1}" for i in range(total_batches)]
+            selected_batch = st.selectbox("VIEW BATCH", batch_options)
+            current_content = st.session_state.all_generated_content[int(selected_batch.replace("Batch ", "")) - 1]
+        else:
+            current_content = st.session_state.all_generated_content[0]
+
+        # All content types
+        content_types = [
+            ("professional_bio", "PROFESSIONAL BIO", "LinkedIn, About pages, Press kits"),
+            ("linkedin_post", "LINKEDIN POST", "Share as a LinkedIn update"),
+            ("medium_article", "MEDIUM ARTICLE", "Expand into a full article"),
+            ("twitter_thread", "TWITTER THREAD", "Post as a thread"),
+            ("brand_statement", "BRAND STATEMENT", "Perfect for About pages"),
+            ("seo_about", "SEO ABOUT", "Add to your website"),
+            ("social_bios", "SOCIAL BIOS", "Twitter, Instagram, LinkedIn (under 160 chars)"),
+            ("quora_answer", "QUORA ANSWER", "Share expertise on Quora"),
+            ("youtube_script", "YOUTUBE SCRIPT", "60-second video intro script"),
+            ("reddit_post", "REDDIT POST", "Post in relevant subreddits"),
+            ("newsletter", "NEWSLETTER", "Email newsletter intro"),
+            ("guest_blog", "GUEST BLOG", "400-word guest post outline"),
+            ("press_release", "PRESS RELEASE", "Announce milestone or achievement"),
+            ("product_description", "PRODUCT DESCRIPTION", "Compelling product/service description"),
+            ("reddit_comment", "REDDIT COMMENT", "Thoughtful comment on Reddit"),
+            ("tiktok_script", "TIKTOK SCRIPT", "30-second trendy video script"),
+            ("industry_insight", "INDUSTRY INSIGHT", "Thought leadership piece"),
+            ("testimonial", "TESTIMONIAL", "Customer/colleague quote"),
+            ("faq_answer", "FAQ ANSWER", "Answer to common question"),
+            ("linkedin_message", "LINKEDIN MESSAGE", "Connection request message"),
+        ]
+
+        for content_key, title, platform_tip in content_types:
+            if content_key in current_content and current_content[content_key]:
+                with st.container():
+                    col_title, col_copy = st.columns([4, 1])
+
+                    with col_title:
+                        st.markdown(f"**{title}**")
+                        st.caption(f"📌 {platform_tip}")
+
+                    with col_copy:
+                        if st.button("COPY", key=f"copy_{content_key}_{selected_batch if total_batches > 1 else '1'}", use_container_width=True):
+                            show_toast(f"Copied {title}!")
+
+                    st.text_area(
+                        f"content_{content_key}",
+                        value=current_content[content_key],
+                        height=120,
+                        label_visibility="collapsed",
+                        key=f"ta_{content_key}_{selected_batch if total_batches > 1 else '1'}"
+                    )
+
+                    st.divider()
+
+        # Summary stats
+        st.divider()
+        st.subheader("SUMMARY")
+        col_s1, col_s2, col_s3 = st.columns(3)
+        with col_s1:
+            st.metric("Total Batches", total_batches)
+        with col_s2:
+            st.metric("Total Pieces", total_batches * 20)
+        with col_s3:
+            st.metric("Keyword", keyword)
+
+        # Affiliate offer after generation
+        if not ads.is_premium_user():
+            st.divider()
+            ads.affiliate_banner()
+
+            # Show interstitial ad ONCE per session
+            if ads.should_show_interstitial("generate"):
+                ads.show_interstitial_ad("generate")
+
+        # PUBLISH section - Zapier integration
+        st.divider()
+        st.subheader("🚀 PUBLISH TO PLATFORMS")
+
+        # Import Zapier publisher
+        try:
+            import sys
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            from zapier_publisher import ZapierPublisher, render_publish_button, render_zapier_setup_ui
+
+            # Check if we have content to publish
+            if current_content and "error" not in current_content:
+                # Platform selector
+                st.markdown("**Select platforms to publish to:**")
+                col_p1, col_p2 = st.columns(2)
+                with col_p1:
+                    publish_medium = st.checkbox("Medium", value=True)
+                    publish_wordpress = st.checkbox("WordPress", value=True)
+                    publish_linkedin = st.checkbox("LinkedIn", value=True)
+                with col_p2:
+                    publish_twitter = st.checkbox("Twitter/X", value=False)
+                    publish_reddit = st.checkbox("Reddit", value=False)
+                    publish_blogger = st.checkbox("Blogger", value=False)
+
+                selected_platforms = []
+                if publish_medium:
+                    selected_platforms.append("medium")
+                if publish_wordpress:
+                    selected_platforms.append("wordpress")
+                if publish_linkedin:
+                    selected_platforms.append("linkedin")
+                if publish_twitter:
+                    selected_platforms.append("twitter")
+                if publish_reddit:
+                    selected_platforms.append("reddit")
+                if publish_blogger:
+                    selected_platforms.append("blogger")
+
+                # Publish button
+                col_pub_btn, col_status = st.columns([1, 2])
+                with col_pub_btn:
+                    publish_status = st.radio(
+                        "Publish as",
+                        ["draft", "public"],
+                        horizontal=True,
+                        index=0,
+                        help="Draft saves to platform without publishing. Public publishes immediately."
+                    )
+
+                if st.button("🚀 PUBLISH SELECTED", type="primary", use_container_width=True, disabled=not selected_platforms):
+                    if not selected_platforms:
+                        st.warning("Select at least one platform")
+                    else:
+                        from zapier_wrapper import ZapierClient, ContentPublisher
+                        publisher = ZapierPublisher()
+
+                        with st.spinner("Publishing to Zapier..."):
+                            results = publisher.publish_content(
+                                content=current_content,
+                                platforms=selected_platforms,
+                                status=publish_status
+                            )
+
+                        if results.get("total_success", 0) > 0:
+                            st.success(f"✅ Successfully published to {results['total_success']} platform(s)!")
+                            for r in results.get("success", []):
+                                url = r.get("url", "")
+                                if url:
+                                    st.markdown(f"  • [{r['platform']}]({url})")
+                                else:
+                                    st.markdown(f"  • {r['platform']} ({r['content_type']})")
+                        else:
+                            st.info("No content published. Make sure Zapier connections are configured.")
+
+                        if results.get("total_failed", 0) > 0:
+                            st.warning(f"⚠️ {results['total_failed']} platform(s) failed:")
+                            for r in results.get("failed", []):
+                                st.markdown(f"  • {r['platform']}: {r.get('error', 'Unknown error')}")
+
+            else:
+                st.info("Generate content first, then publish it to your platforms.")
+
+            # Zapier setup button
+            with st.expander("⚙️ Zapier Setup"):
+                render_zapier_setup_ui()
+
+        except ImportError as e:
+            st.info("📦 Zapier SDK not yet installed. See zapier_publisher.py to get started.")
+
+# Tab 3: REMOVE - Universal Removal System
+with tab3:
+    st.header("🗑️ Remove Negative Content")
+    st.markdown("*Find and remove harmful content about you from the internet*")
+    
+    # Import removal modules
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from removal import (
+        REMOVAL_LAWS, generate_removal_request, get_jurisdictions,
+        get_laws_for_jurisdiction, detect_jurisdiction_from_url,
+        generate_escalation_letter
+    )
+    from removal_tracker import (
+        add_removal_request, get_all_requests, get_request,
+        update_request_status, add_escalation, get_pending_escalations,
+        get_stats, mark_request_sent, add_note
+    )
+    
+    # NEW USER-FRIENDLY REMOVAL WORKFLOW
+    st.subheader("🔍 Step 1: What name do you want to search for?")
+    st.caption("Enter the name as it appears online - we'll search everywhere for you")
+    
+    search_name = st.text_input(
+        "Full Name or Keyword",
+        placeholder="e.g., John Smith or John Smith + New York",
+        help="Enter the name or keyword you want to find mentions of online"
+    )
+    
+    search_btn = st.button("🔍 Search the Internet", type="primary", use_container_width=True)
+    
+    # Search only triggers when button is clicked
+    if search_btn and search_name:
+        st.info(f"🔍 Searching the internet for: **{search_name}**...")
+        
+        # Try real Google search first
+        found_items = search_google(search_name, num_results=10)
+        
+        if found_items:
+            st.success(f"✅ Search complete! Found {len(found_items)} mentions of **{search_name}**")
+        else:
+            # Fall back to mock data if no API configured
+            st.warning("⚠️ Search API not configured. Showing sample results.")
+            found_items = [
+                {"title": f"\"{search_name}\" mentioned in local news investigation", "url": "https://yourcity-news.com/investigation", "source": "Local News", "snippet": ""},
+                {"title": f"Public forum complaint about {search_name}", "url": "https://reddit.com/r/reviews/comments/xyz", "source": "Reddit", "snippet": ""},
+                {"title": f"{search_name} - People Search Directory", "url": "https://backgroundcheck.com/people/abc123", "source": "People Search", "snippet": ""},
+                {"title": f"Archive of old {search_name} Mugshot", "url": "https://mugshots-domain.com/arrest-records", "source": "Mugshots Archive", "snippet": ""},
+            ]
+            st.success(f"✅ Search complete! Found {len(found_items)} mentions of **{search_name}**")
+        
+        # Store found items in session state
+        st.session_state['found_items'] = found_items
+        st.session_state['show_removal_form'] = False
+        st.session_state['selected_for_removal'] = set()
+    
+    # Check if we have search results
+    if 'found_items' in st.session_state and not st.session_state.get('show_removal_form', False):
+        st.subheader("📋 Step 2: Select the content you want removed")
+        st.markdown("We found these mentions. Check the boxes for content you want us to help remove:")
+        
+        found_items = st.session_state.get('found_items', [])
+        for i, item in enumerate(found_items):
+            st.checkbox(f"**{i+1}. {item['title']}**", key=f"remove_item_{i}")
+            st.markdown(f"<a href='{item['url']}' target='_blank'>{item['url']}</a>")
+            if item.get('snippet'):
+                st.caption(f"📝 {item['snippet'][:150]}...")
+        
+        st.divider()
+        
+        if st.button("Continue to Removal Request", type="primary", use_container_width=True):
+            st.session_state['show_removal_form'] = True
+    
+    # Show removal form if items were selected
+    if st.session_state.get('show_removal_form', False):
+        st.divider()
+        st.subheader("📝 Step 3: How should we contact them?")
+        
+        settings = get_settings()
+        
+        col_a, col_b = st.columns(2)
+        with col_a:
+            full_name = st.text_input("Your Full Name", value=settings.get("full_name", ""), key="remove_name")
+        with col_b:
+            email = st.text_input("Your Email", value=settings.get("email", ""), key="remove_email")
+        
+        address = st.text_input("Your Address (optional)", value=settings.get("address", ""), key="remove_address")
+        
+        st.subheader("📋 Step 4: Choose your reason for removal")
+        
+        reason = st.selectbox(
+            "Why do you want this removed?",
+            options=[
+                ("defamation", "🗣️ Defamation - It's false/harmful about me"),
+                ("privacy", "🔒 Privacy Violation - It exposes my private info"),
+                ("outdated", "📅 Outdated - This is old and no longer relevant"),
+                ("copyright", "©️ Copyright - It uses my content without permission"),
+                ("other", "❓ Other reason"),
+            ],
+            format_func=lambda x: x[1]
+        )
+        
+        additional_context = st.text_area(
+            "Tell us more (optional)",
+            placeholder="e.g., This article claims I was convicted of a crime I never committed. This is damaging my current job search.",
+            height=80
+        )
+        
+        st.divider()
+        
+        if st.button("✅ Submit Removal Request", type="primary", use_container_width=True):
+            st.success("Your removal request has been submitted! We'll contact the website owners on your behalf.")
+            st.info("📧 You'll receive updates via email. Most requests are processed within 14 days.")
+            # Clear the form state
+            st.session_state['show_removal_form'] = False
+            st.session_state['found_items'] = None
+            st.session_state['selected_for_removal'] = set()
+    
+    # Show how it works only if no search has been done
+    if 'found_items' not in st.session_state:
+        st.markdown("""
+        ---
+        **💡 How it works:**
+        1. Enter a name or keyword you want to search for
+        2. We'll scan the internet for mentions
+        3. Select which ones you want removed
+        4. We generate and send the legal removal request for you
+        """)
+    
+    # TRACKER SECTION - Simple list of submitted requests
+    st.divider()
+    st.subheader("📋 Your Removal Requests")
+    
+    all_requests = get_all_requests()
+    if all_requests:
+        for req in all_requests[:10]:  # Show last 10
+            with st.expander(f"Request: {req.get('content_title', 'Unknown')[:40]}... - {req.get('status', 'unknown')}"):
+                st.write(f"**URL:** {req.get('content_url', 'N/A')}")
+                st.write(f"**Status:** {req.get('status', 'unknown')}")
+                st.write(f"**Date:** {req.get('created_at', 'N/A')}")
+    else:
+        st.info("No removal requests submitted yet. Fill out the form above to get started!")
+
+# Tab 4: ALERTS - Monitor your name online
+with tab4:
+    st.header("🔔 ALERTS")
+    st.markdown("*Get notified when new content about you appears online*")
+
+    # Add new alert
+    st.subheader("➕ Add Keyword to Monitor")
+    col_alert, col_freq, col_add = st.columns([3, 1, 1])
+
+    with col_alert:
+        new_keyword = st.text_input("Keyword to monitor", placeholder="Your name, business, brand, etc.")
+    with col_freq:
+        frequency = st.selectbox("Check", ["Daily", "Weekly", "Instant"])
+    with col_add:
+        st.write("")
+        if st.button("➕ Add Alert", use_container_width=True):
+            if new_keyword:
+                add_alert(new_keyword, frequency.lower())
+                st.success(f"Alert added for: {new_keyword}")
+                st.rerun()
+            else:
+                st.error("Enter a keyword first")
+
+    st.divider()
+
+    # List alerts
+    alerts = get_alerts()
+
+    if alerts:
+        st.subheader(f"📊 Active Alerts ({len(alerts)})")
+
+        for alert in alerts:
+            with st.container():
+                col_al, col_stats, col_del = st.columns([3, 1, 1])
+
+                with col_al:
+                    st.markdown(f"**🔍 {alert.get('keyword', 'Unknown')}**")
+                    st.caption(f"Frequency: {alert.get('frequency', 'daily').capitalize()} | Created: {alert.get('created_at', '')[:10]}")
+
+                    mentions = alert.get("mentions", [])
+                    if mentions:
+                        new_count = sum(1 for m in mentions if m.get("is_new", False))
+                        if new_count > 0:
+                            st.markdown(f"<span style='background:#FEE2E2; color:#DC2626; padding:2px 8px; border-radius:10px; font-size:12px'>{new_count} new</span>", unsafe_allow_html=True)
+
+                with col_stats:
+                    st.write(f"**{len(mentions)}** mentions")
+                    if st.button("🔄 Check Now", key=f"check_{alert.get('id')}", use_container_width=True):
+                        st.info("Checking for new mentions...")
+                        st.rerun()
+
+                with col_del:
+                    if st.button("🗑️", key=f"del_{alert.get('id')}", use_container_width=True):
+                        delete_alert(alert.get("id"))
+                        st.success("Alert deleted")
+                        st.rerun()
+
+                # Show recent mentions
+                if mentions:
+                    with st.expander("📋 View mentions"):
+                        for mention in mentions[:5]:
+                            st.markdown(f"- [{mention.get('title', 'No title')}]({mention.get('link', '')}) ({mention.get('source', 'Unknown')})")
+
+                st.divider()
+    else:
+        st.info("No alerts yet. Add your first keyword above to start monitoring!")
+
+        # Guide
+        st.markdown("""
+        ---
+        ### 💡 How Alerts Work
+
+        1. **Add keywords** you want to monitor (your name, business, brand)
+        2. **Set the frequency** — Daily is usually fine for most people
+        3. **Get notified** when new content is found
+        4. **Act fast** — the faster you create positive content, the better
+
+        *Note: Full Google Alerts integration requires additional API setup.*
+        """)
+
+# Tab 5: Publish to Platforms
+with tab5:
+    st.header("PUBLISH")
+    st.markdown("*Auto-publish your generated content to high-authority platforms*")
+    
+    # Import publisher
+    from publisher import PLATFORM_CONFIG, load_platform_credentials, save_platform_credentials
+    
+    # Platform credentials management
+    st.subheader("🔑 Platform Setup")
+    st.markdown("Configure API credentials for each platform. Content will be auto-published when you generate.")
+    
+    # Check if credentials exist
+    saved_creds = load_platform_credentials("wordpress") or {}
+    
+    # Platform selector
+    platform_options = list(PLATFORM_CONFIG.keys())
+    selected_platform = st.selectbox("Select Platform", platform_options, format_func=lambda x: f"{PLATFORM_CONFIG[x]['icon']} {PLATFORM_CONFIG[x]['name']}")
+    
+    if selected_platform:
+        config = PLATFORM_CONFIG[selected_platform]
+        st.markdown(f"**{config['name']}** — {config['description']}")
+        
+        if config.get("note"):
+            st.info(f"ℹ️ {config['note']}")
+        
+        # Check if this platform uses OAuth
+        if config.get("oauth", False):
+            # OAuth flow for Google platforms
+            from google_oauth import GoogleOAuthHandler
+            
+            # Load saved tokens
+            from storage import get_settings
+            settings = get_settings()
+            google_creds = settings.get("google_oauth", {})
+            
+            if google_creds.get("access_token"):
+                st.success("✅ Google account connected")
+                if st.button("Disconnect Google Account", key=f"disconnect_google"):
+                    settings["google_oauth"] = {}
+                    from storage import update_settings
+                    update_settings(settings)
+                    st.rerun()
+            else:
+                # Show OAuth button
+                client_id = google_creds.get("client_id") or settings.get("google_client_id", "")
+                client_secret = google_creds.get("client_secret") or settings.get("google_client_secret", "")
+                
+                if not client_id or not client_secret:
+                    st.warning("⚠️ Google OAuth credentials not configured. Add them in Settings first.")
+                else:
+                    if st.button("🔐 Authenticate with Google", key=f"auth_google_{selected_platform}"):
+                        try:
+                            handler = GoogleOAuthHandler(client_id, client_secret)
+                            auth_url, state = handler.get_authorization_url()
+                            
+                            # Start server in background and open browser
+                            import threading
+                            from http.server import HTTPServer
+                            from google_oauth import OAuthCallbackHandler, start_oauth_server
+                            
+                            server = start_oauth_server(8080)
+                            
+                            import webbrowser
+                            webbrowser.open(auth_url)
+                            
+                            st.info("⏳ Waiting for authentication... A browser window should have opened.")
+                            st.info("After authorizing, you'll see a success message. Return here and click 'Check Connection'.")
+                            
+                            # Store handler state for callback
+                            st.session_state.oauth_handler = handler
+                            st.session_state.oauth_server = server
+                        except Exception as e:
+                            st.error(f"Auth error: {str(e)}")
+                    
+                    # Check for OAuth callback
+                    from google_oauth import OAuthCallbackHandler
+                    if OAuthCallbackHandler.auth_code and hasattr(st.session_state, 'oauth_handler'):
+                        try:
+                            result = st.session_state.oauth_handler.exchange_code_for_tokens(OAuthCallbackHandler.auth_code)
+                            if result.get("success"):
+                                # Save tokens to settings
+                                from storage import get_settings, update_settings
+                                settings = get_settings()
+                                settings.setdefault("google_oauth", {}).update({
+                                    "access_token": result["access_token"],
+                                    "refresh_token": result.get("refresh_token"),
+                                    "token_expiry": result.get("expires_in")
+                                })
+                                update_settings(settings)
+                                st.session_state.google_connected = True
+                                st.success("✅ Google account connected!")
+                                st.rerun()
+                            else:
+                                st.error(f"Token exchange failed: {result.get('error')}")
+                        except Exception as e:
+                            st.error(f"Error: {str(e)}")
+                    
+                    if st.button("Check Connection", key=f"check_google_{selected_platform}"):
+                        from google_oauth import OAuthCallbackHandler
+                        if OAuthCallbackHandler.auth_code:
+                            st.success("✅ Authentication complete! Click Save to store credentials.")
+                        else:
+                            st.info("👆 Click 'Authenticate with Google' first to begin the OAuth flow.")
+        else:
+            # Standard credential fields
+            cred_fields = {}
+            for cred in config["credentials"]:
+                cred_fields[cred] = st.text_input(f"{cred.replace('_', ' ').title()}", type="password")
+            
+            if st.button("Save Credentials", key=f"save_{selected_platform}"):
+                save_platform_credentials(selected_platform, cred_fields)
+                st.success(f"✅ {config['name']} credentials saved!")
+    
+    st.divider()
+    
+    # Auto-publish settings
+    st.subheader("⚙️ Auto-Publish Settings")
+    
+    enabled_platforms = []
+    for platform, cfg in PLATFORM_CONFIG.items():
+        if cfg.get("auto_publish", False):
+            col1, col2 = st.columns([4, 1])
+            with col1:
+                st.checkbox(f"{cfg['icon']} {cfg['name']}", value=False, key=f"auto_{platform}")
+            with col2:
+                if st.button("Test", key=f"test_{platform}"):
+                    st.info(f"Test connection for {cfg['name']}...")
+    
+    st.divider()
+    
+    # Platform status
+    st.subheader("📡 Platform Status")
+    
+    all_creds = load_platform_credentials("all") or {}
+    for platform, cfg in PLATFORM_CONFIG.items():
+        has_creds = platform in all_creds and all_creds[platform]
+        status = "✅ Connected" if has_creds else "❌ Not configured"
+        st.markdown(f"{cfg['icon']} **{cfg['name']}**: {status}")
+    
+    st.markdown("""
+    ---
+    **How it works:**
+    1. Configure credentials above for each platform you want to use
+    2. When generating content, select which platforms to publish to
+    3. Content is automatically formatted and published to selected platforms
+    4. Monitor your publish history in the LOG tab
+    """)
+
+# Tab 6: Suppression Log
+with tab6:
+    st.header("ACTIVITY")
+    st.markdown("*Track all the positive content you've created to build your online presence*")
+
+    logs = get_logs()
+    alerts = get_alerts()
+
+    # Statistics
+    col_l1, col_l2, col_l3, col_l4 = st.columns(4)
+
+    total_content = len(logs)
+    total_mentions = sum(len(a.get("mentions", [])) for a in alerts)
+    unique_keywords = len(set(l.get("keyword", "") for l in logs if l.get("keyword")))
+    suppression_score = min(total_content * 10, 100)
+
+    with col_l1:
+        st.metric("Total Content Created", total_content)
+    with col_l2:
+        st.metric("Mentions Tracked", total_mentions)
+    with col_l3:
+        st.metric("Keywords", unique_keywords)
+    with col_l4:
+        st.metric("Suppression Score", f"{suppression_score}/100")
+
+    st.divider()
+
+    # Visual suppression meter
+    st.subheader("🎯 Your Suppression Progress")
+
+    if total_content == 0:
+        st.warning("Start generating content to build your suppression score!")
+        st.progress(0, text="0% — Need at least 10 pieces for visible results")
+    else:
+        progress = min(total_content / 10, 1.0)
+        st.progress(progress, text=f"{int(progress*100)}% — {total_content} pieces created. Target: 10+ for noticeable suppression!")
+
+        if total_content >= 10:
+            st.success("🌟 Great progress! You have enough content to start seeing results in search rankings.")
+
+    st.divider()
+
+    # Full log
+    st.subheader("📜 Activity Log")
+
+    if logs:
+        # Filter/sort options
+        col_filter1, col_filter2 = st.columns([1, 1])
+        with col_filter1:
+            filter_keyword = st.text_input("Filter by keyword", placeholder="Search...")
+        with col_filter2:
+            sort_order = st.selectbox("Sort by", ["Newest first", "Oldest first"])
+
+        # Apply filters
+        filtered_logs = logs
+        if filter_keyword:
+            filtered_logs = [l for l in logs if filter_keyword.lower() in l.get("keyword", "").lower()]
+
+        if sort_order == "Oldest first":
+            filtered_logs = list(reversed(filtered_logs))
+
+        # Display
+        for log in filtered_logs[:50]:
+            with st.container():
+                col_log1, col_log2, col_log3 = st.columns([3, 2, 1])
+
+                with col_log1:
+                    st.markdown(f"**{log.get('keyword', 'Unknown')}**")
+                    st.caption(f"Preview: {log.get('content_preview', 'No preview')[:80]}...")
+
+                with col_log2:
+                    platforms = log.get("platforms", [])
+                    if platforms:
+                        st.caption(f"Platforms: {', '.join(platforms[:3])}")
+
+                with col_log3:
+                    st.caption(log.get("timestamp", "")[:10])
+
+                st.divider()
+    else:
+        st.info("No log entries yet. Generate some content to start tracking your progress!")
+
+# Toast notifications
+if st.session_state.toast:
+    toast = st.session_state.toast
+    if toast["type"] == "success":
+        st.success(toast["message"])
+    elif toast["type"] == "error":
+        st.error(toast["message"])
+    clear_toast()
+
+# Tab 7: User Account Dashboard
+with tab7:
+    render_user_dashboard()
+
+# Tab 8: Admin Panel
+with tab8:
+    render_admin_panel()
+
+# Footer
+st.divider()
+ads.footer_ad()
+st.markdown(
+    "<center><small>FIX MY NAME ONLINE — DIY REPUTATION PROTECTION<br>"
+    "© 2026 MadisonJade Pty Ltd. All Rights Reserved.</small></center>",
+    unsafe_allow_html=True
+)
+
+# Ad dashboard (accessible from sidebar)
+if "show_ad_dashboard" in st.session_state and st.session_state.show_ad_dashboard:
+    ads.ad_dashboard()

@@ -1,0 +1,24 @@
+{
+  "id": "918c8c388d07",
+  "name": "Channel Keywords",
+  "category": "general",
+  "summary": "#!/usr/bin/env python3\n\"\"\"\nChannel Keywords for First Page Strategy\nTargets educational and marketing search terms.\n\"\"\"\n\n# Primary Keywords - High Volume\nPRIMARY_KEYWORDS = [\n    \"YouTube SEO\",\n    \"how to rank on Google\",\n    \"digital marketing for beginners\",\n    \"SEO tutorial 2024\",\n    \"YouTube growth tips\",\n    \"search engine optimization guide\",\n    \"keyword research for YouTube\",\n    \"content marketing strategy\",\n    \"how to get more views on YouTube\",\n    \"SEO basics step by step\",\n]\n\n# Secondary Keywords - Medium Competition\nSECONDARY_KEYWORDS = [\n    \"first page ranking\",\n    \"YouTube algorithm explained\",\n    \"SEO vs SEM difference\",\n    \"on-page SEO techniques\",\n    \"off-page SEO strategies\",\n    \"technical SEO tutorial\",\n    \"local SEO marketing\",\n    \"video SEO optimization\",\n    \"YouTube thumbnail best practices\",\n    \"SEO keywords research tools\",\n    \"content marketing examples\",\n    \"digital marketing channels\",\n    \"organic traffic growth\",\n    \"search ranking factors\",\n]\n\n# Long-Tail Keywords - Low Competition\nLONG_TAIL_KEYWORDS = [\n    \"how to rank YouTube video first page\",\n    \"SEO tutorial for beginners step by step\",\n    \"YouTube SEO checklist 2024\",\n    \"how to do keyword research for free\",\n    \"digital marketing strategy for small business\",\n    \"how to get organic traffic without backlinks\",\n    \"YouTube SEO vs Google SEO differences\",\n    \"best free keyword research tools for YouTube\",\n    \"how to optimize video title and description\",\n    \"SEO content writing tips for beginners\",\n    \"how to rank higher on Google in 2024\",\n    \"YouTube monetization strategy for new channels\",\n    \"content marketing plan for beginners\",\n    \"how to find low competition keywords\",\n    \"SEO meta description best practices\",\n]\n\n# Trending Topics\nTRENDING_KEYWORDS = [\n    \"AI in SEO\",\n    \"ChatGPT for content creation\",\n    \"Google Bard for marketers\",\n    \"video content strategy 2024\",\n    \"shorts vs long-form YouTube\",\n    \"SEO automation tools\",\n    \"voice search SEO\",\n    \"YouTube community posts engagement\",\n    \"creator economy tips\",\n    \"SEO predictions 2025\",\n]\n\n# Competitor Analysis Keywords\nCOMPETITOR_KEYWORDS = [\n    \"Brian Dean SEO\",\n    \"Neil Patel digital marketing\",\n    \"Backlinko YouTube SEO\",\n    \"Ahrefs tutorial\",\n    \"SEMrush keyword research\",\n    \"Tube Buddy features\",\n    \"vidIQ analytics\",\n]\n\n# Hashtag Recommendations\nHASHTAGS = [\n    \"#YouTubeSEO\",\n    \"#DigitalMarketing\",\n    \"#ContentMarketing\",\n    \"#KeywordResearch\",\n    \"#SEO\",\n    \"#SEOTutorial\",\n    \"#GrowYourChannel\",\n    \"#YouTubeGrowth\",\n    \"#MarketingTips\",\n    \"#FirstPageStrategy\",\n]\n\ndef print_keywords():\n    \"\"\"Display all keyword categories.\"\"\"\n    print(\"=== PRIMARY KEYWORDS ===\")\n    for kw in PRIMARY_KEYWORDS:\n        print(f\"  - {kw}\")\n\n    print(\"\\n=== SECONDARY KEYWORDS ===\")\n    for kw in SECONDARY_KEYWORDS:\n        print(f\"  - {kw}\")\n\n    print(\"\\n=== LONG-TAIL KEYWORDS ===\")\n    for kw in LONG_TAIL_KEYWORDS:\n        print(f\"  - {kw}\")\n\n    print(\"\\n=== TRENDING TOPICS ===\")\n    for kw in TRENDING_KEYWORDS:\n        print(f\"  - {kw}\")\n\n    print(\"\\n=== RECOMMENDED HASHTAGS ===\")\n    for tag in HASHTAGS:\n        print(f\"  {tag}\")\n\ndef generate_keyword_report():\n    \"\"\"Generate a keyword strategy report.\"\"\"\n    report = f\"\"\"\nKEYWORD STRATEGY REPORT",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "keywords",
+    "youtube",
+    "print",
+    "marketing",
+    "content",
+    "strategy",
+    "keyword",
+    "page",
+    "search",
+    "tutorial"
+  ],
+  "created_at": "2026-04-08T22:22:40.799605",
+  "updated_at": "2026-04-08T22:22:40.799605"
+}

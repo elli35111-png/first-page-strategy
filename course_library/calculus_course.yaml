@@ -1,0 +1,200 @@
+course_id: calculus_101
+course_title: "Calculus Complete Course"
+subtitle: "From Limits to Integration - 20 Videos"
+target_audience: "High school seniors and college freshmen"
+total_videos: 20
+estimated_views_per_video: 25000
+estimated_cpm: 2.50
+
+syllabus:
+  - video: 1
+    title: "What is Calculus? The Big Picture"
+    topic: "Introduction & Motivation"
+    duration_minutes: 12
+    learning_objectives:
+      - "Understand what calculus studies (rates of change, accumulation)"
+      - "See real-world applications that motivate the subject"
+      - "Know the two main branches: Differential and Integral"
+
+  - video: 2
+    title: "Functions Review for Calculus"
+    topic: "Prerequisites"
+    duration_minutes: 15
+    learning_objectives:
+      - "Review polynomial, rational, trig, exponential functions"
+      - "Understand domain and range"
+      - "Prepare for calculus operations on functions"
+
+  - video: 3
+    title: "Limits Explained Simply"
+    topic: "Limits"
+    duration_minutes: 18
+    learning_objectives:
+      - "Master the limit concept with visual intuition"
+      - "Calculate limits algebraically"
+      - "Understand left-hand and right-hand limits"
+
+  - video: 4
+    title: "Continuity and the Intermediate Value Theorem"
+    topic: "Limits"
+    duration_minutes: 14
+    learning_objectives:
+      - "Define continuity precisely"
+      - "Identify discontinuities in graphs"
+      - "Apply IVT for root-finding"
+
+  - video: 5
+    title: "The Limit Definition of the Derivative"
+    topic: "Derivatives"
+    duration_minutes: 16
+    learning_objectives:
+      - "Derive the derivative from first principles"
+      - "Understand it as an instantaneous rate of change"
+      - "Connect slope of tangent to derivative formula"
+
+  - video: 6
+    title: "Derivative Rules Made Easy"
+    topic: "Derivatives"
+    duration_minutes: 20
+    learning_objectives:
+      - "Power rule, product rule, quotient rule"
+      - "Chain rule fundamentals"
+      - "Practice with 15+ examples"
+
+  - video: 7
+    title: "Trigonometric Derivatives"
+    topic: "Derivatives"
+    duration_minutes: 15
+    learning_objectives:
+      - "Derivatives of sin, cos, tan and their inverses"
+      - "Use implicit differentiation with trig"
+      - "Higher-order derivatives"
+
+  - video: 8
+    title: "Exponential and Logarithmic Derivatives"
+    topic: "Derivatives"
+    duration_minutes: 16
+    learning_objectives:
+      - "Derivative of e^x and ln(x)"
+      - "Logarithmic differentiation technique"
+      - "Real-world growth/decay applications"
+
+  - video: 9
+    title: "Related Rates - Problem Solving Strategies"
+    topic: "Applications"
+    duration_minutes: 22
+    learning_objectives:
+      - "Set up and solve 5 classic related rates problems"
+      - "Identify constraints and rates relationships"
+      - "Check units and reasonableness"
+
+  - video: 10
+    title: "Optimization - Find the Best Solution"
+    topic: "Applications"
+    duration_minutes: 20
+    learning_objectives:
+      - "Solve max/min problems from geometry and business"
+      - "Critical points and candidates check"
+      - "Second derivative test"
+
+  - video: 11
+    title: "Curve Sketching with Derivatives"
+    topic: "Applications"
+    duration_minutes: 18
+    learning_objectives:
+      - "First and second derivative tests"
+      - "Identify increasing/decreasing, concave up/down"
+      - "Draw accurate graphs without plotting points"
+
+  - video: 12
+    title: "Mean Value Theorem and Rolle's Theorem"
+    topic: "Theoretical Foundations"
+    duration_minutes: 14
+    learning_objectives:
+      - "Understand Mean Value Theorem geometrically"
+      - "Apply Rolle's Theorem for existence of roots"
+      - "Connect to future theorems"
+
+  - video: 13
+    title: "Introduction to Integration"
+    topic: "Integrals"
+    duration_minutes: 20
+    learning_objectives:
+      - "Antiderivatives and indefinite integrals"
+      - "Basic integration rules"
+      - "Initial conditions and particular solutions"
+
+  - video: 14
+    title: "The Definite Integral and Area"
+    topic: "Integrals"
+    duration_minutes: 18
+    learning_objectives:
+      - "Riemann sums and sigma notation"
+      - "Connection between area and definite integral"
+      - "Basic area calculations"
+
+  - video: 15
+    title: "The Fundamental Theorem of Calculus"
+    topic: "Integrals"
+    duration_minutes: 16
+    learning_objectives:
+      - "Understand FTC Part 1 and Part 2"
+      - "Evaluate definite integrals using antiderivatives"
+      - "Why differentiation and integration are inverse operations"
+
+  - video: 16
+    title: "Integration by Substitution"
+    topic: "Integration Techniques"
+    duration_minutes: 22
+    learning_objectives:
+      - "U-substitution for composite functions"
+      - "Reverse chain rule technique"
+      - "10+ practice problems"
+
+  - video: 17
+    title: "Integration by Parts"
+    topic: "Integration Techniques"
+    duration_minutes: 20
+    learning_objectives:
+      - "LIATE rule for choosing u"
+      - "Apply to products of polynomials and trig/exponential"
+      - "Tabular method for repeated integration"
+
+  - video: 18
+    title: "Applications of Integration - Area Between Curves"
+    topic: "Applications"
+    duration_minutes: 18
+    learning_objectives:
+      - "Set up integrals for regions bounded by two functions"
+      - "Horizontal vs vertical slicing"
+      - "Volume of revolution basics"
+
+  - video: 19
+    title: "Differential Equations Introduction"
+    topic: "Applications"
+    duration_minutes: 16
+    learning_objectives:
+      - "Separation of variables"
+      - "Slope fields and equilibrium solutions"
+      - "Exponential growth/decay models"
+
+  - video: 20
+    title: "Course Review and Next Steps"
+    topic: "Conclusion"
+    duration_minutes: 15
+    learning_objectives:
+      - "Review all major topics and formulas"
+      - "Suggest continuation: Calculus 2, Multivariable"
+      - "Share additional resources"
+
+promotional_tags:
+  - "calculus"
+  - "calculus 1"
+  - "ap calculus"
+  - "limits"
+  - "derivatives"
+  - "integration"
+  - "math"
+  - "university math"
+  - "tutorial"
+  - "learn calculus"

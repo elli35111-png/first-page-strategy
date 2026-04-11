@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding Checklist - First Page Strategy</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f9fafb; }
+        .header { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); color: white; padding: 40px 30px; border-radius: 12px 12px 0 0; text-align: center; }
+        .header h1 { margin: 0; font-size: 28px; font-weight: 600; }
+        .progress-bar { background: rgba(255,255,255,0.2); height: 8px; border-radius: 4px; margin: 20px 0; overflow: hidden; }
+        .progress-fill { background: #4ade80; height: 100%; border-radius: 4px; transition: width 0.3s; width: 0%; }
+        .progress-text { font-size: 14px; margin-bottom: 5px; }
+        .content { background: white; padding: 40px; border-radius: 0 0 12px 12px; }
+        .step-container { margin-bottom: 30px; }
+        .step-header { background: #1e3a5f; color: white; padding: 15px 20px; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .step-header:hover { background: #2d5a87; }
+        .step-header h2 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+        .step-number { background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 20px; font-size: 14px; }
+        .step-content { background: #fafbfc; border: 1px solid #e2e8f0; border-top: none; padding: 25px; border-radius: 0 0 8px 8px; display: none; }
+        .step-content.active { display: block; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; color: #1e3a5f; margin-bottom: 8px; font-size: 14px; }
+        input[type="text"], input[type="email"], input[type="url"], input[type="password"], select, textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #2d5a87; box-shadow: 0 0 0 3px rgba(45,90,135,0.1); }
+        .checkbox-group, .radio-group { display: flex; flex-direction: column; gap: 10px; }
+        .checkbox-item, .radio-item { display: flex; align-items: center; gap: 10px; padding: 10px; background: white; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; }
+        .checkbox-item:hover, .radio-item:hover { border-color: #2d5a87; }
+        .checkbox-item input, .radio-item input { width: auto; }
+        textarea { min-height: 100px; resize: vertical; }
+        .btn { background: #2d5a87; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; }
+        .btn:hover { background: #1e3a5f; }
+        .btn-secondary { background: #e2e8f0; color: #4a5568; }
+        .btn-secondary:hover { background: #d1d5db; }
+        .btn-nav { display: flex; justify-content: space-between; margin-top: 20px; }
+        .platform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 10px; }
+        .platform-item { background: white; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; text-align: center; cursor: pointer; }
+        .platform-item:hover { border-color: #2d5a87; }
+        .platform-item.selected { border-color: #2d5a87; background: #f0f7ff; }
+        .platform-icon { font-size: 24px; margin-bottom: 5px; }
+        .platform-name { font-size: 12px; color: #4a5568; }
+        .tone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 10px; }
+        .tone-item { background: white; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; text-align: center; cursor: pointer; }
+        .tone-item:hover { border-color: #2d5a87; }
+        .tone-item.selected { border-color: #2d5a87; background: #f0f7ff; }
+        .keyword-tag { display: inline-block; background: #e2e8f0; padding: 5px 12px; border-radius: 20px; margin: 5px; font-size: 13px; }
+        .add-keyword { display: flex; gap: 10px; margin-top: 10px; }
+        .schedule-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 10px; }
+        .schedule-day { background: white; border: 1px solid #e2e8f0; padding: 10px; border-radius: 6px; text-align: center; }
+        .schedule-day .day-name { font-size: 12px; color: #718096; }
+        .schedule-day input { margin-top: 5px; }
+        .completion-message { text-align: center; padding: 40px; display: none; }
+        .completion-message.show { display: block; }
+        .completion-icon { font-size: 60px; margin-bottom: 20px; }
+        .completion-message h2 { color: #1e3a5f; margin-bottom: 10px; }
+        .completion-message p { color: #4a5568; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>First Page Strategy</h1>
+        <div style="font-size: 14px; opacity: 0.9;">Client Onboarding Checklist</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text"><span id="progressPercent">0</span>% Complete</div>
+    </div>
+    
+    <div class="content">
+        <form id="onboardingForm">
+            <!-- Step 1: Account Connections -->
+            <div class="step-container">
+                <div class="step-header" onclick="toggleStep(1)">
+                    <h2><span class="step-number">1</span> Account Connections</h2>
+                    <span>▼</span>
+                </div>
+                <div class="step-content active" id="step1">
+                    <p style="color: #4a5568; margin-bottom: 20px;">Connect your accounts so we can set up automated publishing workflows and monitor performance.</p>
+                    
+                    <div class="form-group">
+                        <label>Website CMS</label>
+                        <div class="platform-grid">
+                            <div class="platform-item" onclick="selectPlatform(this, 'wordpress')">
+                                <div class="platform-icon">W</div>
+                                <div class="platform-name">WordPress</div>
+                            </div>
+                            <div class="platform-item" onclick="selectPlatform(this, 'shopify')">
+                                <div class="platform-icon">S</div>
+                                <div class="platform-name">Shopify</div>
+                            </div>
+                            <div class="platform-item" onclick="selectPlatform(this, 'webflow')">
+                                <div class="platform-icon">W</div>
+                                <div class="platform-name">Webflow</div>
+                            </div>
+                            <div class="platform-item" onclick="selectPlatform(this, 'squarespace')">
+                                <div class="platform-icon">S</div>
+                                <div class="platform-name">Squarespace</div>
+                            </div>
+                            <div class="platform-item" onclick="selectPlatform(this, 'wix')">
+                                <div class="platform-icon">W</div>
+                                <div class="platform-name">Wix</div>
+                            </div>
+                            <div class="platform-item" onclick="selectPlatform(this, 'other')">
+                                <div class="platform-icon">+</div>
+                                <div class="platform-name">Other</div>
+                            </div>
+                        </div>
+                        <input type="hidden" name="cms_platform" id="cmsPlatform">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Website URL</label>
+                        <input type="url" name="website_url" placeholder="https://yourwebsite.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>CMS Admin Access (for publishing)</label>
+                        <input type="text" name="cms_username" placeholder="Username or Email">
+                        <input type="password" name="cms_password" placeholder="Password" style="margin-top: 10px;">
+                        <p style="font-size: 12px; color: #718096; margin-top: 5px;">🔒 Credentials are encrypted and stored securely</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Social Media Accounts</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item"><input type="checkbox" name="social[]" value="facebook"> Facebook</label>
+                            <label class="checkbox-item"><input type="checkbox" name="social[]" value="instagram"> Instagram</label>
+                            <label class="checkbox-item"><input type="checkbox" name="social[]" value="twitter"> Twitter / X</label>
+                            <label class="checkbox-item"><input type="checkbox" name="social[]" value="linkedin"> LinkedIn</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Google Analytics / Search Console</label>
+                        <input type="text" name="analytics_url" placeholder="GA4 Measurement ID (G-XXXXXXXXXX)">
+                    </div>
+                    
+                    <div class="btn-nav">
+                        <div></div>
+                        <button type="button" class="btn" onclick="nextStep(1)">Next: Content Preferences →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 2: Content Preferences -->
+            <div class="step-container">
+                <div class="step-header" onclick="toggleStep(2)">
+                    <h2><span class="step-number">2</span> Content Preferences</h2>
+                    <span>▼</span>
+                </div>
+                <div class="step-content" id="step2">
+                    <p style="color: #4a5568; margin-bottom: 20px;">Tell us about your content goals and target audience so we can create content that resonates.</p>
+                    
+                    <div class="form-group">
+                        <label>Primary Content Goals (select all that apply)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item"><input type="checkbox" name="goals[]" value="brand-awareness"> Brand Awareness</label>
+                            <label class="checkbox-item"><input type="checkbox" name="goals[]" value="lead-generation"> Lead Generation</label>
+                            <label class="checkbox-item"><input type="checkbox" name="goals[]" value="seo-ranking"> SEO / Search Rankings</label>
+                            <label class="checkbox-item"><input type="checkbox" name="goals[]" value="engagement"> Social Engagement</label>
+                            <label class="checkbox-item"><input type="checkbox" name="goals[]" value="conversions"> Conversions / Sales</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Target Audience</label>
+                        <textarea name="target_audience" placeholder="Describe your ideal customer - demographics, interests, pain points, what they search for..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Industries You Serve</label>
+                        <input type="text" name="industries" placeholder="e.g., Healthcare, SaaS, E-commerce, Real Estate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Primary Products/Services to Promote</label>
+                        <textarea name="products" placeholder="List your top 3-5 products or services..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Content Topics to Avoid</label>
+                        <textarea name="topics_avoid" placeholder="Any sensitive topics, competitors, or content themes to stay away from..."></textarea>
+                    </div>
+                    
+                    <div class="btn-nav">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(2)">← Previous</button>
+                        <button type="button" class="btn" onclick="nextStep(2)">Next: Voice & Tone →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Voice & Tone Survey -->
+            <div class="step-container">
+                <div class="step-header" onclick="toggleStep(3)">
+                    <h2><span class="step-number">3</span> Voice & Tone Survey</h2>
+                    <span>▼</span>
+                </div>
+                <div class="step-content" id="step3">
+                    <p style="color: #4a5568; margin-bottom: 20px;">Your brand voice shapes how audiences perceive you. Let's define it together.</p>
+                    
+                    <div class="form-group">
+                        <label>Writing Tone (select your preferred tone)</label>
+                        <div class="tone-grid">
+                            <div class="tone-item" onclick="selectTone(this, 'professional')"><div style="font-size: 24px;">💼</div><div>Professional</div></div>
+                            <div class="tone-item" onclick="selectTone(this, 'friendly')"><div style="font-size: 24px;">🤝</div><div>Friendly</div></div>
+                            <div class="tone-item" onclick="selectTone(this, 'casual')"><div style="font-size: 24px;">😎</div><div>Casual</div></div>
+                            <div class="tone-item" onclick="selectTone(this, 'authoritative')"><div style="font-size: 24px;">🎓</div><div>Authoritative</div></div>
+                            <div class="tone-item" onclick="selectTone(this, 'playful')"><div style="font-size: 24px;">🎉</div><div>Playful</div></div>
+                            <div class="tone-item" onclick="selectTone(this, 'inspirational')"><div style="font-size: 24px;">✨</div><div>Inspirational</div></div>
+                        </div>
+                        <input type="hidden" name="writing_tone" id="writingTone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Brand Personality (select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <label class="checkbox-item"><input type="checkbox" name="personality[]" value="innovative"> Innovative</label>
+                                <label class="checkbox-item"><input type="checkbox" name="personality[]" value="reliable"> Reliable</label>
+                                <label class="checkbox-item"><input type="checkbox" name="personality[]" value="bold"> Bold</label>
+                                <label class="checkbox-item"><input type="checkbox" name="personality[]" value="trustworthy"> Trustworthy</label>
+                                <label class="checkbox-item"><input type="checkbox" name="personality[]" value="approachable"> Approachable</label>
+                                <label class="checkbox-item"><input type="checkbox" name="personality[]" value="expert"> Expert</label>
+                                <label class="checkbox-item"><input type="checkbox" name="personality[]" value="creative"> Creative</label>
+                                <label class="checkbox-item"><input type="checkbox" name="personality[]" value="results-driven"> Results-Driven</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Example Brands with Similar Voice</label>
+                        <input type="text" name="voice_examples" placeholder="Brands you admire or want to emulate (optional)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Sample Content or References</label>
+                        <textarea name="content_references" placeholder="Paste links to content you've seen that matches your vision..."></textarea>
+                    </div>
+                    
+                    <div class="btn-nav">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(3)">← Previous</button>
+                        <button type="button" class="btn" onclick="nextStep(3)">Next: Competitor Keywords →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 4: Competitor Keywords -->
+            <div class="step-container">
+                <div class="step-header" onclick="toggleStep(4)">
+                    <h2><span class="step-number">4</span> Competitor Keywords</h2>
+                    <span>▼</span>
+                </div>
+                <div class="step-content" id="step4">
+                    <p style="color: #4a5568; margin-bottom: 20px;">Help us understand your competitive landscape so we can position you for first page rankings.</p>
+                    
+                    <div class="form-group">
+                        <label>Main Competitors (3-5 companies)</label>
+                        <input type="text" name="competitor1" placeholder="Competitor 1 URL or name">
+                        <input type="text" name="competitor2" placeholder="Competitor 2 URL or name" style="margin-top: 10px;">
+                        <input type="text" name="competitor3" placeholder="Competitor 3 URL or name" style="margin-top: 10px;">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Keywords You Currently Rank For</label>
+                        <textarea name="current_keywords" placeholder="List your top performing keywords or phrases..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Keywords You Want to Rank For</label>
+                        <div class="add-keyword">
+                            <input type="text" id="newKeyword" placeholder="Enter a keyword phrase">
+                            <button type="button" class="btn" onclick="addKeyword()">Add</button>
+                        </div>
+                        <div id="keywordList" style="margin-top: 15px;">
+                            <span class="keyword-tag">content marketing<span style="cursor:pointer;margin-left:5px;" onclick="this.parentNode.remove()">×</span></span>
+                            <span class="keyword-tag">SEO services<span style="cursor:pointer;margin-left:5px;" onclick="this.parentNode.remove()">×</span></span>
+                            <span class="keyword-tag">lead generation<span style="cursor:pointer;margin-left:5px;" onclick="this.parentNode.remove()">×</span></span>
+                        </div>
+                        <input type="hidden" name="target_keywords" id="targetKeywords">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Geographic Target (if local/regional)</label>
+                        <input type="text" name="geo_target" placeholder="e.g., New York, Tri-State Area, Nationwide">
+                    </div>
+                    
+                    <div class="btn-nav">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(4)">← Previous</button>
+                        <button type="button" class="btn" onclick="nextStep(4)">Next: Publishing Schedule →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 5: Publishing Schedule -->
+            <div class="step-container">
+                <div class="step-header" onclick="toggleStep(5)">
+                    <h2><span class="step-number">5</span> Publishing Schedule</h2>
+                    <span>▼</span>
+                </div>
+                <div class="step-content" id="step5">
+                    <p style="color: #4a5568; margin-bottom: 20px;">When would you like your content to go live? We'll align our creation timeline accordingly.</p>
+                    
+                    <div class="form-group">
+                        <label>Preferred Publishing Days</label>
+                        <div class="schedule-grid">
+                            <div class="schedule-day"><div class="day-name">Mon</div><input type="checkbox" name="publish_days[]" value="monday"></div>
+                            <div class="schedule-day"><div class="day-name">Tue</div><input type="checkbox" name="publish_days[]" value="tuesday"></div>
+                            <div class="schedule-day"><div class="day-name">Wed</div><input type="checkbox" name="publish_days[]" value="wednesday"></div>
+                            <div class="schedule-day"><div class="day-name">Thu</div><input type="checkbox" name="publish_days[]" value="thursday"></div>
+                            <div class="schedule-day"><div class="day-name">Fri</div><input type="checkbox" name="publish_days[]" value="friday"></div>
+                            <div class="schedule-day"><div class="day-name">Sat</div><input type="checkbox" name="publish_days[]" value="saturday"></div>
+                            <div class="schedule-day"><div class="day-name">Sun</div><input type="checkbox" name="publish_days[]" value="sunday"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Preferred Time for Publishing</label>
+                        <select name="publish_time">
+                            <option value="early-morning">Early Morning (6AM - 8AM)</option>
+                            <option value="morning">Morning (8AM - 10AM)</option>
+                            <option value="midday">Midday (10AM - 12PM)</option>
+                            <option value="afternoon">Afternoon (12PM - 3PM)</option>
+                            <option value="evening">Evening (5PM - 7PM)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Social Media Posting Times</label>
+                        <div class="checkbox-group">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <label class="checkbox-item"><input type="checkbox" name="social_times[]" value="morning"> Morning (8-10 AM)</label>
+                                <label class="checkbox-item"><input type="checkbox" name="social_times[]" value="lunch"> Lunch (12-1 PM)</label>
+                                <label class="checkbox-item"><input type="checkbox" name="social_times[]" value="afternoon"> Afternoon (3-5 PM)</label>
+                                <label class="checkbox-item"><input type="checkbox" name="social_times[]" value="evening"> Evening (7-9 PM)</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Approval Workflow Preference</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="approval_workflow" value="auto-publish" checked>
+                                <div><strong>Auto-Publish</strong><br><span style="font-size: 12px; color: #718096;">We publish directly - fastest turnaround</span></div>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="approval_workflow" value="review-before">
+                                <div><strong>Review Before Publish</strong><br><span style="font-size: 12px; color: #718096;">You approve each piece before it goes live (5-day turnaround)</span></div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Additional Notes</label>
+                        <textarea name="schedule_notes" placeholder="Any holidays, events, or blackout dates to consider?"></textarea>
+                    </div>
+                    
+                    <div class="btn-nav">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(5)">← Previous</button>
+                        <button type="submit" class="btn">Complete Onboarding ✓</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        
+        <div class="completion-message" id="completionMessage">
+            <div class="completion-icon">🎉</div>
+            <h2>Onboarding Complete!</h2>
+            <p>Thank you for completing your onboarding. Our team will review your preferences and reach out within 24-48 hours to schedule your kickoff call.</p>
+            <p style="margin-top: 20px;"><strong>What's next?</strong></p>
+            <p>1. Check your email for a confirmation<br>
+            2. We'll set up your Zapier workflow<br>
+            3. Your content calendar will be ready for Week 1</p>
+        </div>
+    </div>
+    
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+        
+        function toggleStep(step) {
+            const content = document.getElementById('step' + step);
+            content.classList.toggle('active');
+        }
+        
+        function nextStep(step) {
+            document.getElementById('step' + step).classList.remove('active');
+            currentStep = step + 1;
+            document.getElementById('step' + currentStep).classList.add('active');
+            updateProgress();
+            window.scrollTo({ top: document.getElementById('step' + currentStep).offsetTop - 100, behavior: 'smooth' });
+        }
+        
+        function prevStep(step) {
+            document.getElementById('step' + step).classList.remove('active');
+            currentStep = step - 1;
+            document.getElementById('step' + currentStep).classList.add('active');
+            updateProgress();
+            window.scrollTo({ top: document.getElementById('step' + currentStep).offsetTop - 100, behavior: 'smooth' });
+        }
+        
+        function updateProgress() {
+            const percent = Math.round((currentStep / totalSteps) * 100);
+            document.getElementById('progressFill').style.width = percent + '%';
+            document.getElementById('progressPercent').textContent = percent;
+        }
+        
+        function selectPlatform(element, platform) {
+            document.querySelectorAll('.platform-item').forEach(item => item.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('cmsPlatform').value = platform;
+        }
+        
+        function selectTone(element, tone) {
+            document.querySelectorAll('.tone-item').forEach(item => item.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('writingTone').value = tone;
+        }
+        
+        function addKeyword() {
+            const input = document.getElementById('newKeyword');
+            const keyword = input.value.trim();
+            if (keyword) {
+                const tag = document.createElement('span');
+                tag.className = 'keyword-tag';
+                tag.innerHTML = keyword + '<span style="cursor:pointer;margin-left:5px;" onclick="this.parentNode.remove()">×</span>';
+                document.getElementById('keywordList').appendChild(tag);
+                input.value = '';
+            }
+        }
+        
+        document.getElementById('onboardingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('onboardingForm').style.display = 'none';
+            document.getElementById('completionMessage').classList.add('show');
+            document.getElementById('progressFill').style.width = '100%';
+            document.getElementById('progressPercent').textContent = '100';
+        });
+    </script>
+</body>
+</html>

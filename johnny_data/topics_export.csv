@@ -1,0 +1,77 @@
+rank,title,category,view_potential,cpm_estimate,competition,trend_direction,source,why,keywords
+1,Limits: Complete Guide,SEO & Marketing,747938,7.0,0.6,,competitor,"Got 1,917,792 views on Brian Dean (7.865% engagement)","guide, complete, limits"
+2,Keyword Research: Complete Guide,SEO & Marketing,713679,7.0,0.6,,competitor,"Got 1,829,948 views on Ahrefs (5.302% engagement)","keyword, guide, complete, research"
+3,The Secret to F=ma,SEO & Marketing,520431,7.0,0.6,,competitor,"Got 1,334,443 views on Ahrefs (7.615% engagement)",secret
+4,Thermodynamics: Complete Guide,SEO & Marketing,506182,7.0,0.6,,competitor,"Got 1,297,904 views on Ahrefs (7.514% engagement)","guide, thermodynamics, complete"
+5,How To Rank On Google — Complete Guide,General,98000,5.0,0.4,,forecast,Forcasted to trend in next 14 days (confidence: high),"rank, google"
+6,Backlinks Strategy Explained in 60 Seconds,General,72000,5.0,0.4,,forecast,Forcasted to trend in next 14 days (confidence: high),"strategy, backlinks"
+7,Seo Changes 2026,General,71000,5.0,0.4,,forecast,Forcasted to trend in next 14 days (confidence: high),changes
+8,Seo Explained in 60 Seconds,SEO & Marketing,192000,7.0,1.11,rising,trend,Trending on google_trends — rising,
+9,Python Explained in 60 Seconds,Computer Science,158080,5.25,0.81,rising,trend,Trending on google_trends — rising,python
+10,Algorithms Explained in 60 Seconds,Computer Science,158080,5.25,0.81,rising,trend,Trending on google_trends — rising,algorithms
+11,Structural Analysis Explained in 60 Seconds,Engineering,167480,4.5,0.83,rising,trend,Trending on google_trends — rising,"analysis, structural"
+12,Data Structures Explained in 60 Seconds,Computer Science,218000,5.25,1.04,rising,trend,Trending on google_trends — rising,"data, structures"
+13,3 Tips for Chain Rule,Mathematics,769234,4.25,0.6,,competitor,"Got 1,972,398 views on Algebrahalla (7.246% engagement)","rule, chain, tips"
+14,Momentum Tutorial for Beginners,Mathematics,714818,4.25,0.6,,competitor,"Got 1,832,869 views on Eddie Woo (7.939% engagement)","tutorial, beginners, momentum"
+15,Newton'S Laws Explained in 60 Seconds,Physics,140000,4.0,0.77,rising,trend,Trending on google_trends — rising,"laws, newton"
+16,Chain Rule Explained Simply,Mathematics,684972,4.25,0.6,,competitor,"Got 1,756,340 views on Eddie Woo (6.772% engagement)","simply, explained, chain, rule"
+17,How to Master Python in 60 Seconds,Mathematics,666588,4.25,0.6,,competitor,"Got 1,709,203 views on Algebrahalla (6.133% engagement)","master, seconds, python"
+18,3 Tips for Thermodynamics,Mathematics,662495,4.25,0.6,,competitor,"Got 1,698,709 views on Algebrahalla (5.765% engagement)","thermodynamics, tips"
+19,Understanding Backlinks,Mathematics,575413,4.25,0.6,,competitor,"Got 1,918,045 views on Flammable Maths (3.756% engagement)","understanding, backlinks"
+20,Why Your Google Ranking Is Wrong,Mathematics,572971,4.25,0.6,,competitor,"Got 1,469,159 views on Eddie Woo (7.464% engagement)","ranking, your, wrong, google"
+21,Limits Tutorial for Beginners,Mathematics,542428,4.25,0.6,,competitor,"Got 1,808,094 views on 3Blue1Brown (3.251% engagement)","limits, beginners, tutorial"
+22,AI Tools Explained Simply,Mathematics,495111,4.25,0.6,,competitor,"Got 1,269,519 views on Flammable Maths (5.774% engagement)","tools, explained, simply"
+23,Python: Complete Guide,Mathematics,432652,4.25,0.6,,competitor,"Got 1,442,174 views on Flammable Maths (4.016% engagement)","guide, complete, python"
+24,Machine Learning Explained in 60 Seconds,Computer Science,194000,5.25,1.12,rising,trend,Trending on google_trends — rising,"learning, machine"
+25,The Secret to Limits,Mathematics,381999,4.25,0.6,,competitor,"Got 1,273,331 views on Flammable Maths (3.999% engagement)","limits, secret"
+26,Seo Examples Explained in 60 Seconds,SEO & Marketing,5384,5.78,0.58,,keyword,"High opportunity (30.5) — 35,898 searches/month",examples
+27,Ai Explained in 60 Seconds,Computer Science,55799,5.25,0.7,stable,trend,Trending on google_trends — stable,
+28,Circuit Analysis Explained in 60 Seconds,Engineering,182000,4.5,1.06,rising,trend,Trending on google_trends — rising,"analysis, circuit"
+29,Marketing Masterclass Explained in 60 Seconds,Finance & Business,5665,5.29,0.62,,keyword,"High opportunity (27.9) — 37,771 searches/month","marketing, masterclass"
+30,Marketing Basics Explained in 60 Seconds,Finance & Business,5815,5.28,0.63,,keyword,"High opportunity (28.1) — 38,773 searches/month","marketing, basics"
+31,Marketing Tutorial,Finance & Business,5994,5.26,0.64,,keyword,"High opportunity (28.5) — 39,960 searches/month","marketing, tutorial"
+32,Business Masterclass Explained in 60 Seconds,Finance & Business,6510,5.2,0.67,,keyword,"High opportunity (29.4) — 43,403 searches/month","masterclass, business"
+33,Business Explained in 60 Seconds,Finance & Business,6485,5.2,0.67,,keyword,"High opportunity (29.4) — 43,239 searches/month",business
+34,Marketing For Beginners,Finance & Business,6473,5.2,0.67,,keyword,"High opportunity (29.3) — 43,156 searches/month","marketing, beginners"
+35,Integration Explained in 60 Seconds,Mathematics,52780,4.25,0.69,stable,trend,Trending on google_trends — stable,integration
+36,Trigonometry Explained in 60 Seconds,Mathematics,52780,4.25,0.69,stable,trend,Trending on google_trends — stable,trigonometry
+37,Programming Explained in 60 Seconds,Computer Science,91180,5.25,0.93,stable,trend,Trending on google_trends — stable,programming
+38,The Best SEO Strategy,Chemistry,633868,3.0,0.6,,competitor,"Got 1,625,305 views on Organic Chemistry Tutor (5.78% engagement)","best, strategy"
+39,Seo Tips Explained in 60 Seconds,SEO & Marketing,12853,5.35,0.79,,keyword,"High opportunity (55.3) — 61,211 searches/month",tips
+40,Business Tips Explained in 60 Seconds,Finance & Business,7047,5.14,0.7,,keyword,"High opportunity (30.2) — 46,984 searches/month","tips, business"
+41,Backlinks 101,Chemistry,574865,3.0,0.6,,competitor,"Got 1,474,014 views on Organic Chemistry Tutor (7.085% engagement)",backlinks
+42,Seo Masterclass Explained in 60 Seconds,SEO & Marketing,13035,5.33,0.79,,keyword,"High opportunity (55.5) — 62,078 searches/month",masterclass
+43,Marketing Explained in 60 Seconds,Finance & Business,10546,5.08,0.73,,keyword,"High opportunity (46.3) — 50,222 searches/month",marketing
+44,3 Tips for Google Ranking,Chemistry,461353,3.0,0.6,,competitor,"Got 1,537,845 views on Organic Chemistry Tutor (4.679% engagement)","ranking, google, tips"
+45,The Secret to Chain Rule,Chemistry,435363,3.0,0.6,,competitor,"Got 1,451,212 views on Organic Chemistry Tutor (3.788% engagement)","secret, chain, rule"
+46,Why Your Python Is Wrong,Chemistry,431007,3.0,0.6,,competitor,"Got 1,436,691 views on Organic Chemistry Tutor (4.481% engagement)","your, wrong, python"
+47,Marketing Advanced Explained in 60 Seconds,Finance & Business,7395,5.1,0.72,,keyword,"High opportunity (30.7) — 49,303 searches/month","advanced, marketing"
+48,Mechanics Explained in 60 Seconds,Physics,52780,4.0,0.69,stable,trend,Trending on google_trends — stable,mechanics
+49,Seo Basics Explained in 60 Seconds,SEO & Marketing,13637,5.28,0.82,,keyword,"High opportunity (56.1) — 64,945 searches/month",basics
+50,Business Guide,Finance & Business,11232,5.03,0.76,,keyword,"High opportunity (47.1) — 53,487 searches/month","guide, business"
+51,Force Explained in 60 Seconds,Physics,58280,4.0,0.71,stable,trend,Trending on google_trends — stable,force
+52,Seo How To,SEO & Marketing,14356,5.22,0.85,,keyword,"High opportunity (56.6) — 68,370 searches/month",
+53,Ai Guide,AI & Technology,7038,4.43,0.65,,keyword,"High opportunity (27.9) — 46,923 searches/month",guide
+54,Business Advanced Explained in 60 Seconds,Finance & Business,12380,4.93,0.8,,keyword,"High opportunity (48.3) — 58,955 searches/month","advanced, business"
+55,Seo For Beginners,SEO & Marketing,15635,5.12,0.9,,keyword,"High opportunity (57.4) — 74,456 searches/month",beginners
+56,Physics Explained in 60 Seconds,Physics,90470,4.0,0.85,stable,trend,Trending on google_trends — stable,physics
+57,Ai Tutorial,AI & Technology,12532,4.27,0.74,,keyword,"High opportunity (45.3) — 59,686 searches/month",tutorial
+58,Business Basics Explained in 60 Seconds,Finance & Business,13841,4.81,0.86,,keyword,"High opportunity (49.4) — 65,918 searches/month","basics, business"
+59,Marketing Examples Explained in 60 Seconds,Finance & Business,14182,4.79,0.88,,keyword,"High opportunity (49.6) — 67,537 searches/month","marketing, examples"
+60,Ai Masterclass Explained in 60 Seconds,AI & Technology,13071,4.24,0.76,,keyword,"High opportunity (45.8) — 62,250 searches/month",masterclass
+61,Ai Tips Explained in 60 Seconds,AI & Technology,13017,4.24,0.76,,keyword,"High opportunity (45.8) — 61,991 searches/month",tips
+62,Chain Rule Explained in 60 Seconds,Mathematics,99000,4.25,0.96,stable,trend,Trending on google_trends — stable,"chain, rule"
+63,Business For Beginners,Finance & Business,14575,4.76,0.89,,keyword,"High opportunity (49.8) — 69,410 searches/month","beginners, business"
+64,Ai For Beginners,AI & Technology,13820,4.19,0.79,,keyword,"High opportunity (46.5) — 65,817 searches/month",beginners
+65,Ai Examples Explained in 60 Seconds,AI & Technology,13651,4.2,0.79,,keyword,"High opportunity (46.3) — 65,009 searches/month",examples
+66,Energy Explained in 60 Seconds,Physics,96030,4.0,0.95,stable,trend,Trending on google_trends — stable,energy
+67,Derivatives Explained in 60 Seconds,Mathematics,107000,4.25,1.03,stable,trend,Trending on google_trends — stable,derivatives
+68,Mathematics Explained in 60 Seconds,Mathematics,109000,4.25,1.04,stable,trend,Trending on google_trends — stable,mathematics
+69,Ai Basics Explained in 60 Seconds,AI & Technology,14915,4.13,0.83,,keyword,"High opportunity (47.2) — 71,031 searches/month",basics
+70,Motion Explained in 60 Seconds,Physics,105000,4.0,1.01,stable,trend,Trending on google_trends — stable,motion
+71,Ai Explained Explained in 60 Seconds,AI & Technology,16003,4.06,0.87,,keyword,"High opportunity (47.8) — 76,213 searches/month",explained
+72,Calculus Explained in 60 Seconds,Mathematics,96000,4.25,1.11,stable,trend,Trending on google_trends — stable,calculus
+73,Engineering Explained in 60 Seconds,Engineering,107000,4.5,1.21,stable,trend,Trending on google_trends — stable,engineering
+74,Algebra Explained in 60 Seconds,Mathematics,102000,4.25,1.17,stable,trend,Trending on google_trends — stable,algebra
+75,Thermodynamics Explained in 60 Seconds,Physics,109000,4.0,1.23,stable,trend,Trending on google_trends — stable,thermodynamics
+76,Calculus For Beginners,Mathematics,12390,3.12,0.89,,keyword,"High opportunity (27.9) — 59,006 searches/month","calculus, beginners"

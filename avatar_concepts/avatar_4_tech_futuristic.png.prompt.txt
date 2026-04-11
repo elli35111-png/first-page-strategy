@@ -1,0 +1,32 @@
+AVATAR 4: TECH-FUTURISTIC CYBER
+================================
+File: avatar_4_tech_futuristic.png
+
+PROMPT:
+A futuristic female presenter avatar with holographic/cyberpunk aesthetic. Long dark hair with gold (#d69e2e) light streaks, wearing a sleek navy (#1a365d) high-tech bodysuit with glowing circuit-line patterns in gold. Glowing neural interface headpiece in matching gold. Expression is focused and intelligent. Upper body portrait with holographic data visualizations floating around her - abstract charts, network nodes, geometric shapes. Dark cyber-tech background with navy gradients and gold light rays. Sci-fi portrait photography style, dramatic lighting, 1024x1024 resolution.
+
+BRAND COLORS:
+- Primary: Navy #1a365d (outfit, background)
+- Secondary: Gold #d69e2e (circuit lines, interface elements, highlights)
+
+BEST USE CASES:
+- Tech-focused YouTube channel avatar
+- AI/digital marketing content
+- Cutting-edge strategy content
+- Innovation/tech review videos
+- Gaming/streaming presence
+- Futuristic brand identity
+
+SUGGESTED ANIMATIONS/MOVEMENTS FOR VIDEO:
+- Holographic elements float and rotate
+- Circuit lines pulse with data flow animation
+- Hair light streaks glow rhythmically
+- Glowing interface flicker effects
+- Data particles emerge and dissolve
+- Smooth camera orbit around character
+- Glitch transition effects
+- Neural interface activation glow sequence
+- Matrix-style data streams in background
+
+CONCEPT DESCRIPTION:
+This avatar positions First Page Strategy at the bleeding edge of digital marketing technology. The cyberpunk aesthetic appeals to tech-savvy audiences and signals forward-thinking methodology. The female presenter adds diversity to the avatar options while the holographic elements suggest advanced analytics and data-driven strategies. This avatar excels for channels covering AI tools, marketing automation, emerging platforms, and next-generation SEO strategies.

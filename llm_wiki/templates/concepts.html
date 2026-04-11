@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}LLM Wiki - Concepts{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>📚 Concepts by Category</h2>
+    <div id="concepts-list">Loading...</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadConcepts() {
+    const res = await fetch('/api/concepts');
+    const data = await res.json();
+    let html = '';
+    for (const [category, concepts] of Object.entries(data.categories)) {
+        html += '<h3 style="margin: 20px 0 10px;">' + category.toUpperCase() + '</h3>';
+        html += '<div class="grid">';
+        for (const c of concepts) {
+            html += '<div class="card"><h4>' + c.name + '</h4><p>' + c.summary + '...</p></div>';
+        }
+        html += '</div>';
+    }
+    document.getElementById('concepts-list').innerHTML = html;
+}
+loadConcepts();
+</script>
+{% endblock %}

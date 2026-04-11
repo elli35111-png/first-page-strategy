@@ -1,0 +1,201 @@
+course_id: physics_em_101
+course_title: "Physics: Electromagnetism Complete Course"
+subtitle: "From Electric Charges to Maxwell's Equations - 20 Videos"
+target_audience: "High school seniors and college freshmen (calculus co-requisite helpful)"
+total_videos: 20
+estimated_views_per_video: 30000
+estimated_cpm: 2.50
+
+syllabus:
+  - video: 1
+    title: "What is Electromagnetism? The Unifying Force"
+    topic: "Introduction & Motivation"
+    duration_minutes: 12
+    learning_objectives:
+      - "Understand why EM is one of the four fundamental forces"
+      - "See applications from electronics to light"
+      - "Know the roadmap: electrostatics → circuits → magnetism → induction → Maxwell's equations"
+
+  - video: 2
+    title: "Electric Charge and Coulomb's Law"
+    topic: "Electrostatics"
+    duration_minutes: 18
+    learning_objectives:
+      - "Understand positive and negative charge"
+      - "Apply Coulomb's Law: F = kq₁q₂/r²"
+      - "Compare and contrast with gravitational force"
+
+  - video: 3
+    title: "The Electric Field"
+    topic: "Electrostatics"
+    duration_minutes: 20
+    learning_objectives:
+      - "Define electric field as E = F/q"
+      - "Calculate fields from point charges"
+      - "Draw and interpret electric field lines"
+
+  - video: 4
+    title: "Electric Field due to Continuous Charge Distributions"
+    topic: "Electrostatics"
+    duration_minutes: 22
+    learning_objectives:
+      - "Handle line, ring, and disk charge distributions"
+      - "Set up and evaluate integrals for E-field"
+      - "Apply symmetry to simplify calculations"
+
+  - video: 5
+    title: "Gauss's Law - Electric Flux"
+    topic: "Electrostatics"
+    duration_minutes: 20
+    learning_objectives:
+      - "Define electric flux through a surface"
+      - "Understand Gauss's Law: ΦE = Q_enc/ε₀"
+      - "Apply Gauss's Law to symmetric charge distributions"
+
+  - video: 6
+    title: "Electric Potential Energy and Potential"
+    topic: "Electrostatics"
+    duration_minutes: 20
+    learning_objectives:
+      - "Define electric potential (voltage)"
+      - "Relate potential difference to work"
+      - "Calculate potential from point charges and distributions"
+
+  - video: 7
+    title: "Capacitors - Storing Electric Energy"
+    topic: "Electrostatics"
+    duration_minutes: 18
+    learning_objectives:
+      - "Understand capacitance: C = Q/V"
+      - "Calculate energy stored in capacitors: U = ½CV²"
+      - "Handle capacitors in series and parallel"
+
+  - video: 8
+    title: "Electric Current and Resistance"
+    topic: "Circuits"
+    duration_minutes: 18
+    learning_objectives:
+      - "Define current: I = dq/dt"
+      - "Understand resistivity and resistance: R = ρL/A"
+      - "Apply Ohm's Law: V = IR"
+
+  - video: 9
+    title: "DC Circuits - Series and Parallel Resistors"
+    topic: "Circuits"
+    duration_minutes: 20
+    learning_objectives:
+      - "Analyze series resistor networks"
+      - "Analyze parallel resistor networks"
+      - "Reduce complex combinations to equivalent resistance"
+
+  - video: 10
+    title: "Kirchhoff's Laws and Loop Analysis"
+    topic: "Circuits"
+    duration_minutes: 22
+    learning_objectives:
+      - "Apply Kirchhoff's Current Law (Junction Rule)"
+      - "Apply Kirchhoff's Voltage Law (Loop Rule)"
+      - "Solve multi-loop circuit problems"
+
+  - video: 11
+    title: "RC Circuits - Charging and Discharging"
+    topic: "Circuits"
+    duration_minutes: 20
+    learning_objectives:
+      - "Understand exponential charging/discharging of capacitors"
+      - "Define and use time constant τ = RC"
+      - "Analyze energy in RC circuits"
+
+  - video: 12
+    title: "The Magnetic Field and Lorentz Force"
+    topic: "Magnetism"
+    duration_minutes: 18
+    learning_objectives:
+      - "Understand magnetic poles and fields"
+      - "Calculate magnetic force on moving charges: F = qv × B"
+      - "Understand the right-hand rule for cross products"
+
+  - video: 13
+    title: "Sources of Magnetic Fields - Currents and Magnets"
+    topic: "Magnetism"
+    duration_minutes: 20
+    learning_objectives:
+      - "Calculate B-field from straight current-carrying wires"
+      - "Apply Biot-Savart Law for simple geometries"
+      - "Understand magnetic field lines and dipoles"
+
+  - video: 14
+    title: "Ampere's Law and Magnetic Fields in Solenoids"
+    topic: "Magnetism"
+    duration_minutes: 18
+    learning_objectives:
+      - "Apply Ampere's Law: ∮B·dl = μ₀I_enc"
+      - "Calculate fields inside solenoids and toroids"
+      - "Use symmetry to simplify magnetic field problems"
+
+  - video: 15
+    title: "Electromagnetic Induction - Faraday's Law"
+    topic: "Induction"
+    duration_minutes: 22
+    learning_objectives:
+      - "Understand magnetic flux: Φ = B·A·cos(θ)"
+      - "Apply Faraday's Law: ε = -dΦ/dt"
+      - "Recognize when induction occurs"
+
+  - video: 16
+    title: "Lenz's Law - Direction of Induced Current"
+    topic: "Induction"
+    duration_minutes: 18
+    learning_objectives:
+      - "Understand Lenz's Law as consequence of energy conservation"
+      - "Determine direction of induced currents"
+      - "Apply to real-world electromagnetic braking"
+
+  - video: 17
+    title: "Inductors and RL Circuits"
+    topic: "Induction"
+    duration_minutes: 20
+    learning_objectives:
+      - "Understand inductance and the inductor"
+      - "Analyze RL circuits with time constant τ = L/R"
+      - "Calculate energy stored in magnetic fields"
+
+  - video: 18
+    title: "LC Circuits and Electromagnetic Oscillations"
+    topic: "Induction"
+    duration_minutes: 18
+    learning_objectives:
+      - "Analyze natural oscillations in LC circuits"
+      - "Understand the analogy to spring-mass systems"
+      - "Calculate angular frequency ω = 1/√(LC)"
+
+  - video: 19
+    title: "Maxwell's Equations - The Complete Picture"
+    topic: "Advanced Topics"
+    duration_minutes: 22
+    learning_objectives:
+      - "Understand all four Maxwell's equations in integral form"
+      - "See how they predict electromagnetic waves"
+      - "Understand the displacement current concept"
+
+  - video: 20
+    title: "Electromagnetic Waves and the Speed of Light"
+    topic: "Advanced Topics"
+    duration_minutes: 20
+    learning_objectives:
+      - "Understand how EM waves are produced"
+      - "Recognize that light is an EM wave: c = fλ"
+      - "See the electromagnetic spectrum overview"
+
+promotional_tags:
+  - "physics"
+  - "electromagnetism"
+  - "electricity"
+  - "magnetism"
+  - "circuits"
+  - "faraday"
+  - "maxwell"
+  - "ap physics"
+  - "university physics"
+  - "learn physics"
+  - "tutorial"

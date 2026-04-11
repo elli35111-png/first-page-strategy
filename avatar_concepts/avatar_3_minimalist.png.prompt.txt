@@ -1,0 +1,31 @@
+AVATAR 3: MINIMALIST ABSTRACT
+=============================
+File: avatar_3_minimalist.png
+
+PROMPT:
+An abstract, geometric human figure composed of clean navy (#1a365d) and gold (#d69e2e) shapes. The figure is in a dynamic pose suggesting forward momentum or presentation, formed by overlapping geometric forms and smooth curves. Abstract face with only essential features suggested. Ultra-minimalist design, flat vector style, negative space emphasis. Navy circular or rounded square background with the gold figure as focal point. Modern, premium aesthetic, 1024x1024 resolution.
+
+BRAND COLORS:
+- Primary: Navy #1a365d (background, primary shapes)
+- Secondary: Gold #d69e2e (focal accent, dynamic elements)
+
+BEST USE CASES:
+- Modern tech-focused YouTube avatar
+- Clean website favicon/avatar
+- Presentation slide thumbnails
+- Social media brand consistency
+- Email newsletter header
+- Invoice/styled correspondence avatar
+
+SUGGESTED ANIMATIONS/MOVEMENTS FOR VIDEO:
+- Shape morphing transitions between states
+- Gold elements glow/pulse effect
+- Figure builds from geometric pieces
+- Subtle rotation or 3D depth effect
+- Color wave washing over figure
+- Clean fade transitions
+- Dynamic lines emanating from figure
+- Scale breathing effect (subtle zoom in/out)
+
+CONCEPT DESCRIPTION:
+This minimalist avatar strips away complexity to reveal core brand essence - strategic precision and forward momentum. The geometric construction suggests analytical thinking and structured methodology. The bold use of negative space creates a premium, sophisticated feel that stands out in crowded feeds. This design works exceptionally well at small sizes (mobile viewing) while maintaining impact at larger scales. Perfect for brands wanting to appear modern, confident, and uncluttered.

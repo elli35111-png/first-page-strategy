@@ -1,0 +1,201 @@
+course_id: physics_mechanics_101
+course_title: "Physics: Newtonian Mechanics Complete Course"
+subtitle: "From Newton's Laws to Orbital Motion - 20 Videos"
+target_audience: "High school juniors/seniors and college freshmen"
+total_videos: 20
+estimated_views_per_video: 35000
+estimated_cpm: 2.50
+
+syllabus:
+  - video: 1
+    title: "What is Mechanics? The Physics of Motion"
+    topic: "Introduction & Motivation"
+    duration_minutes: 12
+    learning_objectives:
+      - "Understand what mechanics studies (motion and its causes)"
+      - "See real-world applications from sports to space travel"
+      - "Know the roadmap: kinematics → dynamics → energy → momentum → rotation → gravity"
+
+  - video: 2
+    title: "Vectors - The Language of Physics"
+    topic: "Mathematical Prerequisites"
+    duration_minutes: 15
+    learning_objectives:
+      - "Distinguish scalars and vectors with examples"
+      - "Add, subtract, and multiply vectors graphically and analytically"
+      - "Resolve vectors into components"
+
+  - video: 3
+    title: "Position, Velocity, and Acceleration"
+    topic: "Kinematics in One Dimension"
+    duration_minutes: 18
+    learning_objectives:
+      - "Define position, displacement, velocity, and acceleration precisely"
+      - "Interpret motion graphs (x-t, v-t, a-t)"
+      - "Calculate average and instantaneous quantities"
+
+  - video: 4
+    title: "Constant Acceleration and the Big Four Equations"
+    topic: "Kinematics in One Dimension"
+    duration_minutes: 20
+    learning_objectives:
+      - "Derive and memorize the four kinematic equations"
+      - "Solve free-fall problems"
+      - "Choose the right equation for any given problem"
+
+  - video: 5
+    title: "Projectile Motion - Throwing Things in Air"
+    topic: "Kinematics in Two Dimensions"
+    duration_minutes: 22
+    learning_objectives:
+      - "Break 2D motion into horizontal and vertical components"
+      - "Solve problems with constant horizontal velocity and vertical acceleration"
+      - "Calculate range, maximum height, and time of flight"
+
+  - video: 6
+    title: "Relative Motion and Reference Frames"
+    topic: "Kinematics in Two Dimensions"
+    duration_minutes: 14
+    learning_objectives:
+      - "Understand how motion appears different in moving frames"
+      - "Add velocities using Galilean transformation"
+      - "Solve relative velocity problems"
+
+  - video: 7
+    title: "Newton's First and Second Laws - Force and Motion"
+    topic: "Newton's Laws of Motion"
+    duration_minutes: 18
+    learning_objectives:
+      - "Understand inertia and the concept of force"
+      - "Master F = ma in both magnitude and vector form"
+      - "Distinguish mass, weight, and apparent weight"
+
+  - video: 8
+    title: "Newton's Third Law - Action and Reaction"
+    topic: "Newton's Laws of Motion"
+    duration_minutes: 14
+    learning_objectives:
+      - "Understand action-reaction pairs"
+      - "Recognize that forces come in pairs acting on different objects"
+      - "Apply Newton's 3rd law to solve problems"
+
+  - video: 9
+    title: "Free Body Diagrams - Your Secret Weapon"
+    topic: "Problem Solving"
+    duration_minutes: 16
+    learning_objectives:
+      - "Draw accurate free body diagrams for any scenario"
+      - "Identify all forces: gravity, normal, tension, friction, applied"
+      - "Use diagrams to set up equations of motion"
+
+  - video: 10
+    title: "Friction - Stiction and Sliding"
+    topic: "Forces"
+    duration_minutes: 20
+    learning_objectives:
+      - "Understand static and kinetic friction"
+      - "Use f = μN to solve friction problems"
+      - "Recognize when friction is helpful vs limiting"
+
+  - video: 11
+    title: "Ramps, Pulleys, and Inclined Planes"
+    topic: "Applications"
+    duration_minutes: 22
+    learning_objectives:
+      - "Solve equilibrium and acceleration problems on ramps"
+      - "Analyze Atwood's machine (two masses over a pulley)"
+      - "Handle multiple connected objects"
+
+  - video: 12
+    title: "Work Done by a Force"
+    topic: "Energy and Work"
+    duration_minutes: 18
+    learning_objectives:
+      - "Define work as W = F·d·cos(θ)"
+      - "Calculate work done by various forces"
+      - "Understand positive, negative, and zero work"
+
+  - video: 13
+    title: "Kinetic and Potential Energy"
+    topic: "Energy and Work"
+    duration_minutes: 20
+    learning_objectives:
+      - "Derive and understand kinetic energy KE = ½mv²"
+      - "Master gravitational potential energy PE = mgh"
+      - "Recognize when to use each form"
+
+  - video: 14
+    title: "Conservation of Mechanical Energy"
+    topic: "Energy and Work"
+    duration_minutes: 18
+    learning_objectives:
+      - "Apply energy conservation to solve problems"
+      - "Handle springs: potential energy PE = ½kx²"
+      - "Connect work-energy theorem to conservation"
+
+  - video: 15
+    title: "Momentum and Impulse"
+    topic: "Momentum"
+    duration_minutes: 20
+    learning_objectives:
+      - "Define linear momentum p = mv"
+      - "Understand impulse as change in momentum: J = Δp"
+      - "Apply J = FΔt for impact problems"
+
+  - video: 16
+    title: "Conservation of Momentum and Collisions"
+    topic: "Momentum"
+    duration_minutes: 22
+    learning_objectives:
+      - "Use momentum conservation for isolated systems"
+      - "Distinguish elastic, inelastic, and perfectly inelastic collisions"
+      - "Solve 1D collision problems"
+
+  - video: 17
+    title: "Rotational Kinematics - Angular Motion"
+    topic: "Rotation"
+    duration_minutes: 18
+    learning_objectives:
+      - "Define angular displacement, velocity, and acceleration"
+      - "Adapt linear kinematic equations to rotation"
+      - "Connect angular and linear quantities (v = ωr)"
+
+  - video: 18
+    title: "Torque and Moment of Inertia"
+    topic: "Rotation"
+    duration_minutes: 20
+    learning_objectives:
+      - "Understand torque as τ = r × F"
+      - "Calculate moment of inertia for point masses and extended bodies"
+      - "Apply Newton's 2nd law for rotation: τ = Iα"
+
+  - video: 19
+    title: "Angular Momentum and Its Conservation"
+    topic: "Rotation"
+    duration_minutes: 18
+    learning_objectives:
+      - "Define angular momentum L = Iω"
+      - "Apply conservation of angular momentum to spinning systems"
+      - "Connect to precession and gyroscopes"
+
+  - video: 20
+    title: "Newton's Law of Universal Gravitation"
+    topic: "Gravitation"
+    duration_minutes: 20
+    learning_objectives:
+      - "Understand inverse-square law of gravity"
+      - "Calculate gravitational force between objects"
+      - "Connect to orbital motion: v = √(GM/r)"
+
+promotional_tags:
+  - "physics"
+  - "mechanics"
+  - "newton's laws"
+  - "motion"
+  - "energy"
+  - "momentum"
+  - "gravity"
+  - "ap physics"
+  - "university physics"
+  - "learn physics"
+  - "tutorial"

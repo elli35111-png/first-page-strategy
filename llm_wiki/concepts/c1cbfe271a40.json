@@ -1,0 +1,24 @@
+{
+  "id": "c1cbfe271a40",
+  "name": "Handler",
+  "category": "general",
+  "summary": "\"\"\"\nGoogle OAuth 2.0 Handler for FixMyNameOnline\nHandles authentication for Google APIs (Blogger, etc.)\nCopyright (c) 2026 MadisonJade Pty Ltd. All Rights Reserved.\n\"\"\"",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "self",
+    "return",
+    "response",
+    "data",
+    "success",
+    "import",
+    "code",
+    "tokens",
+    "handler",
+    "false"
+  ],
+  "created_at": "2026-04-08T22:22:40.799430",
+  "updated_at": "2026-04-08T22:22:40.799431"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "78805a221a98",
+  "name": "Image",
+  "category": "general",
+  "summary": "\"\"\"\nThumbnail Templates for Educational YouTube Videos\nCreates 1280x720 YouTube thumbnails with various styles using PIL\n\"\"\"\n\nfrom PIL import Image, ImageDraw, ImageFont, ImageFilter\nimport math\nimport os\nfrom typing import Tuple, Optional, List\nimport textwrap\n\n\nclass ThumbnailTemplates:\n    \"\"\"Collection of thumbnail templates for educational content.\"\"\"\n    \n    THUMBNAIL_SIZE = (1280, 720)\n    \n    # Color palettes for different subjects\n    PALETTES = {\n        'math': {\n            'primary': '#4A90D9',\n            'secondary': '#2C5F8A',\n            'accent': '#F5A623',\n            'text': '#FFFFFF',\n            'background': '#1A2B4A'\n        },\n        'physics': {\n            'primary': '#7B68EE',\n            'secondary': '#483D8B',\n            'accent': '#00CED1',\n            'text': '#FFFFFF',\n            'background': '#1C1C3C'\n        },\n        'engineering': {\n            'primary': '#2E8B57',\n            'secondary': '#1B4D3E',\n            'accent': '#FFD700',\n            'text': '#FFFFFF',\n            'background': '#0D2818'\n        },\n        'chemistry': {\n            'primary': '#FF6B6B',\n            'secondary': '#8B0000',\n            'accent': '#32CD32',\n            'text': '#FFFFFF',\n            'background': '#2D1B1B'\n        },\n        'biology': {\n            'primary': '#20B2AA',\n            'secondary': '#006666',\n            'accent': '#98FB98',\n            'text': '#FFFFFF',\n            'background': '#0D3333'\n        },\n        'general': {\n            'primary': '#FF5722',\n            'secondary': '#BF360C',\n            'accent': '#FFC107',\n            'text': '#FFFFFF',\n            'background': '#2D2D2D'\n        },\n        'history': {\n            'primary': '#8B4513',\n            'secondary': '#654321',\n            'accent': '#DAA520',\n            'text': '#FFFFFF',\n            'background': '#1A1209'\n        },\n        'cs': {\n            'primary': '#00FF00',\n            'secondary': '#006400',\n            'accent': '#00FFFF',\n            'text': '#FFFFFF',\n            'background': '#0A0A0A'\n        }\n    }\n    \n    def __init__(self, output_dir: str = \"./thumbnails\"):\n        self.output_dir = output_dir\n        os.makedirs(output_dir, exist_ok=True)\n    \n    def _hex_to_rgb(self, hex_color: str) -> Tuple[int, int, int]:\n        \"\"\"Convert hex color to RGB tuple.\"\"\"\n        hex_color = hex_color.lstrip('#')\n        return tuple(int(hex_color[i:i+2], 16) for i in (0, 2, 4))\n    \n    def _load_font(self, size: int) -> ImageFont.FreeTypeFont:\n        \"\"\"Load a font, using default if custom font not available.\"\"\"\n        try:\n            return ImageFont.truetype(\"/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf\", size)\n        except:\n            return ImageFont.load_default()\n    \n    def create_gradient_background(self, width: int, height: int, \n                                   color1: str, color2: str, \n                                   direction: str = 'vertical') -> Image.Image:\n        \"\"\"Create a gradient background.\"\"\"\n        img = Image.new('RGB', (width, height))\n        r1, g1, b1 = self._hex_to_rgb(color1)\n        r2, g2, b2 = self._hex_to_rgb(color2)\n        \n        for y in range(height):\n            if direction == 'vertical':\n                ratio = y / height\n            else:\n                ratio = 0.5\n            \n            r = int(r1 + (r2 - r1) * ratio)\n            g = int(g1 + (g2 - g1) * ratio)\n            b = int(b1 + (b2 - b1) * ratio)\n            \n            for x in range(width):\n                img.putpixel((x, y), (r, g, b))\n        \n        return img\n    \n    # ========== TEMPLATE 1: Math Equation Style",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "colors",
+    "draw",
+    "self",
+    "fill",
+    "text",
+    "accent",
+    "title",
+    "font",
+    "topic",
+    "background"
+  ],
+  "created_at": "2026-04-08T22:22:40.799454",
+  "updated_at": "2026-04-08T22:22:40.799454"
+}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}LLM Wiki - Browse{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>📖 Recent Articles</h2>
+    <div id="articles-list">Loading...</div>
+</div>
+
+<div class="card">
+    🏷️ Tags
+    <div id="tags-list">Loading...</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadArticles() {
+    const res = await fetch('/api/articles?limit=20');
+    const data = await res.json();
+    let html = '';
+    for (const a of data.articles) {
+        html += '<div class="result-item"><a href="/article/' + a.id + '">' + a.title + '</a> <small>' + a.created_at + '</small></div>';
+    }
+    document.getElementById('articles-list').innerHTML = html;
+}
+
+async function loadTags() {
+    const res = await fetch('/api/tags');
+    const data = await res.json();
+    let html = '';
+    for (const t of data.tags) {
+        html += '<span class="concept-tag" onclick="searchTag(\'' + t + '\')">' + t + '</span>';
+    }
+    document.getElementById('tags-list').innerHTML = html;
+}
+
+function searchTag(tag) {
+    window.location.href = '/tag/' + encodeURIComponent(tag);
+}
+
+loadArticles();
+loadTags();
+</script>
+{% endblock %}

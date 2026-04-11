@@ -1,0 +1,24 @@
+{
+  "id": "55e9b3d937e3",
+  "name": "Intro Animation",
+  "category": "general",
+  "summary": "#!/usr/bin/env python3\n\"\"\"\nIntro Animation for First Page Strategy\nManim script for animated logo reveal.\nRun with: manim -pql intro_animation.py IntroAnimation\n\"\"\"",
+  "related_concepts": [],
+  "source_documents": [
+    "075b4ff04276"
+  ],
+  "tags": [
+    "self",
+    "play",
+    "manim",
+    "text",
+    "logo",
+    "reveal",
+    "tagline",
+    "intro",
+    "introanimation",
+    "font"
+  ],
+  "created_at": "2026-04-08T22:22:40.799655",
+  "updated_at": "2026-04-08T22:22:40.799656"
+}

@@ -1,0 +1,1962 @@
+{
+  "summary": {
+    "generated_at": "2026-04-11T11:08:17.002263",
+    "total_topics_analyzed": 76,
+    "categories_covered": 9,
+    "top_category": "Mathematics",
+    "highest_cpm_topic": "Limits: Complete Guide",
+    "highest_views_topic": "Limits: Complete Guide"
+  },
+  "top_immediate": [
+    {
+      "title": "Limits: Complete Guide",
+      "source": "competitor",
+      "keyword": "Brian Dean",
+      "category": "SEO & Marketing",
+      "view_potential": 747938,
+      "competition": 0.6,
+      "cpm_estimate": 7.0,
+      "competitor_channel": "Brian Dean",
+      "competitor_views": 1917792,
+      "engagement_rate": 7.865,
+      "why": "Got 1,917,792 views on Brian Dean (7.865% engagement)",
+      "keywords": [
+        "guide",
+        "complete",
+        "limits"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_44272",
+      "final_score": 13.53,
+      "priority_rank": 1,
+      "created_at": "2026-04-11T11:08:16.997649"
+    },
+    {
+      "title": "Keyword Research: Complete Guide",
+      "source": "competitor",
+      "keyword": "Ahrefs",
+      "category": "SEO & Marketing",
+      "view_potential": 713679,
+      "competition": 0.6,
+      "cpm_estimate": 7.0,
+      "competitor_channel": "Ahrefs",
+      "competitor_views": 1829948,
+      "engagement_rate": 5.302,
+      "why": "Got 1,829,948 views on Ahrefs (5.302% engagement)",
+      "keywords": [
+        "keyword",
+        "guide",
+        "complete",
+        "research"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_36831",
+      "final_score": 13.48,
+      "priority_rank": 2,
+      "created_at": "2026-04-11T11:08:16.997652"
+    },
+    {
+      "title": "The Secret to F=ma",
+      "source": "competitor",
+      "keyword": "Ahrefs",
+      "category": "SEO & Marketing",
+      "view_potential": 520431,
+      "competition": 0.6,
+      "cpm_estimate": 7.0,
+      "competitor_channel": "Ahrefs",
+      "competitor_views": 1334443,
+      "engagement_rate": 7.615,
+      "why": "Got 1,334,443 views on Ahrefs (7.615% engagement)",
+      "keywords": [
+        "secret"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_89194",
+      "final_score": 13.16,
+      "priority_rank": 3,
+      "created_at": "2026-04-11T11:08:16.997653"
+    },
+    {
+      "title": "Thermodynamics: Complete Guide",
+      "source": "competitor",
+      "keyword": "Ahrefs",
+      "category": "SEO & Marketing",
+      "view_potential": 506182,
+      "competition": 0.6,
+      "cpm_estimate": 7.0,
+      "competitor_channel": "Ahrefs",
+      "competitor_views": 1297904,
+      "engagement_rate": 7.514,
+      "why": "Got 1,297,904 views on Ahrefs (7.514% engagement)",
+      "keywords": [
+        "guide",
+        "thermodynamics",
+        "complete"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_26716",
+      "final_score": 13.13,
+      "priority_rank": 4,
+      "created_at": "2026-04-11T11:08:16.997653"
+    },
+    {
+      "title": "How To Rank On Google \u2014 Complete Guide",
+      "source": "forecast",
+      "keyword": "how to rank on Google",
+      "category": "General",
+      "view_potential": 98000,
+      "competition": 0.4,
+      "cpm_estimate": 5.0,
+      "velocity": 0.9,
+      "confidence": "high",
+      "forecast_days": 14,
+      "why": "Forcasted to trend in next 14 days (confidence: high)",
+      "keywords": [
+        "rank",
+        "google"
+      ],
+      "final_score": 11.49,
+      "priority_rank": 5,
+      "created_at": "2026-04-11T11:08:16.997654"
+    },
+    {
+      "title": "Backlinks Strategy Explained in 60 Seconds",
+      "source": "forecast",
+      "keyword": "backlinks strategy",
+      "category": "General",
+      "view_potential": 72000,
+      "competition": 0.4,
+      "cpm_estimate": 5.0,
+      "velocity": 0.17,
+      "confidence": "high",
+      "forecast_days": 14,
+      "why": "Forcasted to trend in next 14 days (confidence: high)",
+      "keywords": [
+        "strategy",
+        "backlinks"
+      ],
+      "final_score": 11.18,
+      "priority_rank": 6,
+      "created_at": "2026-04-11T11:08:16.997655"
+    },
+    {
+      "title": "Seo Changes 2026",
+      "source": "forecast",
+      "keyword": "SEO changes 2026",
+      "category": "General",
+      "view_potential": 71000,
+      "competition": 0.4,
+      "cpm_estimate": 5.0,
+      "velocity": 0.5,
+      "confidence": "high",
+      "forecast_days": 14,
+      "why": "Forcasted to trend in next 14 days (confidence: high)",
+      "keywords": [
+        "changes"
+      ],
+      "final_score": 11.17,
+      "priority_rank": 7,
+      "created_at": "2026-04-11T11:08:16.997655"
+    },
+    {
+      "title": "Seo Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "SEO",
+      "category": "SEO & Marketing",
+      "view_potential": 192000,
+      "competition": 1.11,
+      "cpm_estimate": 7.0,
+      "trend_direction": "rising",
+      "trend_pct": -4,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [],
+      "final_score": 10.56,
+      "priority_rank": 8,
+      "created_at": "2026-04-11T11:08:16.997656"
+    },
+    {
+      "title": "Python Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "python",
+      "category": "Computer Science",
+      "view_potential": 158080,
+      "competition": 0.81,
+      "cpm_estimate": 5.25,
+      "trend_direction": "rising",
+      "trend_pct": 4,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "python"
+      ],
+      "final_score": 10.36,
+      "priority_rank": 9,
+      "created_at": "2026-04-11T11:08:16.997657"
+    },
+    {
+      "title": "Algorithms Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "algorithms",
+      "category": "Computer Science",
+      "view_potential": 158080,
+      "competition": 0.81,
+      "cpm_estimate": 5.25,
+      "trend_direction": "rising",
+      "trend_pct": 4,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "algorithms"
+      ],
+      "final_score": 10.36,
+      "priority_rank": 10,
+      "created_at": "2026-04-11T11:08:16.997657"
+    }
+  ],
+  "top_cpm": [
+    {
+      "title": "Limits: Complete Guide",
+      "source": "competitor",
+      "keyword": "Brian Dean",
+      "category": "SEO & Marketing",
+      "view_potential": 747938,
+      "competition": 0.6,
+      "cpm_estimate": 7.0,
+      "competitor_channel": "Brian Dean",
+      "competitor_views": 1917792,
+      "engagement_rate": 7.865,
+      "why": "Got 1,917,792 views on Brian Dean (7.865% engagement)",
+      "keywords": [
+        "guide",
+        "complete",
+        "limits"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_44272",
+      "final_score": 13.53,
+      "priority_rank": 1,
+      "created_at": "2026-04-11T11:08:16.997649"
+    },
+    {
+      "title": "Keyword Research: Complete Guide",
+      "source": "competitor",
+      "keyword": "Ahrefs",
+      "category": "SEO & Marketing",
+      "view_potential": 713679,
+      "competition": 0.6,
+      "cpm_estimate": 7.0,
+      "competitor_channel": "Ahrefs",
+      "competitor_views": 1829948,
+      "engagement_rate": 5.302,
+      "why": "Got 1,829,948 views on Ahrefs (5.302% engagement)",
+      "keywords": [
+        "keyword",
+        "guide",
+        "complete",
+        "research"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_36831",
+      "final_score": 13.48,
+      "priority_rank": 2,
+      "created_at": "2026-04-11T11:08:16.997652"
+    },
+    {
+      "title": "The Secret to F=ma",
+      "source": "competitor",
+      "keyword": "Ahrefs",
+      "category": "SEO & Marketing",
+      "view_potential": 520431,
+      "competition": 0.6,
+      "cpm_estimate": 7.0,
+      "competitor_channel": "Ahrefs",
+      "competitor_views": 1334443,
+      "engagement_rate": 7.615,
+      "why": "Got 1,334,443 views on Ahrefs (7.615% engagement)",
+      "keywords": [
+        "secret"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_89194",
+      "final_score": 13.16,
+      "priority_rank": 3,
+      "created_at": "2026-04-11T11:08:16.997653"
+    },
+    {
+      "title": "Thermodynamics: Complete Guide",
+      "source": "competitor",
+      "keyword": "Ahrefs",
+      "category": "SEO & Marketing",
+      "view_potential": 506182,
+      "competition": 0.6,
+      "cpm_estimate": 7.0,
+      "competitor_channel": "Ahrefs",
+      "competitor_views": 1297904,
+      "engagement_rate": 7.514,
+      "why": "Got 1,297,904 views on Ahrefs (7.514% engagement)",
+      "keywords": [
+        "guide",
+        "thermodynamics",
+        "complete"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_26716",
+      "final_score": 13.13,
+      "priority_rank": 4,
+      "created_at": "2026-04-11T11:08:16.997653"
+    },
+    {
+      "title": "Seo Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "SEO",
+      "category": "SEO & Marketing",
+      "view_potential": 192000,
+      "competition": 1.11,
+      "cpm_estimate": 7.0,
+      "trend_direction": "rising",
+      "trend_pct": -4,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [],
+      "final_score": 10.56,
+      "priority_rank": 8,
+      "created_at": "2026-04-11T11:08:16.997656"
+    }
+  ],
+  "quick_wins": [],
+  "trending_now": [
+    {
+      "title": "Seo Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "SEO",
+      "category": "SEO & Marketing",
+      "view_potential": 192000,
+      "competition": 1.11,
+      "cpm_estimate": 7.0,
+      "trend_direction": "rising",
+      "trend_pct": -4,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [],
+      "final_score": 10.56,
+      "priority_rank": 8,
+      "created_at": "2026-04-11T11:08:16.997656"
+    },
+    {
+      "title": "Python Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "python",
+      "category": "Computer Science",
+      "view_potential": 158080,
+      "competition": 0.81,
+      "cpm_estimate": 5.25,
+      "trend_direction": "rising",
+      "trend_pct": 4,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "python"
+      ],
+      "final_score": 10.36,
+      "priority_rank": 9,
+      "created_at": "2026-04-11T11:08:16.997657"
+    },
+    {
+      "title": "Algorithms Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "algorithms",
+      "category": "Computer Science",
+      "view_potential": 158080,
+      "competition": 0.81,
+      "cpm_estimate": 5.25,
+      "trend_direction": "rising",
+      "trend_pct": 4,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "algorithms"
+      ],
+      "final_score": 10.36,
+      "priority_rank": 10,
+      "created_at": "2026-04-11T11:08:16.997657"
+    },
+    {
+      "title": "Structural Analysis Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "structural analysis",
+      "category": "Engineering",
+      "view_potential": 167480,
+      "competition": 0.83,
+      "cpm_estimate": 4.5,
+      "trend_direction": "rising",
+      "trend_pct": 6,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "analysis",
+        "structural"
+      ],
+      "final_score": 8.73,
+      "priority_rank": 11,
+      "created_at": "2026-04-11T11:08:16.997658"
+    },
+    {
+      "title": "Data Structures Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "data structures",
+      "category": "Computer Science",
+      "view_potential": 218000,
+      "competition": 1.04,
+      "cpm_estimate": 5.25,
+      "trend_direction": "rising",
+      "trend_pct": 9,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "data",
+        "structures"
+      ],
+      "final_score": 8.49,
+      "priority_rank": 12,
+      "created_at": "2026-04-11T11:08:16.997658"
+    }
+  ],
+  "by_category": {
+    "SEO & Marketing": {
+      "count": 11,
+      "avg_views": 250466,
+      "avg_cpm": 6.1,
+      "top_topic": "Limits: Complete Guide"
+    },
+    "General": {
+      "count": 3,
+      "avg_views": 80333,
+      "avg_cpm": 5.0,
+      "top_topic": "How To Rank On Google \u2014 Complete Guide"
+    },
+    "Computer Science": {
+      "count": 6,
+      "avg_views": 145856,
+      "avg_cpm": 5.25,
+      "top_topic": "Python Explained in 60 Seconds"
+    },
+    "Engineering": {
+      "count": 3,
+      "avg_views": 152160,
+      "avg_cpm": 4.5,
+      "top_topic": "Structural Analysis Explained in 60 Seconds"
+    },
+    "Mathematics": {
+      "count": 19,
+      "avg_views": 375243,
+      "avg_cpm": 4.19,
+      "top_topic": "3 Tips for Chain Rule"
+    },
+    "Physics": {
+      "count": 7,
+      "avg_views": 93080,
+      "avg_cpm": 4.0,
+      "top_topic": "Newton'S Laws Explained in 60 Seconds"
+    },
+    "Finance & Business": {
+      "count": 14,
+      "avg_views": 9152,
+      "avg_cpm": 5.08,
+      "top_topic": "Marketing Masterclass Explained in 60 Seconds"
+    },
+    "Chemistry": {
+      "count": 5,
+      "avg_views": 507291,
+      "avg_cpm": 3.0,
+      "top_topic": "The Best SEO Strategy"
+    },
+    "AI & Technology": {
+      "count": 8,
+      "avg_views": 13005,
+      "avg_cpm": 4.22,
+      "top_topic": "Ai Guide"
+    }
+  },
+  "all_topics": [
+    {
+      "title": "Limits: Complete Guide",
+      "source": "competitor",
+      "keyword": "Brian Dean",
+      "category": "SEO & Marketing",
+      "view_potential": 747938,
+      "competition": 0.6,
+      "cpm_estimate": 7.0,
+      "competitor_channel": "Brian Dean",
+      "competitor_views": 1917792,
+      "engagement_rate": 7.865,
+      "why": "Got 1,917,792 views on Brian Dean (7.865% engagement)",
+      "keywords": [
+        "guide",
+        "complete",
+        "limits"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_44272",
+      "final_score": 13.53,
+      "priority_rank": 1,
+      "created_at": "2026-04-11T11:08:16.997649"
+    },
+    {
+      "title": "Keyword Research: Complete Guide",
+      "source": "competitor",
+      "keyword": "Ahrefs",
+      "category": "SEO & Marketing",
+      "view_potential": 713679,
+      "competition": 0.6,
+      "cpm_estimate": 7.0,
+      "competitor_channel": "Ahrefs",
+      "competitor_views": 1829948,
+      "engagement_rate": 5.302,
+      "why": "Got 1,829,948 views on Ahrefs (5.302% engagement)",
+      "keywords": [
+        "keyword",
+        "guide",
+        "complete",
+        "research"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_36831",
+      "final_score": 13.48,
+      "priority_rank": 2,
+      "created_at": "2026-04-11T11:08:16.997652"
+    },
+    {
+      "title": "The Secret to F=ma",
+      "source": "competitor",
+      "keyword": "Ahrefs",
+      "category": "SEO & Marketing",
+      "view_potential": 520431,
+      "competition": 0.6,
+      "cpm_estimate": 7.0,
+      "competitor_channel": "Ahrefs",
+      "competitor_views": 1334443,
+      "engagement_rate": 7.615,
+      "why": "Got 1,334,443 views on Ahrefs (7.615% engagement)",
+      "keywords": [
+        "secret"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_89194",
+      "final_score": 13.16,
+      "priority_rank": 3,
+      "created_at": "2026-04-11T11:08:16.997653"
+    },
+    {
+      "title": "Thermodynamics: Complete Guide",
+      "source": "competitor",
+      "keyword": "Ahrefs",
+      "category": "SEO & Marketing",
+      "view_potential": 506182,
+      "competition": 0.6,
+      "cpm_estimate": 7.0,
+      "competitor_channel": "Ahrefs",
+      "competitor_views": 1297904,
+      "engagement_rate": 7.514,
+      "why": "Got 1,297,904 views on Ahrefs (7.514% engagement)",
+      "keywords": [
+        "guide",
+        "thermodynamics",
+        "complete"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_26716",
+      "final_score": 13.13,
+      "priority_rank": 4,
+      "created_at": "2026-04-11T11:08:16.997653"
+    },
+    {
+      "title": "How To Rank On Google \u2014 Complete Guide",
+      "source": "forecast",
+      "keyword": "how to rank on Google",
+      "category": "General",
+      "view_potential": 98000,
+      "competition": 0.4,
+      "cpm_estimate": 5.0,
+      "velocity": 0.9,
+      "confidence": "high",
+      "forecast_days": 14,
+      "why": "Forcasted to trend in next 14 days (confidence: high)",
+      "keywords": [
+        "rank",
+        "google"
+      ],
+      "final_score": 11.49,
+      "priority_rank": 5,
+      "created_at": "2026-04-11T11:08:16.997654"
+    },
+    {
+      "title": "Backlinks Strategy Explained in 60 Seconds",
+      "source": "forecast",
+      "keyword": "backlinks strategy",
+      "category": "General",
+      "view_potential": 72000,
+      "competition": 0.4,
+      "cpm_estimate": 5.0,
+      "velocity": 0.17,
+      "confidence": "high",
+      "forecast_days": 14,
+      "why": "Forcasted to trend in next 14 days (confidence: high)",
+      "keywords": [
+        "strategy",
+        "backlinks"
+      ],
+      "final_score": 11.18,
+      "priority_rank": 6,
+      "created_at": "2026-04-11T11:08:16.997655"
+    },
+    {
+      "title": "Seo Changes 2026",
+      "source": "forecast",
+      "keyword": "SEO changes 2026",
+      "category": "General",
+      "view_potential": 71000,
+      "competition": 0.4,
+      "cpm_estimate": 5.0,
+      "velocity": 0.5,
+      "confidence": "high",
+      "forecast_days": 14,
+      "why": "Forcasted to trend in next 14 days (confidence: high)",
+      "keywords": [
+        "changes"
+      ],
+      "final_score": 11.17,
+      "priority_rank": 7,
+      "created_at": "2026-04-11T11:08:16.997655"
+    },
+    {
+      "title": "Seo Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "SEO",
+      "category": "SEO & Marketing",
+      "view_potential": 192000,
+      "competition": 1.11,
+      "cpm_estimate": 7.0,
+      "trend_direction": "rising",
+      "trend_pct": -4,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [],
+      "final_score": 10.56,
+      "priority_rank": 8,
+      "created_at": "2026-04-11T11:08:16.997656"
+    },
+    {
+      "title": "Python Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "python",
+      "category": "Computer Science",
+      "view_potential": 158080,
+      "competition": 0.81,
+      "cpm_estimate": 5.25,
+      "trend_direction": "rising",
+      "trend_pct": 4,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "python"
+      ],
+      "final_score": 10.36,
+      "priority_rank": 9,
+      "created_at": "2026-04-11T11:08:16.997657"
+    },
+    {
+      "title": "Algorithms Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "algorithms",
+      "category": "Computer Science",
+      "view_potential": 158080,
+      "competition": 0.81,
+      "cpm_estimate": 5.25,
+      "trend_direction": "rising",
+      "trend_pct": 4,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "algorithms"
+      ],
+      "final_score": 10.36,
+      "priority_rank": 10,
+      "created_at": "2026-04-11T11:08:16.997657"
+    },
+    {
+      "title": "Structural Analysis Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "structural analysis",
+      "category": "Engineering",
+      "view_potential": 167480,
+      "competition": 0.83,
+      "cpm_estimate": 4.5,
+      "trend_direction": "rising",
+      "trend_pct": 6,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "analysis",
+        "structural"
+      ],
+      "final_score": 8.73,
+      "priority_rank": 11,
+      "created_at": "2026-04-11T11:08:16.997658"
+    },
+    {
+      "title": "Data Structures Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "data structures",
+      "category": "Computer Science",
+      "view_potential": 218000,
+      "competition": 1.04,
+      "cpm_estimate": 5.25,
+      "trend_direction": "rising",
+      "trend_pct": 9,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "data",
+        "structures"
+      ],
+      "final_score": 8.49,
+      "priority_rank": 12,
+      "created_at": "2026-04-11T11:08:16.997658"
+    },
+    {
+      "title": "3 Tips for Chain Rule",
+      "source": "competitor",
+      "keyword": "Algebrahalla",
+      "category": "Mathematics",
+      "view_potential": 769234,
+      "competition": 0.6,
+      "cpm_estimate": 4.25,
+      "competitor_channel": "Algebrahalla",
+      "competitor_views": 1972398,
+      "engagement_rate": 7.246,
+      "why": "Got 1,972,398 views on Algebrahalla (7.246% engagement)",
+      "keywords": [
+        "rule",
+        "chain",
+        "tips"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_87338",
+      "final_score": 8.23,
+      "priority_rank": 13,
+      "created_at": "2026-04-11T11:08:16.997659"
+    },
+    {
+      "title": "Momentum Tutorial for Beginners",
+      "source": "competitor",
+      "keyword": "Eddie Woo",
+      "category": "Mathematics",
+      "view_potential": 714818,
+      "competition": 0.6,
+      "cpm_estimate": 4.25,
+      "competitor_channel": "Eddie Woo",
+      "competitor_views": 1832869,
+      "engagement_rate": 7.939,
+      "why": "Got 1,832,869 views on Eddie Woo (7.939% engagement)",
+      "keywords": [
+        "tutorial",
+        "beginners",
+        "momentum"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_56169",
+      "final_score": 8.18,
+      "priority_rank": 14,
+      "created_at": "2026-04-11T11:08:16.997660"
+    },
+    {
+      "title": "Newton'S Laws Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "newton's laws",
+      "category": "Physics",
+      "view_potential": 140000,
+      "competition": 0.77,
+      "cpm_estimate": 4.0,
+      "trend_direction": "rising",
+      "trend_pct": 0,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "laws",
+        "newton"
+      ],
+      "final_score": 8.17,
+      "priority_rank": 15,
+      "created_at": "2026-04-11T11:08:16.997660"
+    },
+    {
+      "title": "Chain Rule Explained Simply",
+      "source": "competitor",
+      "keyword": "Eddie Woo",
+      "category": "Mathematics",
+      "view_potential": 684972,
+      "competition": 0.6,
+      "cpm_estimate": 4.25,
+      "competitor_channel": "Eddie Woo",
+      "competitor_views": 1756340,
+      "engagement_rate": 6.772,
+      "why": "Got 1,756,340 views on Eddie Woo (6.772% engagement)",
+      "keywords": [
+        "simply",
+        "explained",
+        "chain",
+        "rule"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_78356",
+      "final_score": 8.16,
+      "priority_rank": 16,
+      "created_at": "2026-04-11T11:08:16.997661"
+    },
+    {
+      "title": "How to Master Python in 60 Seconds",
+      "source": "competitor",
+      "keyword": "Algebrahalla",
+      "category": "Mathematics",
+      "view_potential": 666588,
+      "competition": 0.6,
+      "cpm_estimate": 4.25,
+      "competitor_channel": "Algebrahalla",
+      "competitor_views": 1709203,
+      "engagement_rate": 6.133,
+      "why": "Got 1,709,203 views on Algebrahalla (6.133% engagement)",
+      "keywords": [
+        "master",
+        "seconds",
+        "python"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_38873",
+      "final_score": 8.14,
+      "priority_rank": 17,
+      "created_at": "2026-04-11T11:08:16.997662"
+    },
+    {
+      "title": "3 Tips for Thermodynamics",
+      "source": "competitor",
+      "keyword": "Algebrahalla",
+      "category": "Mathematics",
+      "view_potential": 662495,
+      "competition": 0.6,
+      "cpm_estimate": 4.25,
+      "competitor_channel": "Algebrahalla",
+      "competitor_views": 1698709,
+      "engagement_rate": 5.765,
+      "why": "Got 1,698,709 views on Algebrahalla (5.765% engagement)",
+      "keywords": [
+        "thermodynamics",
+        "tips"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_67162",
+      "final_score": 8.14,
+      "priority_rank": 18,
+      "created_at": "2026-04-11T11:08:16.997662"
+    },
+    {
+      "title": "Understanding Backlinks",
+      "source": "competitor",
+      "keyword": "Flammable Maths",
+      "category": "Mathematics",
+      "view_potential": 575413,
+      "competition": 0.6,
+      "cpm_estimate": 4.25,
+      "competitor_channel": "Flammable Maths",
+      "competitor_views": 1918045,
+      "engagement_rate": 3.756,
+      "why": "Got 1,918,045 views on Flammable Maths (3.756% engagement)",
+      "keywords": [
+        "understanding",
+        "backlinks"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_18376",
+      "final_score": 8.05,
+      "priority_rank": 19,
+      "created_at": "2026-04-11T11:08:16.997663"
+    },
+    {
+      "title": "Why Your Google Ranking Is Wrong",
+      "source": "competitor",
+      "keyword": "Eddie Woo",
+      "category": "Mathematics",
+      "view_potential": 572971,
+      "competition": 0.6,
+      "cpm_estimate": 4.25,
+      "competitor_channel": "Eddie Woo",
+      "competitor_views": 1469159,
+      "engagement_rate": 7.464,
+      "why": "Got 1,469,159 views on Eddie Woo (7.464% engagement)",
+      "keywords": [
+        "ranking",
+        "your",
+        "wrong",
+        "google"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_58086",
+      "final_score": 8.05,
+      "priority_rank": 20,
+      "created_at": "2026-04-11T11:08:16.997663"
+    },
+    {
+      "title": "Limits Tutorial for Beginners",
+      "source": "competitor",
+      "keyword": "3Blue1Brown",
+      "category": "Mathematics",
+      "view_potential": 542428,
+      "competition": 0.6,
+      "cpm_estimate": 4.25,
+      "competitor_channel": "3Blue1Brown",
+      "competitor_views": 1808094,
+      "engagement_rate": 3.251,
+      "why": "Got 1,808,094 views on 3Blue1Brown (3.251% engagement)",
+      "keywords": [
+        "limits",
+        "beginners",
+        "tutorial"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_12656",
+      "final_score": 8.02,
+      "priority_rank": 21,
+      "created_at": "2026-04-11T11:08:16.997664"
+    },
+    {
+      "title": "AI Tools Explained Simply",
+      "source": "competitor",
+      "keyword": "Flammable Maths",
+      "category": "Mathematics",
+      "view_potential": 495111,
+      "competition": 0.6,
+      "cpm_estimate": 4.25,
+      "competitor_channel": "Flammable Maths",
+      "competitor_views": 1269519,
+      "engagement_rate": 5.774,
+      "why": "Got 1,269,519 views on Flammable Maths (5.774% engagement)",
+      "keywords": [
+        "tools",
+        "explained",
+        "simply"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_91038",
+      "final_score": 7.96,
+      "priority_rank": 22,
+      "created_at": "2026-04-11T11:08:16.997665"
+    },
+    {
+      "title": "Python: Complete Guide",
+      "source": "competitor",
+      "keyword": "Flammable Maths",
+      "category": "Mathematics",
+      "view_potential": 432652,
+      "competition": 0.6,
+      "cpm_estimate": 4.25,
+      "competitor_channel": "Flammable Maths",
+      "competitor_views": 1442174,
+      "engagement_rate": 4.016,
+      "why": "Got 1,442,174 views on Flammable Maths (4.016% engagement)",
+      "keywords": [
+        "guide",
+        "complete",
+        "python"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_79046",
+      "final_score": 7.88,
+      "priority_rank": 23,
+      "created_at": "2026-04-11T11:08:16.997665"
+    },
+    {
+      "title": "Machine Learning Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "machine learning",
+      "category": "Computer Science",
+      "view_potential": 194000,
+      "competition": 1.12,
+      "cpm_estimate": 5.25,
+      "trend_direction": "rising",
+      "trend_pct": -3,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "learning",
+        "machine"
+      ],
+      "final_score": 7.86,
+      "priority_rank": 24,
+      "created_at": "2026-04-11T11:08:16.997666"
+    },
+    {
+      "title": "The Secret to Limits",
+      "source": "competitor",
+      "keyword": "Flammable Maths",
+      "category": "Mathematics",
+      "view_potential": 381999,
+      "competition": 0.6,
+      "cpm_estimate": 4.25,
+      "competitor_channel": "Flammable Maths",
+      "competitor_views": 1273331,
+      "engagement_rate": 3.999,
+      "why": "Got 1,273,331 views on Flammable Maths (3.999% engagement)",
+      "keywords": [
+        "limits",
+        "secret"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_28920",
+      "final_score": 7.8,
+      "priority_rank": 25,
+      "created_at": "2026-04-11T11:08:16.997667"
+    },
+    {
+      "title": "Seo Examples Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "SEO examples",
+      "category": "SEO & Marketing",
+      "view_potential": 5384,
+      "competition": 0.58,
+      "cpm_estimate": 5.78,
+      "opportunity_score": 30.48,
+      "search_volume": 35898,
+      "trend": "stable",
+      "why": "High opportunity (30.5) \u2014 35,898 searches/month",
+      "keywords": [
+        "examples"
+      ],
+      "final_score": 7.3,
+      "priority_rank": 26,
+      "created_at": "2026-04-11T11:08:16.997667"
+    },
+    {
+      "title": "Ai Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "AI",
+      "category": "Computer Science",
+      "view_potential": 55799,
+      "competition": 0.7,
+      "cpm_estimate": 5.25,
+      "trend_direction": "stable",
+      "trend_pct": -7,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [],
+      "final_score": 7.17,
+      "priority_rank": 27,
+      "created_at": "2026-04-11T11:08:16.997668"
+    },
+    {
+      "title": "Circuit Analysis Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "circuit analysis",
+      "category": "Engineering",
+      "view_potential": 182000,
+      "competition": 1.06,
+      "cpm_estimate": 4.5,
+      "trend_direction": "rising",
+      "trend_pct": -9,
+      "why": "Trending on google_trends \u2014 rising",
+      "keywords": [
+        "analysis",
+        "circuit"
+      ],
+      "final_score": 7.05,
+      "priority_rank": 28,
+      "created_at": "2026-04-11T11:08:16.997668"
+    },
+    {
+      "title": "Marketing Masterclass Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "marketing masterclass",
+      "category": "Finance & Business",
+      "view_potential": 5665,
+      "competition": 0.62,
+      "cpm_estimate": 5.29,
+      "opportunity_score": 27.85,
+      "search_volume": 37771,
+      "trend": "stable",
+      "why": "High opportunity (27.9) \u2014 37,771 searches/month",
+      "keywords": [
+        "marketing",
+        "masterclass"
+      ],
+      "final_score": 6.35,
+      "priority_rank": 29,
+      "created_at": "2026-04-11T11:08:16.997669"
+    },
+    {
+      "title": "Marketing Basics Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "marketing basics",
+      "category": "Finance & Business",
+      "view_potential": 5815,
+      "competition": 0.63,
+      "cpm_estimate": 5.28,
+      "opportunity_score": 28.15,
+      "search_volume": 38773,
+      "trend": "stable",
+      "why": "High opportunity (28.1) \u2014 38,773 searches/month",
+      "keywords": [
+        "marketing",
+        "basics"
+      ],
+      "final_score": 6.27,
+      "priority_rank": 30,
+      "created_at": "2026-04-11T11:08:16.997670"
+    },
+    {
+      "title": "Marketing Tutorial",
+      "source": "keyword",
+      "keyword": "marketing tutorial",
+      "category": "Finance & Business",
+      "view_potential": 5994,
+      "competition": 0.64,
+      "cpm_estimate": 5.26,
+      "opportunity_score": 28.5,
+      "search_volume": 39960,
+      "trend": "stable",
+      "why": "High opportunity (28.5) \u2014 39,960 searches/month",
+      "keywords": [
+        "marketing",
+        "tutorial"
+      ],
+      "final_score": 6.18,
+      "priority_rank": 31,
+      "created_at": "2026-04-11T11:08:16.997670"
+    },
+    {
+      "title": "Business Masterclass Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "business masterclass",
+      "category": "Finance & Business",
+      "view_potential": 6510,
+      "competition": 0.67,
+      "cpm_estimate": 5.2,
+      "opportunity_score": 29.4,
+      "search_volume": 43403,
+      "trend": "stable",
+      "why": "High opportunity (29.4) \u2014 43,403 searches/month",
+      "keywords": [
+        "masterclass",
+        "business"
+      ],
+      "final_score": 5.93,
+      "priority_rank": 32,
+      "created_at": "2026-04-11T11:08:16.997671"
+    },
+    {
+      "title": "Business Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "business",
+      "category": "Finance & Business",
+      "view_potential": 6485,
+      "competition": 0.67,
+      "cpm_estimate": 5.2,
+      "opportunity_score": 29.36,
+      "search_volume": 43239,
+      "trend": "stable",
+      "why": "High opportunity (29.4) \u2014 43,239 searches/month",
+      "keywords": [
+        "business"
+      ],
+      "final_score": 5.93,
+      "priority_rank": 33,
+      "created_at": "2026-04-11T11:08:16.997671"
+    },
+    {
+      "title": "Marketing For Beginners",
+      "source": "keyword",
+      "keyword": "marketing for beginners",
+      "category": "Finance & Business",
+      "view_potential": 6473,
+      "competition": 0.67,
+      "cpm_estimate": 5.2,
+      "opportunity_score": 29.34,
+      "search_volume": 43156,
+      "trend": "stable",
+      "why": "High opportunity (29.3) \u2014 43,156 searches/month",
+      "keywords": [
+        "marketing",
+        "beginners"
+      ],
+      "final_score": 5.93,
+      "priority_rank": 34,
+      "created_at": "2026-04-11T11:08:16.997672"
+    },
+    {
+      "title": "Integration Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "integration",
+      "category": "Mathematics",
+      "view_potential": 52780,
+      "competition": 0.69,
+      "cpm_estimate": 4.25,
+      "trend_direction": "stable",
+      "trend_pct": -9,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "integration"
+      ],
+      "final_score": 5.85,
+      "priority_rank": 35,
+      "created_at": "2026-04-11T11:08:16.997673"
+    },
+    {
+      "title": "Trigonometry Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "trigonometry",
+      "category": "Mathematics",
+      "view_potential": 52780,
+      "competition": 0.69,
+      "cpm_estimate": 4.25,
+      "trend_direction": "stable",
+      "trend_pct": -9,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "trigonometry"
+      ],
+      "final_score": 5.85,
+      "priority_rank": 36,
+      "created_at": "2026-04-11T11:08:16.997673"
+    },
+    {
+      "title": "Programming Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "programming",
+      "category": "Computer Science",
+      "view_potential": 91180,
+      "competition": 0.93,
+      "cpm_estimate": 5.25,
+      "trend_direction": "stable",
+      "trend_pct": -3,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "programming"
+      ],
+      "final_score": 5.82,
+      "priority_rank": 37,
+      "created_at": "2026-04-11T11:08:16.997674"
+    },
+    {
+      "title": "The Best SEO Strategy",
+      "source": "competitor",
+      "keyword": "Organic Chemistry Tutor",
+      "category": "Chemistry",
+      "view_potential": 633868,
+      "competition": 0.6,
+      "cpm_estimate": 3.0,
+      "competitor_channel": "Organic Chemistry Tutor",
+      "competitor_views": 1625305,
+      "engagement_rate": 5.78,
+      "why": "Got 1,625,305 views on Organic Chemistry Tutor (5.78% engagement)",
+      "keywords": [
+        "best",
+        "strategy"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_19391",
+      "final_score": 5.73,
+      "priority_rank": 38,
+      "created_at": "2026-04-11T11:08:16.997674"
+    },
+    {
+      "title": "Seo Tips Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "SEO tips",
+      "category": "SEO & Marketing",
+      "view_potential": 12853,
+      "competition": 0.79,
+      "cpm_estimate": 5.35,
+      "opportunity_score": 55.31,
+      "search_volume": 61211,
+      "trend": "rising",
+      "why": "High opportunity (55.3) \u2014 61,211 searches/month",
+      "keywords": [
+        "tips"
+      ],
+      "final_score": 5.69,
+      "priority_rank": 39,
+      "created_at": "2026-04-11T11:08:16.997675"
+    },
+    {
+      "title": "Business Tips Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "business tips",
+      "category": "Finance & Business",
+      "view_potential": 7047,
+      "competition": 0.7,
+      "cpm_estimate": 5.14,
+      "opportunity_score": 30.22,
+      "search_volume": 46984,
+      "trend": "stable",
+      "why": "High opportunity (30.2) \u2014 46,984 searches/month",
+      "keywords": [
+        "tips",
+        "business"
+      ],
+      "final_score": 5.69,
+      "priority_rank": 40,
+      "created_at": "2026-04-11T11:08:16.997676"
+    },
+    {
+      "title": "Backlinks 101",
+      "source": "competitor",
+      "keyword": "Organic Chemistry Tutor",
+      "category": "Chemistry",
+      "view_potential": 574865,
+      "competition": 0.6,
+      "cpm_estimate": 3.0,
+      "competitor_channel": "Organic Chemistry Tutor",
+      "competitor_views": 1474014,
+      "engagement_rate": 7.085,
+      "why": "Got 1,474,014 views on Organic Chemistry Tutor (7.085% engagement)",
+      "keywords": [
+        "backlinks"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_15849",
+      "final_score": 5.68,
+      "priority_rank": 41,
+      "created_at": "2026-04-11T11:08:16.997676"
+    },
+    {
+      "title": "Seo Masterclass Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "SEO masterclass",
+      "category": "SEO & Marketing",
+      "view_potential": 13035,
+      "competition": 0.79,
+      "cpm_estimate": 5.33,
+      "opportunity_score": 55.5,
+      "search_volume": 62078,
+      "trend": "rising",
+      "why": "High opportunity (55.5) \u2014 62,078 searches/month",
+      "keywords": [
+        "masterclass"
+      ],
+      "final_score": 5.67,
+      "priority_rank": 42,
+      "created_at": "2026-04-11T11:08:16.997677"
+    },
+    {
+      "title": "Marketing Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "marketing",
+      "category": "Finance & Business",
+      "view_potential": 10546,
+      "competition": 0.73,
+      "cpm_estimate": 5.08,
+      "opportunity_score": 46.29,
+      "search_volume": 50222,
+      "trend": "rising",
+      "why": "High opportunity (46.3) \u2014 50,222 searches/month",
+      "keywords": [
+        "marketing"
+      ],
+      "final_score": 5.67,
+      "priority_rank": 43,
+      "created_at": "2026-04-11T11:08:16.997677"
+    },
+    {
+      "title": "3 Tips for Google Ranking",
+      "source": "competitor",
+      "keyword": "Organic Chemistry Tutor",
+      "category": "Chemistry",
+      "view_potential": 461353,
+      "competition": 0.6,
+      "cpm_estimate": 3.0,
+      "competitor_channel": "Organic Chemistry Tutor",
+      "competitor_views": 1537845,
+      "engagement_rate": 4.679,
+      "why": "Got 1,537,845 views on Organic Chemistry Tutor (4.679% engagement)",
+      "keywords": [
+        "ranking",
+        "google",
+        "tips"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_44100",
+      "final_score": 5.59,
+      "priority_rank": 44,
+      "created_at": "2026-04-11T11:08:16.997678"
+    },
+    {
+      "title": "The Secret to Chain Rule",
+      "source": "competitor",
+      "keyword": "Organic Chemistry Tutor",
+      "category": "Chemistry",
+      "view_potential": 435363,
+      "competition": 0.6,
+      "cpm_estimate": 3.0,
+      "competitor_channel": "Organic Chemistry Tutor",
+      "competitor_views": 1451212,
+      "engagement_rate": 3.788,
+      "why": "Got 1,451,212 views on Organic Chemistry Tutor (3.788% engagement)",
+      "keywords": [
+        "secret",
+        "chain",
+        "rule"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_96126",
+      "final_score": 5.56,
+      "priority_rank": 45,
+      "created_at": "2026-04-11T11:08:16.997679"
+    },
+    {
+      "title": "Why Your Python Is Wrong",
+      "source": "competitor",
+      "keyword": "Organic Chemistry Tutor",
+      "category": "Chemistry",
+      "view_potential": 431007,
+      "competition": 0.6,
+      "cpm_estimate": 3.0,
+      "competitor_channel": "Organic Chemistry Tutor",
+      "competitor_views": 1436691,
+      "engagement_rate": 4.481,
+      "why": "Got 1,436,691 views on Organic Chemistry Tutor (4.481% engagement)",
+      "keywords": [
+        "your",
+        "wrong",
+        "python"
+      ],
+      "video_url": "https://youtube.com/watch?v=dummy_50126",
+      "final_score": 5.56,
+      "priority_rank": 46,
+      "created_at": "2026-04-11T11:08:16.997679"
+    },
+    {
+      "title": "Marketing Advanced Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "marketing advanced",
+      "category": "Finance & Business",
+      "view_potential": 7395,
+      "competition": 0.72,
+      "cpm_estimate": 5.1,
+      "opportunity_score": 30.69,
+      "search_volume": 49303,
+      "trend": "stable",
+      "why": "High opportunity (30.7) \u2014 49,303 searches/month",
+      "keywords": [
+        "advanced",
+        "marketing"
+      ],
+      "final_score": 5.54,
+      "priority_rank": 47,
+      "created_at": "2026-04-11T11:08:16.997680"
+    },
+    {
+      "title": "Mechanics Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "mechanics",
+      "category": "Physics",
+      "view_potential": 52780,
+      "competition": 0.69,
+      "cpm_estimate": 4.0,
+      "trend_direction": "stable",
+      "trend_pct": -9,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "mechanics"
+      ],
+      "final_score": 5.51,
+      "priority_rank": 48,
+      "created_at": "2026-04-11T11:08:16.997680"
+    },
+    {
+      "title": "Seo Basics Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "SEO basics",
+      "category": "SEO & Marketing",
+      "view_potential": 13637,
+      "competition": 0.82,
+      "cpm_estimate": 5.28,
+      "opportunity_score": 56.06,
+      "search_volume": 64945,
+      "trend": "rising",
+      "why": "High opportunity (56.1) \u2014 64,945 searches/month",
+      "keywords": [
+        "basics"
+      ],
+      "final_score": 5.46,
+      "priority_rank": 49,
+      "created_at": "2026-04-11T11:08:16.997681"
+    },
+    {
+      "title": "Business Guide",
+      "source": "keyword",
+      "keyword": "business guide",
+      "category": "Finance & Business",
+      "view_potential": 11232,
+      "competition": 0.76,
+      "cpm_estimate": 5.03,
+      "opportunity_score": 47.14,
+      "search_volume": 53487,
+      "trend": "rising",
+      "why": "High opportunity (47.1) \u2014 53,487 searches/month",
+      "keywords": [
+        "guide",
+        "business"
+      ],
+      "final_score": 5.45,
+      "priority_rank": 50,
+      "created_at": "2026-04-11T11:08:16.997682"
+    },
+    {
+      "title": "Force Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "force",
+      "category": "Physics",
+      "view_potential": 58280,
+      "competition": 0.71,
+      "cpm_estimate": 4.0,
+      "trend_direction": "stable",
+      "trend_pct": -6,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "force"
+      ],
+      "final_score": 5.42,
+      "priority_rank": 51,
+      "created_at": "2026-04-11T11:08:16.997682"
+    },
+    {
+      "title": "Seo How To",
+      "source": "keyword",
+      "keyword": "SEO how to",
+      "category": "SEO & Marketing",
+      "view_potential": 14356,
+      "competition": 0.85,
+      "cpm_estimate": 5.22,
+      "opportunity_score": 56.64,
+      "search_volume": 68370,
+      "trend": "rising",
+      "why": "High opportunity (56.6) \u2014 68,370 searches/month",
+      "keywords": [],
+      "final_score": 5.26,
+      "priority_rank": 52,
+      "created_at": "2026-04-11T11:08:16.997683"
+    },
+    {
+      "title": "Ai Guide",
+      "source": "keyword",
+      "keyword": "AI guide",
+      "category": "AI & Technology",
+      "view_potential": 7038,
+      "competition": 0.65,
+      "cpm_estimate": 4.43,
+      "opportunity_score": 27.85,
+      "search_volume": 46923,
+      "trend": "stable",
+      "why": "High opportunity (27.9) \u2014 46,923 searches/month",
+      "keywords": [
+        "guide"
+      ],
+      "final_score": 5.23,
+      "priority_rank": 53,
+      "created_at": "2026-04-11T11:08:16.997684"
+    },
+    {
+      "title": "Business Advanced Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "business advanced",
+      "category": "Finance & Business",
+      "view_potential": 12380,
+      "competition": 0.8,
+      "cpm_estimate": 4.93,
+      "opportunity_score": 48.29,
+      "search_volume": 58955,
+      "trend": "rising",
+      "why": "High opportunity (48.3) \u2014 58,955 searches/month",
+      "keywords": [
+        "advanced",
+        "business"
+      ],
+      "final_score": 5.16,
+      "priority_rank": 54,
+      "created_at": "2026-04-11T11:08:16.997684"
+    },
+    {
+      "title": "Seo For Beginners",
+      "source": "keyword",
+      "keyword": "SEO for beginners",
+      "category": "SEO & Marketing",
+      "view_potential": 15635,
+      "competition": 0.9,
+      "cpm_estimate": 5.12,
+      "opportunity_score": 57.43,
+      "search_volume": 74456,
+      "trend": "rising",
+      "why": "High opportunity (57.4) \u2014 74,456 searches/month",
+      "keywords": [
+        "beginners"
+      ],
+      "final_score": 4.94,
+      "priority_rank": 55,
+      "created_at": "2026-04-11T11:08:16.997685"
+    },
+    {
+      "title": "Physics Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "physics",
+      "category": "Physics",
+      "view_potential": 90470,
+      "competition": 0.85,
+      "cpm_estimate": 4.0,
+      "trend_direction": "stable",
+      "trend_pct": 9,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "physics"
+      ],
+      "final_score": 4.81,
+      "priority_rank": 56,
+      "created_at": "2026-04-11T11:08:16.997685"
+    },
+    {
+      "title": "Ai Tutorial",
+      "source": "keyword",
+      "keyword": "AI tutorial",
+      "category": "AI & Technology",
+      "view_potential": 12532,
+      "competition": 0.74,
+      "cpm_estimate": 4.27,
+      "opportunity_score": 45.28,
+      "search_volume": 59686,
+      "trend": "rising",
+      "why": "High opportunity (45.3) \u2014 59,686 searches/month",
+      "keywords": [
+        "tutorial"
+      ],
+      "final_score": 4.8,
+      "priority_rank": 57,
+      "created_at": "2026-04-11T11:08:16.997686"
+    },
+    {
+      "title": "Business Basics Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "business basics",
+      "category": "Finance & Business",
+      "view_potential": 13841,
+      "competition": 0.86,
+      "cpm_estimate": 4.81,
+      "opportunity_score": 49.37,
+      "search_volume": 65918,
+      "trend": "rising",
+      "why": "High opportunity (49.4) \u2014 65,918 searches/month",
+      "keywords": [
+        "basics",
+        "business"
+      ],
+      "final_score": 4.78,
+      "priority_rank": 58,
+      "created_at": "2026-04-11T11:08:16.997686"
+    },
+    {
+      "title": "Marketing Examples Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "marketing examples",
+      "category": "Finance & Business",
+      "view_potential": 14182,
+      "competition": 0.88,
+      "cpm_estimate": 4.79,
+      "opportunity_score": 49.56,
+      "search_volume": 67537,
+      "trend": "rising",
+      "why": "High opportunity (49.6) \u2014 67,537 searches/month",
+      "keywords": [
+        "marketing",
+        "examples"
+      ],
+      "final_score": 4.67,
+      "priority_rank": 59,
+      "created_at": "2026-04-11T11:08:16.997687"
+    },
+    {
+      "title": "Ai Masterclass Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "AI masterclass",
+      "category": "AI & Technology",
+      "view_potential": 13071,
+      "competition": 0.76,
+      "cpm_estimate": 4.24,
+      "opportunity_score": 45.81,
+      "search_volume": 62250,
+      "trend": "rising",
+      "why": "High opportunity (45.8) \u2014 62,250 searches/month",
+      "keywords": [
+        "masterclass"
+      ],
+      "final_score": 4.67,
+      "priority_rank": 60,
+      "created_at": "2026-04-11T11:08:16.997688"
+    },
+    {
+      "title": "Ai Tips Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "AI tips",
+      "category": "AI & Technology",
+      "view_potential": 13017,
+      "competition": 0.76,
+      "cpm_estimate": 4.24,
+      "opportunity_score": 45.75,
+      "search_volume": 61991,
+      "trend": "rising",
+      "why": "High opportunity (45.8) \u2014 61,991 searches/month",
+      "keywords": [
+        "tips"
+      ],
+      "final_score": 4.67,
+      "priority_rank": 61,
+      "created_at": "2026-04-11T11:08:16.997688"
+    },
+    {
+      "title": "Chain Rule Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "chain rule",
+      "category": "Mathematics",
+      "view_potential": 99000,
+      "competition": 0.96,
+      "cpm_estimate": 4.25,
+      "trend_direction": "stable",
+      "trend_pct": 0,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "chain",
+        "rule"
+      ],
+      "final_score": 4.61,
+      "priority_rank": 62,
+      "created_at": "2026-04-11T11:08:16.997689"
+    },
+    {
+      "title": "Business For Beginners",
+      "source": "keyword",
+      "keyword": "business for beginners",
+      "category": "Finance & Business",
+      "view_potential": 14575,
+      "competition": 0.89,
+      "cpm_estimate": 4.76,
+      "opportunity_score": 49.76,
+      "search_volume": 69410,
+      "trend": "rising",
+      "why": "High opportunity (49.8) \u2014 69,410 searches/month",
+      "keywords": [
+        "beginners",
+        "business"
+      ],
+      "final_score": 4.61,
+      "priority_rank": 63,
+      "created_at": "2026-04-11T11:08:16.997689"
+    },
+    {
+      "title": "Ai For Beginners",
+      "source": "keyword",
+      "keyword": "AI for beginners",
+      "category": "AI & Technology",
+      "view_potential": 13820,
+      "competition": 0.79,
+      "cpm_estimate": 4.19,
+      "opportunity_score": 46.45,
+      "search_volume": 65817,
+      "trend": "rising",
+      "why": "High opportunity (46.5) \u2014 65,817 searches/month",
+      "keywords": [
+        "beginners"
+      ],
+      "final_score": 4.49,
+      "priority_rank": 64,
+      "created_at": "2026-04-11T11:08:16.997690"
+    },
+    {
+      "title": "Ai Examples Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "AI examples",
+      "category": "AI & Technology",
+      "view_potential": 13651,
+      "competition": 0.79,
+      "cpm_estimate": 4.2,
+      "opportunity_score": 46.31,
+      "search_volume": 65009,
+      "trend": "rising",
+      "why": "High opportunity (46.3) \u2014 65,009 searches/month",
+      "keywords": [
+        "examples"
+      ],
+      "final_score": 4.49,
+      "priority_rank": 65,
+      "created_at": "2026-04-11T11:08:16.997691"
+    },
+    {
+      "title": "Energy Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "energy",
+      "category": "Physics",
+      "view_potential": 96030,
+      "competition": 0.95,
+      "cpm_estimate": 4.0,
+      "trend_direction": "stable",
+      "trend_pct": -1,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "energy"
+      ],
+      "final_score": 4.37,
+      "priority_rank": 66,
+      "created_at": "2026-04-11T11:08:16.997691"
+    },
+    {
+      "title": "Derivatives Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "derivatives",
+      "category": "Mathematics",
+      "view_potential": 107000,
+      "competition": 1.03,
+      "cpm_estimate": 4.25,
+      "trend_direction": "stable",
+      "trend_pct": 7,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "derivatives"
+      ],
+      "final_score": 4.36,
+      "priority_rank": 67,
+      "created_at": "2026-04-11T11:08:16.997692"
+    },
+    {
+      "title": "Mathematics Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "mathematics",
+      "category": "Mathematics",
+      "view_potential": 109000,
+      "competition": 1.04,
+      "cpm_estimate": 4.25,
+      "trend_direction": "stable",
+      "trend_pct": 9,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "mathematics"
+      ],
+      "final_score": 4.32,
+      "priority_rank": 68,
+      "created_at": "2026-04-11T11:08:16.997692"
+    },
+    {
+      "title": "Ai Basics Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "AI basics",
+      "category": "AI & Technology",
+      "view_potential": 14915,
+      "competition": 0.83,
+      "cpm_estimate": 4.13,
+      "opportunity_score": 47.23,
+      "search_volume": 71031,
+      "trend": "rising",
+      "why": "High opportunity (47.2) \u2014 71,031 searches/month",
+      "keywords": [
+        "basics"
+      ],
+      "final_score": 4.27,
+      "priority_rank": 69,
+      "created_at": "2026-04-11T11:08:16.997693"
+    },
+    {
+      "title": "Motion Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "motion",
+      "category": "Physics",
+      "view_potential": 105000,
+      "competition": 1.01,
+      "cpm_estimate": 4.0,
+      "trend_direction": "stable",
+      "trend_pct": 5,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "motion"
+      ],
+      "final_score": 4.17,
+      "priority_rank": 70,
+      "created_at": "2026-04-11T11:08:16.997694"
+    },
+    {
+      "title": "Ai Explained Explained in 60 Seconds",
+      "source": "keyword",
+      "keyword": "AI explained",
+      "category": "AI & Technology",
+      "view_potential": 16003,
+      "competition": 0.87,
+      "cpm_estimate": 4.06,
+      "opportunity_score": 47.83,
+      "search_volume": 76213,
+      "trend": "rising",
+      "why": "High opportunity (47.8) \u2014 76,213 searches/month",
+      "keywords": [
+        "explained"
+      ],
+      "final_score": 4.05,
+      "priority_rank": 71,
+      "created_at": "2026-04-11T11:08:16.997694"
+    },
+    {
+      "title": "Calculus Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "calculus",
+      "category": "Mathematics",
+      "view_potential": 96000,
+      "competition": 1.11,
+      "cpm_estimate": 4.25,
+      "trend_direction": "stable",
+      "trend_pct": -4,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "calculus"
+      ],
+      "final_score": 4.03,
+      "priority_rank": 72,
+      "created_at": "2026-04-11T11:08:16.997695"
+    },
+    {
+      "title": "Engineering Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "engineering",
+      "category": "Engineering",
+      "view_potential": 107000,
+      "competition": 1.21,
+      "cpm_estimate": 4.5,
+      "trend_direction": "stable",
+      "trend_pct": 7,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "engineering"
+      ],
+      "final_score": 3.98,
+      "priority_rank": 73,
+      "created_at": "2026-04-11T11:08:16.997695"
+    },
+    {
+      "title": "Algebra Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "algebra",
+      "category": "Mathematics",
+      "view_potential": 102000,
+      "competition": 1.17,
+      "cpm_estimate": 4.25,
+      "trend_direction": "stable",
+      "trend_pct": 2,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "algebra"
+      ],
+      "final_score": 3.86,
+      "priority_rank": 74,
+      "created_at": "2026-04-11T11:08:16.997696"
+    },
+    {
+      "title": "Thermodynamics Explained in 60 Seconds",
+      "source": "trend",
+      "keyword": "thermodynamics",
+      "category": "Physics",
+      "view_potential": 109000,
+      "competition": 1.23,
+      "cpm_estimate": 4.0,
+      "trend_direction": "stable",
+      "trend_pct": 9,
+      "why": "Trending on google_trends \u2014 stable",
+      "keywords": [
+        "thermodynamics"
+      ],
+      "final_score": 3.49,
+      "priority_rank": 75,
+      "created_at": "2026-04-11T11:08:16.997697"
+    },
+    {
+      "title": "Calculus For Beginners",
+      "source": "keyword",
+      "keyword": "calculus for beginners",
+      "category": "Mathematics",
+      "view_potential": 12390,
+      "competition": 0.89,
+      "cpm_estimate": 3.12,
+      "opportunity_score": 27.86,
+      "search_volume": 59006,
+      "trend": "rising",
+      "why": "High opportunity (27.9) \u2014 59,006 searches/month",
+      "keywords": [
+        "calculus",
+        "beginners"
+      ],
+      "final_score": 2.97,
+      "priority_rank": 76,
+      "created_at": "2026-04-11T11:08:16.997697"
+    }
+  ],
+  "execution_stats": {
+    "trends_found": 25,
+    "competitor_videos_analyzed": 50,
+    "keywords_researched": 50,
+    "topics_generated": 76
+  }
+}

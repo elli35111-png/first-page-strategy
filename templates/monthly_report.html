@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Report - First Page Strategy</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f9fafb; }
+        .header { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); color: white; padding: 40px 30px; border-radius: 12px 12px 0 0; }
+        .header-top { display: flex; justify-content: space-between; align-items: flex-start; }
+        .header h1 { margin: 0; font-size: 28px; font-weight: 600; }
+        .report-period { font-size: 14px; opacity: 0.9; margin-top: 5px; }
+        .report-badge { background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 13px; }
+        .content { background: white; padding: 40px; border-radius: 0 0 12px 12px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: #fafbfc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 32px; font-weight: 700; color: #1e3a5f; }
+        .stat-label { font-size: 12px; color: #718096; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 5px; }
+        .stat-change { font-size: 12px; margin-top: 5px; }
+        .stat-change.positive { color: #10b981; }
+        .stat-change.negative { color: #ef4444; }
+        .section { margin-bottom: 35px; }
+        .section-title { color: #1e3a5f; font-size: 20px; font-weight: 600; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .content-published { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .content-card { background: #fafbfc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; }
+        .content-type { font-size: 11px; text-transform: uppercase; color: #2d5a87; font-weight: 600; letter-spacing: 0.5px; }
+        .content-title { font-size: 14px; font-weight: 600; color: #1e3a5f; margin: 8px 0; }
+        .content-date { font-size: 12px; color: #718096; }
+        .metrics-row { display: flex; gap: 15px; margin-top: 10px; }
+        .metric { font-size: 12px; color: #4a5568; }
+        .metric strong { color: #1e3a5f; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #fafbfc; text-align: left; padding: 12px; font-size: 12px; text-transform: uppercase; color: #718096; border-bottom: 2px solid #e2e8f0; }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        tr:hover { background: #fafbfc; }
+        .rank-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .rank-up { background: #d1fae5; color: #059669; }
+        .rank-new { background: #dbeafe; color: #2563eb; }
+        .rank-same { background: #f3f4f6; color: #6b7280; }
+        .chart-placeholder { background: #fafbfc; border: 1px dashed #d1d5db; padding: 40px; text-align: center; color: #718096; border-radius: 8px; margin: 15px 0; }
+        .insights-box { background: #f0f7ff; border-left: 4px solid #2d5a87; padding: 20px; border-radius: 0 8px 8px 0; }
+        .insights-box h4 { margin: 0 0 10px 0; color: #1e3a5f; }
+        .insights-box ul { margin: 0; padding-left: 20px; }
+        .insights-box li { margin: 8px 0; color: #4a5568; font-size: 14px; }
+        .recommendations { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; border-radius: 0 8px 8px 0; }
+        .recommendations h4 { margin: 0 0 10px 0; color: #92400e; }
+        .recommendations li { color: #78350f; }
+        .next-month { background: #fafbfc; padding: 25px; border-radius: 8px; margin-top: 20px; }
+        .next-month h4 { margin: 0 0 15px 0; color: #1e3a5f; }
+        .footer { text-align: center; padding: 30px; color: #718096; font-size: 13px; }
+        .footer a { color: #2d5a87; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div>
+                <h1>First Page Strategy</h1>
+                <div class="report-period">Monthly Performance Report</div>
+            </div>
+            <div class="report-badge">Report Date: {{report_date}}</div>
+        </div>
+        <div style="margin-top: 15px; font-size: 18px;">Monthly Report for {{client_name}}</div>
+        <div style="font-size: 14px; opacity: 0.9;">{{report_month}} Performance Summary</div>
+    </div>
+    
+    <div class="content">
+        <!-- Executive Summary -->
+        <div class="section">
+            <div class="section-title">📊 Executive Summary</div>
+            <div class="summary-grid">
+                <div class="stat-card">
+                    <div class="stat-value">{{total_content}}</div>
+                    <div class="stat-label">Content Pieces</div>
+                    <div class="stat-change positive">+{{content_growth}}% vs last month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{total_views}}</div>
+                    <div class="stat-label">Total Views</div>
+                    <div class="stat-change positive">+{{views_growth}}%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{total_engagement}}</div>
+                    <div class="stat-label">Engagements</div>
+                    <div class="stat-change positive">+{{engagement_growth}}%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{keywords_ranked}}</div>
+                    <div class="stat-label">Keywords on Pg 1</div>
+                    <div class="stat-change positive">+{{keywords_new}} new</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content Published This Month -->
+        <div class="section">
+            <div class="section-title">✍️ Content Published</div>
+            <div class="content-published">
+                <div class="content-card">
+                    <div class="content-type">Blog Post</div>
+                    <div class="content-title">{{blog_1_title}}</div>
+                    <div class="content-date">{{blog_1_date}}</div>
+                    <div class="metrics-row">
+                        <div class="metric"><strong>{{blog_1_views}}</strong> views</div>
+                        <div class="metric"><strong>{{blog_1_engagement}}</strong> eng.</div>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <div class="content-type">Blog Post</div>
+                    <div class="content-title">{{blog_2_title}}</div>
+                    <div class="content-date">{{blog_2_date}}</div>
+                    <div class="metrics-row">
+                        <div class="metric"><strong>{{blog_2_views}}</strong> views</div>
+                        <div class="metric"><strong>{{blog_2_engagement}}</strong> eng.</div>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <div class="content-type">Blog Post</div>
+                    <div class="content-title">{{blog_3_title}}</div>
+                    <div class="content-date">{{blog_3_date}}</div>
+                    <div class="metrics-row">
+                        <div class="metric"><strong>{{blog_3_views}}</strong> views</div>
+                        <div class="metric"><strong>{{blog_3_engagement}}</strong> eng.</div>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <div class="content-type">Email</div>
+                    <div class="content-title">{{email_1_subject}}</div>
+                    <div class="content-date">{{email_1_date}}</div>
+                    <div class="metrics-row">
+                        <div class="metric"><strong>{{email_1_open_rate}}</strong> open</div>
+                        <div class="metric"><strong>{{email_1_ctr}}</strong> CTR</div>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <div class="content-type">Social</div>
+                    <div class="content-title">{{social_1_platform}} Post</div>
+                    <div class="content-date">{{social_1_date}}</div>
+                    <div class="metrics-row">
+                        <div class="metric"><strong>{{social_1_reach}}</strong> reach</div>
+                        <div class="metric"><strong>{{social_1_engagement}}</strong> eng.</div>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <div class="content-type">Social</div>
+                    <div class="content-title">{{social_2_platform}} Post</div>
+                    <div class="content-date">{{social_2_date}}</div>
+                    <div class="metrics-row">
+                        <div class="metric"><strong>{{social_2_reach}}</strong> reach</div>
+                        <div class="metric"><strong>{{social_2_engagement}}</strong> eng.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SEO Performance -->
+        <div class="section">
+            <div class="section-title">🔍 SEO Performance</div>
+            <div class="chart-placeholder">
+                📈 Keyword Ranking Trend Chart<br>
+                <span style="font-size: 12px;">Average position improved from {{prev_avg_position}} to {{current_avg_position}}</span>
+            </div>
+            
+            <h4 style="margin: 20px 0 15px 0; color: #1e3a5f;">Top Keyword Rankings</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Keyword</th>
+                        <th>Previous Rank</th>
+                        <th>Current Rank</th>
+                        <th>Change</th>
+                        <th>Search Volume</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{keyword_1}}</td>
+                        <td>{{keyword_1_prev}}</td>
+                        <td>{{keyword_1_curr}}</td>
+                        <td><span class="rank-badge rank-up">↑ {{keyword_1_change}}</span></td>
+                        <td>{{keyword_1_volume}}/mo</td>
+                    </tr>
+                    <tr>
+                        <td>{{keyword_2}}</td>
+                        <td>{{keyword_2_prev}}</td>
+                        <td>{{keyword_2_curr}}</td>
+                        <td><span class="rank-badge rank-new">NEW</span></td>
+                        <td>{{keyword_2_volume}}/mo</td>
+                    </tr>
+                    <tr>
+                        <td>{{keyword_3}}</td>
+                        <td>{{keyword_3_prev}}</td>
+                        <td>{{keyword_3_curr}}</td>
+                        <td><span class="rank-badge rank-up">↑ {{keyword_3_change}}</span></td>
+                        <td>{{keyword_3_volume}}/mo</td>
+                    </tr>
+                    <tr>
+                        <td>{{keyword_4}}</td>
+                        <td>{{keyword_4_prev}}</td>
+                        <td>{{keyword_4_curr}}</td>
+                        <td><span class="rank-badge rank-same">—</span></td>
+                        <td>{{keyword_4_volume}}/mo</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Traffic & Engagement -->
+        <div class="section">
+            <div class="section-title">📈 Traffic & Engagement</div>
+            <div class="summary-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="stat-card">
+                    <div class="stat-value">{{organic_visits}}</div>
+                    <div class="stat-label">Organic Visits</div>
+                    <div class="stat-change positive">+{{organic_growth}}%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{avg_time_on_page}}</div>
+                    <div class="stat-label">Avg. Time on Page</div>
+                    <div class="stat-change positive">+{{time_change}}s</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{bounce_rate}}%</div>
+                    <div class="stat-label">Bounce Rate</div>
+                    <div class="stat-change positive">-{{bounce_change}}%</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Key Insights -->
+        <div class="section">
+            <div class="section-title">💡 Key Insights</div>
+            <div class="insights-box">
+                <h4>What's Working Well:</h4>
+                <ul>
+                    <li>{{insight_1}}</li>
+                    <li>{{insight_2}}</li>
+                    <li>{{insight_3}}</li>
+                </ul>
+            </div>
+            
+            <div class="recommendations" style="margin-top: 15px;">
+                <h4>Recommended Actions for Next Month:</h4>
+                <ul>
+                    <li>{{recommendation_1}}</li>
+                    <li>{{recommendation_2}}</li>
+                    <li>{{recommendation_3}}</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Looking Ahead -->
+        <div class="section">
+            <div class="section-title">🚀 Looking Ahead</div>
+            <div class="next-month">
+                <h4>Content Plan for {{next_month}}:</h4>
+                <ul style="margin: 0; padding-left: 20px; color: #4a5568;">
+                    <li><strong>{{next_blog_1}}</strong> — SEO blog targeting {{next_keyword_1}}</li>
+                    <li><strong>{{next_blog_2}}</strong> — Industry thought leadership piece</li>
+                    <li><strong>{{next_blog_3}}</strong> — How-to/guide content</li>
+                    <li><strong>{{next_social_count}} social posts</strong> — {{next_social_topics}}</li>
+                    <li><strong>{{next_email_count}} email newsletter(s)</strong> — {{next_email_theme}}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p><strong>First Page Strategy</strong> | Monthly Report</p>
+        <p>hello@firstpagestrategy.com | <a href="#">View Dashboard</a></p>
+        <p style="margin-top: 15px; font-size: 11px; color: #a0aec0;">
+            This report contains proprietary information. Data sourced from Google Analytics, Search Console, and social platform analytics.<br>
+            Report generated: {{report_generated_date}}
+        </p>
+    </div>
+</body>
+</html>

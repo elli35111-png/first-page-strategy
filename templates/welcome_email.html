@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to First Page Strategy</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9fafb; }
+        .header { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); color: white; padding: 40px 30px; border-radius: 12px 12px 0 0; text-align: center; }
+        .header h1 { margin: 0; font-size: 28px; font-weight: 600; }
+        .header .tagline { font-size: 14px; opacity: 0.9; margin-top: 8px; }
+        .logo { font-size: 32px; margin-bottom: 10px; }
+        .content { background: white; padding: 40px 30px; border-radius: 0 0 12px 12px; }
+        .greeting { font-size: 18px; color: #1e3a5f; margin-bottom: 20px; }
+        .body-text { color: #4a5568; margin-bottom: 20px; }
+        .highlight-box { background: #f0f7ff; border-left: 4px solid #2d5a87; padding: 20px; margin: 25px 0; border-radius: 0 8px 8px 0; }
+        .checklist { background: #fafbfc; padding: 25px; border-radius: 8px; margin: 25px 0; }
+        .checklist h3 { color: #1e3a5f; margin-top: 0; font-size: 16px; }
+        .checklist ul { margin: 0; padding-left: 20px; }
+        .checklist li { margin: 10px 0; color: #4a5568; }
+        .cta-button { display: inline-block; background: #2d5a87; color: white; padding: 14px 32px; border-radius: 6px; text-decoration: none; font-weight: 600; margin: 20px 0; }
+        .cta-button:hover { background: #1e3a5f; }
+        .footer { text-align: center; padding: 30px; color: #718096; font-size: 13px; }
+        .footer a { color: #2d5a87; text-decoration: none; }
+        .next-steps { display: flex; gap: 15px; margin: 20px 0; flex-wrap: wrap; }
+        .step { flex: 1; min-width: 140px; background: white; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; text-align: center; }
+        .step-number { background: #2d5a87; color: white; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+        .step-label { font-size: 13px; color: #4a5568; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">🚀</div>
+        <h1>First Page Strategy</h1>
+        <div class="tagline">Your Content Partner for Digital Dominance</div>
+    </div>
+    
+    <div class="content">
+        <div class="greeting">Welcome aboard, {{client_name}}!</div>
+        
+        <p class="body-text">We're thrilled to have you as part of the First Page Strategy family. You've just taken a powerful step toward elevating your brand's online presence and dominating your market.</p>
+        
+        <div class="highlight-box">
+            <strong>What happens next?</strong><br>
+            Over the next few days, we'll be working through your onboarding process to understand your business, goals, and voice. This ensures every piece of content we create is perfectly aligned with your brand.
+        </div>
+        
+        <div class="checklist">
+            <h3>📋 Your Onboarding Journey</h3>
+            <ul>
+                <li><strong>Day 1-2:</strong> Complete your onboarding checklist (attached)</li>
+                <li><strong>Day 3:</strong> We'll connect your accounts and set up your workflow</li>
+                <li><strong>Day 5:</strong> Receive your first content brief for review</li>
+                <li><strong>Week 2:</strong> Your first content goes live!</li>
+            </ul>
+        </div>
+        
+        <div class="next-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-label">Review Service Agreement</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-label">Complete Onboarding Form</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-label">Schedule Kickoff Call</div>
+            </div>
+        </div>
+        
+        <p class="body-text">If you have any questions, don't hesitate to reach out. We're here to make this experience seamless and impactful for your business.</p>
+        
+        <p class="body-text">Here's to your first page dominance!<br><strong>The First Page Strategy Team</strong></p>
+        
+        <center>
+            <a href="{{onboarding_link}}" class="cta-button">Complete Your Onboarding</a>
+        </center>
+    </div>
+    
+    <div class="footer">
+        <p>First Page Strategy<br>
+        <a href="mailto:hello@firstpagestrategy.com">hello@firstpagestrategy.com</a> | <a href="tel:+1234567890">+1 (234) 567-890</a></p>
+        <p>You're receiving this because you signed up for First Page Strategy services.<br>
+        <a href="#">Unsubscribe</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+</body>
+</html>
