@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: first-page-strategy
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn stripe_backend:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /
+    envVars:
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: DOMAIN
+        value: https://firstpagestrategy.com
+      - key: DATABASE_PATH
+        value: /tmp/first_page_strategy.db
