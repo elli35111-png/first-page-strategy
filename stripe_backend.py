@@ -8,12 +8,12 @@ import sqlite3
 import stripe
 from datetime import datetime
 from flask import Flask, request, jsonify, redirect, send_from_directory
+from functools import wraps
 
 # =============================================================================
 # CONFIGURATION
 # =============================================================================
 
-# Load from environment variables (set these on Render.com)
 stripe.api_key = os.environ.get('STRIPE_SECRET_KEY', '')
 STRIPE_WEBHOOK_SECRET = os.environ.get('STRIPE_WEBHOOK_SECRET', '')
 STRIPE_PUBLISHABLE_KEY = os.environ.get('STRIPE_PUBLISHABLE_KEY', '')
@@ -45,54 +45,42 @@ PRICES = {
 # =============================================================================
 
 app = Flask(__name__)
-app.config['DATABASE'] = os.path.expanduser('~/first_page_strategy/pipeline.db')
+app.config['DATABASE'] = os.environ.get('DATABASE_PATH', '/tmp/first_page_strategy.db')
 
 # =============================================================================
 # DATABASE HELPERS
 # =============================================================================
 
 def get_db():
-    db = getattr(g, '_database', None)
+    import sqlite3
+    db = getattr(app, '_database', None)
     if db is None:
-        db = g._database = sqlite3.connect(app.config['DATABASE'])
+        db = app._database = sqlite3.connect(app.config['DATABASE'])
         db.row_factory = sqlite3.Row
     return db
 
 @app.teardown_appcontext
 def close_connection(exception):
-    db = getattr(g, '_database', None)
+    db = getattr(app, '_database', None)
     if db is not None:
         db.close()
 
-def add_client_from_stripe(customer_id, email, plan, subscription_id):
-    """Create client record when subscription is confirmed via webhook."""
+def init_db():
     db = get_db()
-    cursor = db.cursor()
-    now = datetime.now().isoformat()
-    
-    # Extract name from Stripe customer data
-    customer = stripe.Customer.retrieve(customer_id)
-    name = customer.get('name', '')
-    name_parts = name.split(' ', 1) if name else ['', '']
-    first_name = name_parts[0] if len(name_parts) > 0 else ''
-    last_name = name_parts[1] if len(name_parts) > 1 else ''
-    
-    # Map plan to subscription tier
-    tier_map = {
-        'starter': 'starter',
-        'professional': 'professional',
-        'enterprise': 'enterprise'
-    }
-    tier = tier_map.get(plan, 'starter')
-    amount = PRICES.get(plan, {}).get('amount', 49900) / 100
-    
-    cursor.execute('''
-        INSERT INTO clients (first_name, last_name, email, subscription_tier, monthly_retainer, start_date, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-    ''', (first_name, last_name, email, tier, amount, now, now, now))
-    
+    db.execute('''
+        CREATE TABLE IF NOT EXISTS clients (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            first_name TEXT,
+            last_name TEXT,
+            email TEXT UNIQUE,
+            subscription_tier TEXT,
+            monthly_retainer REAL,
+            start_date TEXT,
+            created_at TEXT,
+            updated_at TEXT
+        )
+    ''')
     db.commit()
-    return cursor.lastrowid
 
 # =============================================================================
 # STRIPE CHECKOUT SESSION
@@ -100,103 +88,42 @@ def add_client_from_stripe(customer_id, email, plan, subscription_id):
 
 @app.route('/create-checkout-session', methods=['POST'])
 def create_checkout_session():
-    """
-    Create a Stripe Checkout session for subscription.
-    Called from checkout.html when user clicks "Subscribe".
-    
-    Expected JSON body:
-    {
-        "plan": "professional",
-        "email": "customer@example.com",
-        "name": "John Doe"
-    }
-    """
+    """Create a Stripe Checkout session for subscription."""
     try:
-        data = request.get_json()
-        plan = data.get('plan', 'professional')
-        email = data.get('email')
-        name = data.get('name', '')
+        data = request.get_json() or {}
+        plan = data.get('plan', 'starter')
         
-        if plan not in PRICES:
-            return jsonify({'error': 'Invalid plan'}), 400
+        price_data = PRICES.get(plan, PRICES['starter'])
         
-        price_info = PRICES[plan]
-        
-        # Create Stripe Checkout Session (redirect-based, not Elements)
         checkout_session = stripe.checkout.Session.create(
-            mode='subscription',
             payment_method_types=['card'],
-            customer_email=email if email else None,
             line_items=[{
                 'price_data': {
                     'currency': 'usd',
                     'product_data': {
-                        'name': f"First Page Strategy - {price_info['name']}",
-                        'description': price_info['description'],
+                        'name': price_data['name'],
+                        'description': price_data['description'],
                     },
-                    'unit_amount': price_info['amount'],
-                    'recurring': {
-                        'interval': 'month'
-                    }
+                    'unit_amount': price_data['amount'],
                 },
                 'quantity': 1,
             }],
-            success_url=f"{DOMAIN}/success.html?session_id={{CHECKOUT_SESSION_ID}}",
-            cancel_url=f"{DOMAIN}/checkout.html?cancelled=true",
-            metadata={
-                'plan': plan,
-                'customer_name': name
-            },
-            subscription_data={
-                'metadata': {
-                    'plan': plan
-                }
-            }
+            mode='subscription',
+            success_url=DOMAIN + '/success.html?session_id={CHECKOUT_SESSION_ID}',
+            cancel_url=DOMAIN + '/checkout.html',
+            metadata={'plan': plan}
         )
-        
         return jsonify({'url': checkout_session.url})
-    
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
 # =============================================================================
-# CUSTOMER PORTAL
-# =============================================================================
-
-@app.route('/customer-portal', methods=['POST'])
-def customer_portal():
-    """
-    Redirect to Stripe Customer Portal for subscription management.
-    Body: { "customer_id": "cus_xxx" }
-    """
-    try:
-        data = request.get_json()
-        customer_id = data.get('customer_id')
-        
-        if not customer_id:
-            return jsonify({'error': 'Missing customer_id'}), 400
-        
-        session = stripe.billing_portal.Session.create(
-            customer=customer_id,
-            return_url=f"{DOMAIN}/"
-        )
-        
-        return jsonify({'url': session.url})
-    
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500
-
-# =============================================================================
-# WEBHOOK HANDLER
+# STRIPE WEBHOOK
 # =============================================================================
 
 @app.route('/webhook', methods=['POST'])
 def webhook():
-    """
-    Handle Stripe webhook events.
-    - checkout.session.completed: Create client record
-    - customer.subscription.updated/deleted: Update subscription status
-    """
+    """Handle Stripe webhook events."""
     payload = request.data
     sig_header = request.headers.get('Stripe-Signature')
     
@@ -218,8 +145,8 @@ def webhook():
         subscription_id = session.get('subscription')
         
         if customer_id and email:
-            # Create client in CRM
             try:
+                init_db()
                 add_client_from_stripe(customer_id, email, plan, subscription_id)
                 print(f"Client created: {email} - {plan}")
             except Exception as e:
@@ -232,12 +159,37 @@ def webhook():
     elif event['type'] == 'customer.subscription.deleted':
         subscription = event['data']['object']
         print(f"Subscription cancelled: {subscription.id}")
-        # Could mark client as inactive here
     
     return jsonify({'status': 'success'})
 
+def add_client_from_stripe(customer_id, email, plan, subscription_id):
+    """Create client record when subscription is confirmed via webhook."""
+    db = get_db()
+    now = datetime.now().isoformat()
+    
+    # Extract name from Stripe customer data
+    try:
+        customer = stripe.Customer.retrieve(customer_id)
+        name = customer.get('name', '')
+    except:
+        name = ''
+    
+    name_parts = name.split(' ', 1) if name else ['', '']
+    first_name = name_parts[0] if len(name_parts) > 0 else ''
+    last_name = name_parts[1] if len(name_parts) > 1 else ''
+    
+    tier_map = {'starter': 'starter', 'professional': 'professional', 'enterprise': 'enterprise'}
+    tier = tier_map.get(plan, 'starter')
+    amount = PRICES.get(plan, {}).get('amount', 49900) / 100
+    
+    db.execute('''
+        INSERT OR REPLACE INTO clients (first_name, last_name, email, subscription_tier, monthly_retainer, start_date, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ''', (first_name, last_name, email, tier, amount, now, now, now))
+    db.commit()
+
 # =============================================================================
-# STATIC FILES (for success/cancel pages)
+# STATIC FILES
 # =============================================================================
 
 @app.route('/')
@@ -252,8 +204,12 @@ def checkout():
 def success():
     return send_from_directory('.', 'success.html')
 
+@app.route('/pricing.html')
+def pricing():
+    return send_from_directory('.', 'pricing.html')
+
 # =============================================================================
-# GET STRIPE CONFIG (for frontend)
+# STRIPE CONFIG
 # =============================================================================
 
 @app.route('/stripe-config')
