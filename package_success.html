@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | First Page Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a365d;
+            --navy-light: #2c5282;
+            --gold: #d69e2e;
+            --gold-light: #ecc94b;
+            --white: #ffffff;
+            --gray-50: #f7fafc;
+            --gray-100: #edf2f7;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e0;
+            --gray-500: #718096;
+            --gray-700: #4a5568;
+            --gray-800: #2d3748;
+            --charcoal: #1a202c;
+            --success: #38a169;
+            --success-light: #c6f6d5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--gray-800);
+            background: var(--gray-50);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* NAV */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            width: 100%;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--navy);
+        }
+
+        .logo span { color: var(--gold); }
+
+        /* MAIN */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .success-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 60px 50px;
+            max-width: 580px;
+            width: 100%;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .checkmark-circle {
+            width: 90px;
+            height: 90px;
+            background: var(--success-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+        }
+
+        .checkmark-circle svg {
+            width: 48px;
+            height: 48px;
+            color: var(--success);
+        }
+
+        .success-card h1 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .success-card .subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .order-details {
+            background: var(--gray-50);
+            border-radius: 14px;
+            padding: 25px 30px;
+            margin-bottom: 35px;
+            text-align: left;
+        }
+
+        .order-details h3 {
+            font-size: 1rem;
+            margin-bottom: 16px;
+            color: var(--gray-700);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 0.95rem;
+        }
+
+        .detail-row:last-child { border-bottom: none; }
+
+        .detail-row span:first-child { color: var(--gray-500); }
+        .detail-row span:last-child { font-weight: 600; color: var(--navy); }
+
+        .session-id {
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            word-break: break-all;
+        }
+
+        .next-steps {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            border-radius: 14px;
+            padding: 25px 30px;
+            margin-bottom: 35px;
+            text-align: left;
+            color: var(--white);
+        }
+
+        .next-steps h3 {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        .next-steps ol {
+            padding-left: 20px;
+        }
+
+        .next-steps li {
+            color: var(--gray-200);
+            font-size: 0.95rem;
+            padding: 6px 0;
+            line-height: 1.5;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            color: var(--navy);
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(214, 158, 46, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--navy);
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover { background: var(--gray-200); }
+
+        /* FOOTER */
+        footer {
+            background: var(--charcoal);
+            color: var(--gray-500);
+            padding: 25px 0;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        footer a { color: var(--gold); }
+
+        @media (max-width: 600px) {
+            .success-card { padding: 40px 25px; }
+            .actions { flex-direction: column; }
+            .actions a { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">First Page <span>Strategy</span></a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="success-card">
+            <div class="checkmark-circle">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+
+            <h1>Order Confirmed!</h1>
+            <p class="subtitle">Thank you for your purchase. Your order has been received and our team will begin processing it within 24 hours.</p>
+
+            <div class="order-details">
+                <h3>Order Summary</h3>
+                <div class="detail-row">
+                    <span>Status</span>
+                    <span style="color: var(--success);">&#10003; Payment Successful</span>
+                </div>
+                <div class="detail-row" id="row-package" style="display:none">
+                    <span>Package</span>
+                    <span id="detail-package">—</span>
+                </div>
+                <div class="detail-row" id="row-session" style="display:none">
+                    <span>Order ID</span>
+                    <span class="session-id" id="detail-session">—</span>
+                </div>
+                <div class="detail-row">
+                    <span>Support Email</span>
+                    <span><a href="mailto:hello@firstpagestrategy.com" style="color: var(--gold);">hello@firstpagestrategy.com</a></span>
+                </div>
+            </div>
+
+            <div class="next-steps">
+                <h3>What Happens Next</h3>
+                <ol>
+                    <li>You'll receive an email confirmation with your order details</li>
+                    <li>Our team reviews your order and begins delivery within 24 hours</li>
+                    <li>You'll see results delivered gradually for a natural appearance</li>
+                    <li>Reach out any time at hello@firstpagestrategy.com with questions</li>
+                </ol>
+            </div>
+
+            <div class="actions">
+                <a href="packages.html" class="btn-primary">Order More Packages</a>
+                <a href="index.html" class="btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 First Page Strategy. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </footer>
+
+    <script>
+        // Pull order details from URL query params set by Stripe redirect
+        const params = new URLSearchParams(window.location.search);
+        const sessionId = params.get('session_id');
+
+        if (sessionId) {
+            const rowSession = document.getElementById('row-session');
+            const detailSession = document.getElementById('detail-session');
+            rowSession.style.display = 'flex';
+            // Show first 24 chars of session ID for brevity
+            detailSession.textContent = sessionId.substring(0, 24) + '...';
+        }
+    </script>
+</body>
+</html>
