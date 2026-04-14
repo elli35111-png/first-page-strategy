@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | First Page Strategy</title>
+    <meta name="description" content="Your social media package order has been confirmed.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a365d;
+            --navy-light: #2c5282;
+            --gold: #d69e2e;
+            --gold-light: #ecc94b;
+            --white: #ffffff;
+            --gray-50: #f7fafc;
+            --gray-100: #edf2f7;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e0;
+            --gray-500: #718096;
+            --gray-700: #4a5568;
+            --gray-800: #2d3748;
+            --charcoal: #1a202c;
+            --success: #38a169;
+            --success-light: #f0fff4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--gray-800);
+            line-height: 1.6;
+            background: var(--gray-50);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* NAV */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 15px 20px;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--navy);
+        }
+
+        .logo span { color: var(--gold); }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--success);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* MAIN */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .success-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 60px 50px;
+            max-width: 620px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+        }
+
+        /* SUCCESS ANIMATION */
+        .success-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon svg {
+            width: 45px;
+            height: 45px;
+            stroke: var(--white);
+            animation: checkDraw 0.4s ease-out 0.3s both;
+        }
+
+        @keyframes checkDraw {
+            from { stroke-dashoffset: 100; opacity: 0; }
+            to { stroke-dashoffset: 0; opacity: 1; }
+        }
+
+        .success-card h1 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: var(--navy);
+        }
+
+        .success-card .subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            margin-bottom: 35px;
+        }
+
+        /* ORDER DETAILS */
+        .order-box {
+            background: var(--success-light);
+            border: 1px solid #c6f6d5;
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .order-box h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+
+        .order-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #c6f6d5;
+            font-size: 0.95rem;
+        }
+
+        .order-detail:last-child { border-bottom: none; }
+
+        .order-detail span:first-child { color: var(--gray-700); }
+        .order-detail span:last-child { font-weight: 600; color: var(--navy); }
+
+        /* NEXT STEPS */
+        .next-steps {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin-bottom: 35px;
+            text-align: left;
+        }
+
+        .next-steps h3 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: var(--navy);
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+        }
+
+        .step .step-num {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .step p {
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            padding-top: 2px;
+        }
+
+        /* BUTTONS */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: var(--white);
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover { background: var(--navy-light); }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--gray-300);
+            color: var(--gray-700);
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--navy);
+        }
+
+        /* CONTACT */
+        .contact-note {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .contact-note a {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--charcoal);
+            color: var(--gray-500);
+            padding: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        footer a { color: var(--gold); }
+
+        @media (max-width: 640px) {
+            .success-card { padding: 40px 25px; }
+            .success-card h1 { font-size: 1.6rem; }
+            .btn-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">First Page<span>Strategy</span></a>
+            <div class="secure-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Payment Confirmed
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="success-card">
+            <div class="success-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+            </div>
+
+            <h1>Order Confirmed!</h1>
+            <p class="subtitle">Thank you for your purchase. Your order is being processed now.</p>
+
+            <div class="order-box">
+                <h3>Order Details</h3>
+                <div class="order-detail">
+                    <span>Package</span>
+                    <span id="order-package">—</span>
+                </div>
+                <div class="order-detail">
+                    <span>Amount Paid</span>
+                    <span id="order-amount">—</span>
+                </div>
+                <div class="order-detail">
+                    <span>Order ID</span>
+                    <span id="order-id">—</span>
+                </div>
+                <div class="order-detail">
+                    <span>Status</span>
+                    <span style="color: var(--success);">Payment Successful</span>
+                </div>
+            </div>
+
+            <div class="next-steps">
+                <h3>What Happens Next</h3>
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <p>You'll receive a confirmation email with your order details within a few minutes.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <p>Our team will begin processing your order. Delivery timelines vary by package — check your email for specifics.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <p>You'll get a delivery confirmation once your engagement has been fully delivered.</p>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <a href="packages.html" class="btn-primary">Browse More Packages</a>
+                <a href="index.html" class="btn-secondary">Back to Home</a>
+            </div>
+
+            <p class="contact-note">
+                Questions? Email us at <a href="mailto:hello@firstpagestrategy.com">hello@firstpagestrategy.com</a>
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 First Page Strategy. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </footer>
+
+    <script>
+        // Populate order details from URL params or session
+        const params = new URLSearchParams(window.location.search);
+        const sessionId = params.get('session_id');
+
+        if (sessionId) {
+            // Show partial session ID as order reference
+            const shortId = sessionId.replace('cs_live_', '').replace('cs_test_', '').substring(0, 16).toUpperCase();
+            document.getElementById('order-id').textContent = '#' + shortId;
+        }
+
+        // Try to get package name from sessionStorage (set before redirect)
+        const pendingPackage = sessionStorage.getItem('pending_package_name');
+        const pendingAmount = sessionStorage.getItem('pending_package_amount');
+
+        if (pendingPackage) {
+            document.getElementById('order-package').textContent = pendingPackage;
+            sessionStorage.removeItem('pending_package_name');
+        }
+        if (pendingAmount) {
+            document.getElementById('order-amount').textContent = '$' + pendingAmount;
+            sessionStorage.removeItem('pending_package_amount');
+        }
+    </script>
+</body>
+</html>

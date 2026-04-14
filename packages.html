@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Packages | First Page Strategy</title>
+    <meta name="description" content="Boost your social media presence with real YouTube views, Instagram followers, TikTok views, and YouTube subscribers.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a365d;
+            --navy-light: #2c5282;
+            --gold: #d69e2e;
+            --gold-light: #ecc94b;
+            --white: #ffffff;
+            --gray-50: #f7fafc;
+            --gray-100: #edf2f7;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e0;
+            --gray-500: #718096;
+            --gray-700: #4a5568;
+            --gray-800: #2d3748;
+            --charcoal: #1a202c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--gray-800);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* NAV */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--navy);
+        }
+
+        .logo span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--gray-700);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        .nav-links a.active { color: var(--gold); }
+
+        .nav-cta {
+            background: var(--navy);
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 6px;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover { background: var(--navy-light) !important; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 130px 0 80px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span { color: var(--gold); }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray-200);
+            max-width: 650px;
+            margin: 0 auto 20px;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        /* PACKAGES SECTION */
+        .packages-section {
+            padding: 80px 0;
+        }
+
+        .packages-section + .packages-section {
+            padding-top: 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header .platform-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            font-size: 1.05rem;
+            color: var(--gray-500);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .packages-grid.two-col {
+            grid-template-columns: repeat(2, 1fr);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .package-card {
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 35px 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+            border-color: var(--gold);
+        }
+
+        .package-card.popular {
+            border-color: var(--gold);
+            box-shadow: 0 8px 30px rgba(214,158,46,0.15);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 0.72rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            padding: 4px 16px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .package-card .quantity {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .package-card .quantity-label {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            margin-bottom: 20px;
+        }
+
+        .package-card .price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .package-card .price-note {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-bottom: 25px;
+        }
+
+        .package-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .package-features li {
+            padding: 6px 0;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+
+        .package-features li::before {
+            content: "✓ ";
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .buy-btn {
+            display: block;
+            width: 100%;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .buy-btn:hover {
+            background: var(--navy-light);
+            transform: translateY(-1px);
+        }
+
+        .buy-btn.gold {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .buy-btn.gold:hover {
+            background: var(--gold-light);
+        }
+
+        .buy-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* SECTION DIVIDERS */
+        .section-divider {
+            height: 4px;
+            background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 50%, var(--navy) 100%);
+            border: none;
+            margin: 20px 0;
+            opacity: 0.2;
+        }
+
+        /* ALT SECTION BG */
+        .bg-gray { background: var(--gray-50); }
+
+        /* GUARANTEE */
+        .guarantee {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 60px 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .guarantee h2 {
+            color: var(--white);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .guarantee p {
+            color: var(--gray-200);
+            font-size: 1.05rem;
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        .guarantee-points {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .guarantee-point {
+            text-align: center;
+        }
+
+        .guarantee-point .icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .guarantee-point p {
+            font-size: 0.9rem;
+            margin: 0;
+            color: var(--gray-300);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--charcoal);
+            color: var(--gray-300);
+            padding: 40px 0 25px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--gold);
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer .footer-links a {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        footer .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* LOADING SPINNER */
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: var(--white);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ERROR TOAST */
+        #error-toast {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e53e3e;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            z-index: 9999;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .packages-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .packages-grid,
+            .packages-grid.two-col {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            .guarantee-points { gap: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">First Page<span>Strategy</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#pricing">Pricing</a></li>
+                <li><a href="packages.html" class="active">Packages</a></li>
+                <li><a href="index.html#process">How It Works</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <a href="index.html#lead-magnet" class="nav-cta">Get Free Audit</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1>Social Media<br><span>Engagement Packages</span></h1>
+            <p>Real views, followers, and subscribers delivered fast. Accelerate your social proof and grow your audience.</p>
+            <div class="hero-badges">
+                <div class="badge">✓ Instant Delivery</div>
+                <div class="badge">✓ Real Engagement</div>
+                <div class="badge">✓ Secure Checkout</div>
+                <div class="badge">✓ 24/7 Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YOUTUBE VIEWS -->
+    <section class="packages-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="platform-icon">▶️</div>
+                <h2>YouTube Views</h2>
+                <p>Boost your video reach and get discovered by new audiences</p>
+            </div>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="quantity">10,000</div>
+                    <div class="quantity-label">YouTube Views</div>
+                    <div class="price">$149</div>
+                    <div class="price-note">One-time payment</div>
+                    <ul class="package-features">
+                        <li>High-retention views</li>
+                        <li>Gradual, natural delivery</li>
+                        <li>Boosts algorithm ranking</li>
+                        <li>Safe for monetized channels</li>
+                    </ul>
+                    <button class="buy-btn" onclick="buyPackage('youtube-views-10k', 'YouTube Views — 10,000', 149)">Buy Now</button>
+                </div>
+
+                <div class="package-card popular">
+                    <div class="popular-badge">BEST VALUE</div>
+                    <div class="quantity">50,000</div>
+                    <div class="quantity-label">YouTube Views</div>
+                    <div class="price">$599</div>
+                    <div class="price-note">One-time payment</div>
+                    <ul class="package-features">
+                        <li>High-retention views</li>
+                        <li>Gradual, natural delivery</li>
+                        <li>Boosts algorithm ranking</li>
+                        <li>Safe for monetized channels</li>
+                        <li>Priority delivery</li>
+                    </ul>
+                    <button class="buy-btn gold" onclick="buyPackage('youtube-views-50k', 'YouTube Views — 50,000', 599)">Buy Now</button>
+                </div>
+
+                <div class="package-card">
+                    <div class="quantity">100,000</div>
+                    <div class="quantity-label">YouTube Views</div>
+                    <div class="price">$999</div>
+                    <div class="price-note">One-time payment</div>
+                    <ul class="package-features">
+                        <li>High-retention views</li>
+                        <li>Gradual, natural delivery</li>
+                        <li>Boosts algorithm ranking</li>
+                        <li>Safe for monetized channels</li>
+                        <li>Priority delivery</li>
+                        <li>Dedicated account manager</li>
+                    </ul>
+                    <button class="buy-btn" onclick="buyPackage('youtube-views-100k', 'YouTube Views — 100,000', 999)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- INSTAGRAM FOLLOWERS -->
+    <section class="packages-section bg-gray">
+        <div class="container">
+            <div class="section-header">
+                <div class="platform-icon">📸</div>
+                <h2>Instagram Followers</h2>
+                <p>Grow your Instagram presence and build credibility with real followers</p>
+            </div>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="quantity">1,000</div>
+                    <div class="quantity-label">Instagram Followers</div>
+                    <div class="price">$49</div>
+                    <div class="price-note">One-time payment</div>
+                    <ul class="package-features">
+                        <li>Real-looking profiles</li>
+                        <li>Gradual delivery (3–7 days)</li>
+                        <li>No password required</li>
+                        <li>30-day refill guarantee</li>
+                    </ul>
+                    <button class="buy-btn" onclick="buyPackage('instagram-followers-1k', 'Instagram Followers — 1,000', 49)">Buy Now</button>
+                </div>
+
+                <div class="package-card popular">
+                    <div class="popular-badge">MOST POPULAR</div>
+                    <div class="quantity">5,000</div>
+                    <div class="quantity-label">Instagram Followers</div>
+                    <div class="price">$199</div>
+                    <div class="price-note">One-time payment</div>
+                    <ul class="package-features">
+                        <li>Real-looking profiles</li>
+                        <li>Gradual delivery (7–14 days)</li>
+                        <li>No password required</li>
+                        <li>30-day refill guarantee</li>
+                        <li>Engagement boost included</li>
+                    </ul>
+                    <button class="buy-btn gold" onclick="buyPackage('instagram-followers-5k', 'Instagram Followers — 5,000', 199)">Buy Now</button>
+                </div>
+
+                <div class="package-card">
+                    <div class="quantity">10,000</div>
+                    <div class="quantity-label">Instagram Followers</div>
+                    <div class="price">$349</div>
+                    <div class="price-note">One-time payment</div>
+                    <ul class="package-features">
+                        <li>Real-looking profiles</li>
+                        <li>Gradual delivery (14–21 days)</li>
+                        <li>No password required</li>
+                        <li>30-day refill guarantee</li>
+                        <li>Engagement boost included</li>
+                        <li>Dedicated account manager</li>
+                    </ul>
+                    <button class="buy-btn" onclick="buyPackage('instagram-followers-10k', 'Instagram Followers — 10,000', 349)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- TIKTOK VIEWS -->
+    <section class="packages-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="platform-icon">🎵</div>
+                <h2>TikTok Views</h2>
+                <p>Get your TikTok videos discovered and go viral faster</p>
+            </div>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="quantity">10,000</div>
+                    <div class="quantity-label">TikTok Views</div>
+                    <div class="price">$79</div>
+                    <div class="price-note">One-time payment</div>
+                    <ul class="package-features">
+                        <li>High watch-time views</li>
+                        <li>Fast delivery (24–48 hrs)</li>
+                        <li>Boosts For You page ranking</li>
+                        <li>Safe for all accounts</li>
+                    </ul>
+                    <button class="buy-btn" onclick="buyPackage('tiktok-views-10k', 'TikTok Views — 10,000', 79)">Buy Now</button>
+                </div>
+
+                <div class="package-card popular">
+                    <div class="popular-badge">BEST VALUE</div>
+                    <div class="quantity">50,000</div>
+                    <div class="quantity-label">TikTok Views</div>
+                    <div class="price">$299</div>
+                    <div class="price-note">One-time payment</div>
+                    <ul class="package-features">
+                        <li>High watch-time views</li>
+                        <li>Fast delivery (48–72 hrs)</li>
+                        <li>Boosts For You page ranking</li>
+                        <li>Safe for all accounts</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <button class="buy-btn gold" onclick="buyPackage('tiktok-views-50k', 'TikTok Views — 50,000', 299)">Buy Now</button>
+                </div>
+
+                <div class="package-card">
+                    <div class="quantity">100,000</div>
+                    <div class="quantity-label">TikTok Views</div>
+                    <div class="price">$499</div>
+                    <div class="price-note">One-time payment</div>
+                    <ul class="package-features">
+                        <li>High watch-time views</li>
+                        <li>Fast delivery (72–96 hrs)</li>
+                        <li>Boosts For You page ranking</li>
+                        <li>Safe for all accounts</li>
+                        <li>Priority support</li>
+                        <li>Dedicated account manager</li>
+                    </ul>
+                    <button class="buy-btn" onclick="buyPackage('tiktok-views-100k', 'TikTok Views — 100,000', 499)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- YOUTUBE SUBSCRIBERS -->
+    <section class="packages-section bg-gray">
+        <div class="container">
+            <div class="section-header">
+                <div class="platform-icon">🔔</div>
+                <h2>YouTube Subscribers</h2>
+                <p>Build your subscriber base and unlock YouTube monetization faster</p>
+            </div>
+            <div class="packages-grid two-col">
+                <div class="package-card">
+                    <div class="quantity">1,000</div>
+                    <div class="quantity-label">YouTube Subscribers</div>
+                    <div class="price">$199</div>
+                    <div class="price-note">One-time payment</div>
+                    <ul class="package-features">
+                        <li>Real-looking subscriber accounts</li>
+                        <li>Gradual delivery (7–14 days)</li>
+                        <li>Helps reach monetization threshold</li>
+                        <li>30-day refill guarantee</li>
+                    </ul>
+                    <button class="buy-btn" onclick="buyPackage('youtube-subscribers-1k', 'YouTube Subscribers — 1,000', 199)">Buy Now</button>
+                </div>
+
+                <div class="package-card popular">
+                    <div class="popular-badge">MOST POPULAR</div>
+                    <div class="quantity">5,000</div>
+                    <div class="quantity-label">YouTube Subscribers</div>
+                    <div class="price">$799</div>
+                    <div class="price-note">One-time payment</div>
+                    <ul class="package-features">
+                        <li>Real-looking subscriber accounts</li>
+                        <li>Gradual delivery (14–21 days)</li>
+                        <li>Helps reach monetization threshold</li>
+                        <li>30-day refill guarantee</li>
+                        <li>Dedicated account manager</li>
+                    </ul>
+                    <button class="buy-btn gold" onclick="buyPackage('youtube-subscribers-5k', 'YouTube Subscribers — 5,000', 799)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUARANTEE -->
+    <section class="guarantee">
+        <div class="container">
+            <h2>Your Order is Protected</h2>
+            <p>We stand behind every package we deliver. Your purchase comes with our full satisfaction guarantee.</p>
+            <div class="guarantee-points">
+                <div class="guarantee-point">
+                    <div class="icon">🔒</div>
+                    <p>Secure SSL checkout</p>
+                </div>
+                <div class="guarantee-point">
+                    <div class="icon">⚡</div>
+                    <p>Fast delivery</p>
+                </div>
+                <div class="guarantee-point">
+                    <div class="icon">🔄</div>
+                    <p>30-day refill guarantee</p>
+                </div>
+                <div class="guarantee-point">
+                    <div class="icon">🛡️</div>
+                    <p>Account-safe methods</p>
+                </div>
+                <div class="guarantee-point">
+                    <div class="icon">💬</div>
+                    <p>24/7 support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#services">Services</a>
+                <a href="packages.html">Packages</a>
+                <a href="index.html#contact">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <p>&copy; 2026 First Page Strategy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="error-toast"></div>
+
+    <script>
+        const BACKEND_URL = 'https://first-page-strategy.onrender.com';
+
+        async function buyPackage(packageType, packageName, amount) {
+            // Find the button that was clicked and show loading state
+            const buttons = document.querySelectorAll('.buy-btn');
+            let clickedBtn = null;
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(`'${packageType}'`)) {
+                    clickedBtn = btn;
+                }
+            });
+
+            if (clickedBtn) {
+                clickedBtn.disabled = true;
+                clickedBtn.innerHTML = '<span class="spinner"></span>Processing...';
+            }
+
+            try {
+                const response = await fetch(BACKEND_URL + '/create-package-checkout', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ package_type: packageType, package_name: packageName, amount: amount })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                if (data.url) {
+                    window.location.href = data.url;
+                } else {
+                    throw new Error('No checkout URL received');
+                }
+
+            } catch (error) {
+                console.error('Checkout error:', error);
+                showError(error.message || 'Something went wrong. Please try again.');
+                if (clickedBtn) {
+                    clickedBtn.disabled = false;
+                    clickedBtn.textContent = 'Buy Now';
+                }
+            }
+        }
+
+        function showError(message) {
+            const toast = document.getElementById('error-toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 5000);
+        }
+    </script>
+</body>
+</html>

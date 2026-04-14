@@ -118,6 +118,52 @@ def create_checkout_session():
         return jsonify({'error': str(e)}), 500
 
 # =============================================================================
+# PACKAGE CHECKOUT (one-time payment)
+# =============================================================================
+
+@app.route('/create-package-checkout', methods=['POST'])
+def create_package_checkout():
+    """Create a Stripe Checkout session for a social media engagement package (one-time payment)."""
+    try:
+        data = request.get_json() or {}
+        package_type = data.get('package_type', '').strip()
+        package_name = data.get('package_name', '').strip()
+        amount = data.get('amount', 0)
+
+        if not package_type or not package_name or not amount:
+            return jsonify({'error': 'Missing required fields: package_type, package_name, amount'}), 400
+
+        amount_cents = int(float(amount) * 100)
+        if amount_cents <= 0:
+            return jsonify({'error': 'Invalid amount'}), 400
+
+        checkout_session = stripe.checkout.Session.create(
+            payment_method_types=['card'],
+            line_items=[{
+                'price_data': {
+                    'currency': 'usd',
+                    'product_data': {
+                        'name': package_name,
+                        'description': f'Social media engagement — {package_type}',
+                    },
+                    'unit_amount': amount_cents,
+                },
+                'quantity': 1,
+            }],
+            mode='payment',
+            success_url=DOMAIN + '/package-success.html?session_id={CHECKOUT_SESSION_ID}',
+            cancel_url=DOMAIN + '/packages.html',
+            metadata={
+                'purchase_type': 'package',
+                'package_type': package_type,
+                'package_name': package_name,
+            }
+        )
+        return jsonify({'url': checkout_session.url})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+# =============================================================================
 # STRIPE WEBHOOK
 # =============================================================================
 
@@ -126,7 +172,7 @@ def webhook():
     """Handle Stripe webhook events."""
     payload = request.data
     sig_header = request.headers.get('Stripe-Signature')
-    
+
     try:
         event = stripe.Webhook.construct_event(
             payload, sig_header, STRIPE_WEBHOOK_SECRET
@@ -135,31 +181,44 @@ def webhook():
         return jsonify({'error': 'Invalid payload'}), 400
     except stripe.error.SignatureVerificationError:
         return jsonify({'error': 'Invalid signature'}), 400
-    
+
     # Handle events
     if event['type'] == 'checkout.session.completed':
         session = event['data']['object']
-        customer_id = session.get('customer')
-        email = session.get('customer_email')
-        plan = session.get('metadata', {}).get('plan', 'starter')
-        subscription_id = session.get('subscription')
-        
-        if customer_id and email:
-            try:
-                init_db()
-                add_client_from_stripe(customer_id, email, plan, subscription_id)
-                print(f"Client created: {email} - {plan}")
-            except Exception as e:
-                print(f"Error creating client: {e}")
-    
+        metadata = session.get('metadata', {})
+        purchase_type = metadata.get('purchase_type', '')
+
+        if purchase_type == 'package':
+            # One-time package purchase
+            package_type = metadata.get('package_type', '')
+            package_name = metadata.get('package_name', '')
+            customer_details = session.get('customer_details') or {}
+            email = customer_details.get('email', '') or session.get('customer_email', '')
+            amount_total = session.get('amount_total', 0)
+            print(f"Package purchased: {package_name} ({package_type}) by {email} for ${amount_total/100:.2f}")
+        else:
+            # Subscription purchase
+            customer_id = session.get('customer')
+            email = session.get('customer_email')
+            plan = metadata.get('plan', 'starter')
+            subscription_id = session.get('subscription')
+
+            if customer_id and email:
+                try:
+                    init_db()
+                    add_client_from_stripe(customer_id, email, plan, subscription_id)
+                    print(f"Client created: {email} - {plan}")
+                except Exception as e:
+                    print(f"Error creating client: {e}")
+
     elif event['type'] == 'customer.subscription.updated':
         subscription = event['data']['object']
         print(f"Subscription updated: {subscription.id}")
-    
+
     elif event['type'] == 'customer.subscription.deleted':
         subscription = event['data']['object']
         print(f"Subscription cancelled: {subscription.id}")
-    
+
     return jsonify({'status': 'success'})
 
 def add_client_from_stripe(customer_id, email, plan, subscription_id):
@@ -207,6 +266,14 @@ def success():
 @app.route('/pricing.html')
 def pricing():
     return send_from_directory('.', 'pricing.html')
+
+@app.route('/packages.html')
+def packages():
+    return send_from_directory('.', 'packages.html')
+
+@app.route('/package-success.html')
+def package_success():
+    return send_from_directory('.', 'package_success.html')
 
 # =============================================================================
 # STRIPE CONFIG
