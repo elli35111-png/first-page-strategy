@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First Page Strategy | AI-Powered Global News Network — 50+ Videos Daily</title>
+  <meta name="description" content="First Page Strategy is a global AI-powered content network. Five regional bureaus produce 50+ videos and articles daily across finance, AI, tech, and lifestyle. Fully automated. No human bottleneck.">
+  <meta name="keywords" content="AI news, finance news, content automation, video production, global news, YouTube automation, AI content creation, digital marketing, business news">
+  <meta name="author" content="MadisonJade Pty Ltd">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://firstpagestrategy.org/">
+  <meta property="og:title" content="First Page Strategy | AI-Powered Global News Network">
+  <meta property="og:description" content="Five regional bureaus. 29 AI agents. 50+ videos daily. The world's most powerful autonomous content machine — covering AI, finance, markets, and global news.">
+  <meta property="og:image" content="https://firstpagestrategy.org/og-image.png">
+  <meta property="og:site_name" content="First Page Strategy">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@firstpagestrategy">
+  <meta name="twitter:title" content="First Page Strategy | AI-Powered Global News Network">
+  <meta name="twitter:description" content="Five regional bureaus. 29 AI agents. 50+ videos daily. Fully autonomous content.">
+  <meta name="twitter:image" content="https://firstpagestrategy.org/og-image.png">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://firstpagestrategy.org/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'><rect width='42' height='42' rx='10' fill='%230F1E35'/><text x='21' y='30' font-size='24' font-weight='bold' fill='white' text-anchor='middle'>1</text></svg>">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "First Page Strategy",
+    "url": "https://firstpagestrategy.org",
+    "logo": "https://firstpagestrategy.org/logo.png",
+    "description": "AI-powered global news and content network. Five bureaus, 29 agents, 50+ videos daily.",
+    "founder": {
+      "@type": "Person",
+      "name": "Ilija Cakar"
+    },
+    "knowsAbout": ["AI", "Finance", "Global News", "Content Automation", "YouTube"],
+    "sameAs": [
+      "https://youtube.com/@firstpagestrategytv",
+      "https://www.linkedin.com/company/first-page-strategy"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #0A1628;
+      --navy-deep: #060D18;
+      --navy-mid: #0F1E35;
+      --teal: #00D4AA;
+      --teal-dim: #00A888;
+      --teal-glow: rgba(0,212,170,0.15);
+      --white: #FFFFFF;
+      --off-white: #E8EDF5;
+      --text-dim: #6B7A99;
+      --amber: #FFB84D;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy-deep);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ─── Animations ─── */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 30px rgba(0,212,170,0.3); }
+      50% { box-shadow: 0 0 60px rgba(0,212,170,0.6); }
+    }
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes line-grow {
+      from { width: 0; }
+      to { width: 60px; }
+    }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes hero-rise {
+      from { opacity: 0; transform: translateY(60px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orb-float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* ─── Navigation ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 60px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(6,13,24,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 42px;
+      height: 42px;
+      position: relative;
+    }
+
+    .nav-logo-mark svg { width: 42px; height: 42px; }
+
+    .nav-logo-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo-sub {
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--teal);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--teal) !important;
+      color: var(--navy-deep) !important;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 700 !important;
+      transition: all 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--white) !important;
+      transform: translateY(-1px);
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 60px 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* Grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,170,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,170,0.03) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    /* Orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: orb-float 20s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,212,170,0.12), transparent 70%);
+      top: -200px; right: -100px;
+      animation-delay: 0s;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,168,136,0.08), transparent 70%);
+      bottom: -100px; left: -100px;
+      animation-delay: -7s;
+    }
+    .orb-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,184,77,0.05), transparent 70%);
+      top: 40%; left: 30%;
+      animation-delay: -14s;
+    }
+
+    /* Globe SVG */
+    .hero-globe {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 55vw;
+      max-width: 800px;
+      opacity: 0.15;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    /* Floating stats */
+    .hero-stat {
+      position: absolute;
+      background: rgba(15,30,53,0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0,212,170,0.2);
+      border-radius: 12px;
+      padding: 14px 20px;
+      animation: hero-rise 0.8s ease-out forwards;
+      opacity: 0;
+    }
+    .hero-stat:nth-child(1) { top: 25%; right: 8%; animation-delay: 0.3s; }
+    .hero-stat:nth-child(2) { top: 45%; right: 15%; animation-delay: 0.5s; }
+    .hero-stat:nth-child(3) { top: 65%; right: 5%; animation-delay: 0.7s; }
+
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Hero Content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,212,170,0.08);
+      border: 1px solid rgba(0,212,170,0.25);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: hero-rise 0.6s ease-out 0.1s forwards;
+      opacity: 0;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--teal);
+      border-radius: 50%;
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+      animation: hero-rise 0.8s ease-out 0.2s forwards;
+      opacity: 0;
+    }
+
+    .hero h1 .teal { color: var(--teal); }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text-dim);
+      max-width: 540px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      animation: hero-rise 0.8s ease-out 0.4s forwards;
+      opacity: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: hero-rise 0.8s ease-out 0.6s forwards;
+      opacity: 0;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--navy-deep);
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,212,170,0.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.25);
+    }
+
+    /* ─── Ticker ─── */
+    .ticker-wrap {
+      background: var(--navy);
+      border-top: 1px solid rgba(0,212,170,0.15);
+      border-bottom: 1px solid rgba(0,212,170,0.15);
+      overflow: hidden;
+      height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-label {
+      background: var(--teal);
+      color: var(--navy-deep);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0 20px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .ticker-track {
+      display: flex;
+      animation: ticker-scroll 40s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 32px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--off-white);
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .ticker-item .up { color: var(--teal); }
+    .ticker-item .down { color: #FF6B6B; }
+
+    /* ─── Sections ─── */
+    section { padding: 100px 60px; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-dim);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+
+    /* ─── Global Network ─── */
+    .network { background: var(--navy); }
+    .network-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 60px;
+    }
+
+    .region-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .region-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--teal);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .region-card:hover { border-color: rgba(0,212,170,0.3); transform: translateY(-4px); }
+    .region-card:hover::before { transform: scaleX(1); }
+
+    .region-flag {
+      font-size: 36px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .region-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .region-focus {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    .region-stat {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .region-stat-label {
+      font-size: 10px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ─── Services ─── */
+    .services { background: var(--navy-deep); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 60px;
+    }
+
+    .service-card {
+      background: rgba(15,30,53,0.6);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 36px 28px;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .service-card:hover {
+      border-color: rgba(0,212,170,0.3);
+      background: rgba(15,30,53,0.9);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--teal-glow);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    .service-tag {
+      display: inline-block;
+      background: rgba(0,212,170,0.08);
+      border: 1px solid rgba(0,212,170,0.2);
+      border-radius: 100px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--teal);
+      margin-top: 14px;
+    }
+
+    /* ─── Stats Bar ─── */
+    .stats-bar {
+      background: var(--navy);
+      padding: 60px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .big-stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    .big-stat-number .teal { color: var(--teal); }
+
+    .big-stat-label {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 8px;
+    }
+
+    /* ─── Platforms ─── */
+    .platforms { background: var(--navy-deep); }
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-top: 60px;
+    }
+
+    .platform-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 24px 16px;
+      text-align: center;
+      transition: all 0.25s;
+    }
+
+    .platform-card:hover {
+      border-color: rgba(0,212,170,0.35);
+      transform: translateY(-3px);
+    }
+
+    .platform-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .platform-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .platform-status {
+      font-size: 10px;
+      color: var(--teal);
+      margin-top: 4px;
+    }
+
+    /* ─── Pricing ─── */
+    .pricing { background: var(--navy); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+      align-items: start;
+    }
+
+    .price-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 40px 32px;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .price-card.featured {
+      border-color: var(--teal);
+      background: linear-gradient(180deg, rgba(0,212,170,0.06) 0%, var(--navy-mid) 100%);
+      transform: scale(1.04);
+    }
+
+    .price-card:hover { border-color: rgba(0,212,170,0.4); }
+
+    .price-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--teal);
+      color: var(--navy-deep);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 16px;
+      border-radius: 100px;
+    }
+
+    .price-name {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    .price-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    .price-amount .teal { color: var(--teal); }
+
+    .price-period {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 28px;
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+
+    .price-features li {
+      font-size: 13px;
+      color: var(--off-white);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-features li::before {
+      content: '✓';
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .price-cta {
+      width: 100%;
+      text-align: center;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      display: block;
+      transition: all 0.2s;
+    }
+
+    .price-cta.primary {
+      background: var(--teal);
+      color: var(--navy-deep);
+    }
+    .price-cta.primary:hover { background: var(--white); }
+
+    .price-cta.secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--white);
+    }
+    .price-cta.secondary:hover { background: rgba(255,255,255,0.1); }
+
+    /* ─── CTA Section ─── */
+    .cta-section {
+      background: var(--navy-deep);
+      padding: 120px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section .orb {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,212,170,0.1), transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: orb-float 15s ease-in-out infinite;
+    }
+
+    .cta-section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section p {
+      font-size: 16px;
+      color: var(--text-dim);
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 60px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--text-dim);
+      max-width: 300px;
+      line-height: 1.7;
+      margin-top: 14px;
+    }
+
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li { margin-bottom: 8px; }
+
+    .footer-col a {
+      color: var(--off-white);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--teal); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 1024px) {
+      .hero-globe { display: none; }
+      .hero-stat { display: none; }
+      .network-grid { grid-template-columns: repeat(3, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .platforms-grid { grid-template-columns: repeat(3, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .price-card.featured { transform: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      nav .nav-links { display: none; }
+      section { padding: 60px 24px; }
+      .network-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 40px 24px; }
+      .platforms-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr; gap: 30px; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── Navigation ─── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="42" height="42" rx="10" fill="#0F1E35"/>
+        <path d="M21 8L21 34M21 8L12 17M21 8L30 17" stroke="#00D4AA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 28L21 34L28 28" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="21" cy="21" r="10" stroke="#00D4AA" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"/>
+      </svg>
+    </div>
+    <div>
+      <div class="nav-logo-text">First Page Strategy</div>
+      <span class="nav-logo-sub">Global News Network</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#network">Coverage</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- ─── Hero ─── -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Globe SVG -->
+    <svg class="hero-globe" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="400" cy="400" r="350" stroke="rgba(0,212,170,0.2)" stroke-width="1"/>
+      <circle cx="400" cy="400" r="280" stroke="rgba(0,212,170,0.15)" stroke-width="1"/>
+      <circle cx="400" cy="400" r="210" stroke="rgba(0,212,170,0.12)" stroke-width="1"/>
+      <circle cx="400" cy="400" r="140" stroke="rgba(0,212,170,0.1)" stroke-width="1"/>
+      <!-- Latitude lines -->
+      <ellipse cx="400" cy="400" rx="350" ry="100" stroke="rgba(0,212,170,0.08)" stroke-width="1"/>
+      <ellipse cx="400" cy="400" rx="350" ry="200" stroke="rgba(0,212,170,0.06)" stroke-width="1"/>
+      <ellipse cx="400" cy="400" rx="350" ry="300" stroke="rgba(0,212,170,0.05)" stroke-width="1"/>
+      <!-- Longitude lines -->
+      <ellipse cx="400" cy="400" rx="100" ry="350" stroke="rgba(0,212,170,0.08)" stroke-width="1"/>
+      <ellipse cx="400" cy="400" rx="200" ry="350" stroke="rgba(0,212,170,0.06)" stroke-width="1"/>
+      <ellipse cx="400" cy="400" rx="300" ry="350" stroke="rgba(0,212,170,0.05)" stroke-width="1"/>
+      <line x1="50" y1="400" x2="750" y2="400" stroke="rgba(0,212,170,0.1)" stroke-width="1"/>
+      <line x1="400" y1="50" x2="400" y2="750" stroke="rgba(0,212,170,0.1)" stroke-width="1"/>
+      <!-- Network nodes -->
+      <circle cx="280" cy="300" r="6" fill="#00D4AA" opacity="0.8"/>
+      <circle cx="520" cy="260" r="5" fill="#00D4AA" opacity="0.6"/>
+      <circle cx="350" cy="450" r="7" fill="#00D4AA" opacity="0.9"/>
+      <circle cx="480" cy="380" r="5" fill="#00D4AA" opacity="0.7"/>
+      <circle cx="220" cy="420" r="4" fill="#00D4AA" opacity="0.5"/>
+      <circle cx="560" cy="480" r="6" fill="#00D4AA" opacity="0.7"/>
+      <circle cx="400" cy="250" r="5" fill="#00D4AA" opacity="0.6"/>
+      <circle cx="300" cy="520" r="4" fill="#00D4AA" opacity="0.5"/>
+      <!-- Connecting lines -->
+      <line x1="280" y1="300" x2="520" y2="260" stroke="#00D4AA" stroke-width="0.5" opacity="0.3"/>
+      <line x1="520" y1="260" x2="480" y2="380" stroke="#00D4AA" stroke-width="0.5" opacity="0.3"/>
+      <line x1="480" y1="380" x2="350" y2="450" stroke="#00D4AA" stroke-width="0.5" opacity="0.3"/>
+      <line x1="350" y1="450" x2="220" y2="420" stroke="#00D4AA" stroke-width="0.5" opacity="0.3"/>
+      <line x1="220" y1="420" x2="280" y2="300" stroke="#00D4AA" stroke-width="0.5" opacity="0.3"/>
+      <line x1="280" y1="300" x2="400" y2="250" stroke="#00D4AA" stroke-width="0.5" opacity="0.3"/>
+      <line x1="400" y1="250" x2="560" y2="480" stroke="#00D4AA" stroke-width="0.5" opacity="0.3"/>
+      <line x1="560" y1="480" x2="350" y2="450" stroke="#00D4AA" stroke-width="0.5" opacity="0.3"/>
+      <!-- Center -->
+      <circle cx="400" cy="400" r="20" fill="rgba(0,212,170,0.15)" stroke="#00D4AA" stroke-width="1.5"/>
+      <circle cx="400" cy="400" r="8" fill="#00D4AA"/>
+    </svg>
+  </div>
+
+  <!-- Floating Stats -->
+  <div class="hero-stat">
+    <div class="stat-number">30–50</div>
+    <div class="stat-label">Videos Published Daily</div>
+  </div>
+  <div class="hero-stat">
+    <div class="stat-number">5</div>
+    <div class="stat-label">Global Bureaus</div>
+  </div>
+  <div class="hero-stat">
+    <div class="stat-number">24/7</div>
+    <div class="stat-label">Autonomous Operation</div>
+  </div>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Live — AI-Powered Newsroom
+    </div>
+    <h1>
+      The World's<br>
+      <span class="teal">Most Powerful</span><br>
+      Content Machine
+    </h1>
+    <p class="hero-desc">
+      A fully autonomous global content network. Five regional bureaus scan the world in real-time —
+      every AI model release, market move, and emerging trend captured the moment it breaks.
+      29 AI agents approve, produce, and publish 30–50 videos and articles every single day.
+      No human bottleneck. No creative block. Pure momentum.
+    </p>
+    <div class="hero-actions">
+      <a href="#network" class="btn-primary">
+        ▶ Watch It Work
+      </a>
+      <a href="#pricing" class="btn-secondary">
+        See Pricing
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Ticker ─── -->
+    <div class="ticker-wrap">
+      <div class="ticker-label">Live</div>
+      <div class="ticker-track">
+        <span class="ticker-item">🤖 GPT-5 Release Imminent — Markets React</span>
+        <span class="ticker-item">📺 Next Video in <strong>00:14:22</strong></span>
+        <span class="ticker-item">🌎 5 Bureaus Active</span>
+        <span class="ticker-item">✅ 47 Videos Published Today</span>
+        <span class="ticker-item">📝 23 Articles Live</span>
+        <span class="ticker-item">🛡️ Opus 4.7 — All Clear</span>
+        <span class="ticker-item">🤖 GPT-5 Release Imminent — Markets React</span>
+        <span class="ticker-item">📺 Next Video in <strong>00:14:22</strong></span>
+        <span class="ticker-item">🌎 5 Bureaus Active</span>
+        <span class="ticker-item">✅ 47 Videos Published Today</span>
+        <span class="ticker-item">📝 23 Articles Live</span>
+        <span class="ticker-item">🛡️ Opus 4.7 — All Clear</span>
+      </div>
+    </div>
+
+<!-- ─── Global Network ─── -->
+<section class="network" id="network">
+  <div class="section-label">Global Coverage</div>
+  <h2 class="section-title">Five Bureaus.<br>One Unified Newsroom.</h2>
+  <p class="section-desc">
+    Our regional intelligence agents scan every corner of the globe — AI model releases, market moves,
+    breaking trends, and emerging stories. Five bureaus, one unified newsroom. Every story, every trend,
+    every opportunity — captured the moment it breaks.
+  </p>
+
+  <div class="network-grid">
+    <div class="region-card">
+      <span class="region-flag">🇺🇸</span>
+      <div class="region-name">United States</div>
+      <div class="region-focus">AI Tools · Markets · Finance</div>
+      <div class="region-stat">FPS TV USA</div>
+      <div class="region-stat-label">YouTube Channel</div>
+    </div>
+    <div class="region-card">
+      <span class="region-flag">🇬🇧</span>
+      <div class="region-name">United Kingdom</div>
+      <div class="region-focus">EU Markets · AI Regulation · Finance</div>
+      <div class="region-stat">FPS TV UK</div>
+      <div class="region-stat-label">YouTube Channel</div>
+    </div>
+    <div class="region-card">
+      <span class="region-flag">🇮🇳</span>
+      <div class="region-name">India</div>
+      <div class="region-focus">Desi AI · Markets · Tech & Lifestyle</div>
+      <div class="region-stat">FPS TV India</div>
+      <div class="region-stat-label">YouTube Channel</div>
+    </div>
+    <div class="region-card">
+      <span class="region-flag">🇦🇺</span>
+      <div class="region-name">Australia</div>
+      <div class="region-focus">ASX · AI for Business · Lifestyle</div>
+      <div class="region-stat">FPS TV Australia</div>
+      <div class="region-stat-label">YouTube Channel</div>
+    </div>
+    <div class="region-card">
+      <span class="region-flag">🌐</span>
+      <div class="region-name">Global</div>
+      <div class="region-focus">AI Model Releases · World Economy</div>
+      <div class="region-stat">FPS TV Global</div>
+      <div class="region-stat-label">YouTube Channel</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── How It Works ─── -->
+<section class="services" id="services">
+  <div class="section-label">The Machine</div>
+  <h2 class="section-title">From Trend to Publish<br>in Under 60 Minutes</h2>
+  <p class="section-desc">
+    Our 29-agent pipeline is fully autonomous. Intelligence → Approval → Production → Compliance → Distribution.
+    No human bottleneck. No creative fatigue. It runs while you sleep.
+  </p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🕵️</div>
+      <h3>Intelligence Layer</h3>
+      <p>Six trend-scanning agents monitor YouTube, Twitter/X, Google Trends, Reddit, SERPs, and global news in real-time. Nothing escapes the net.</p>
+      <span class="service-tag">6 Active Agents</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧠</div>
+      <h3>Editorial Brain</h3>
+      <p>Three Editorial Directors — one per lane — approve every topic. AI evaluates view potential, CPM, and trend direction. Only the highest-scoring content proceeds.</p>
+      <span class="service-tag">3 AI Editors</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <h3>Production Factory</h3>
+      <p>Three parallel lanes. Each topic spawns an article, a full YouTube video script, a short-form clip, and social copy — simultaneously. 30-50 videos a day isn't a target. It's the floor.</p>
+      <span class="service-tag">12 Production Agents</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛡️</div>
+      <h3>Compliance Gate</h3>
+      <p>Opus 4.7 reviews every piece of content before it goes live. Legal, brand safety, factual accuracy — all automated. Flagged content is revised and resubmitted without human intervention.</p>
+      <span class="service-tag">Zero Human Review</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📡</div>
+      <h3>Global Distribution</h3>
+      <p>Content publishes simultaneously to YouTube, WordPress, LinkedIn, X, Instagram, TikTok, Facebook, Blogger, and Reddit. Every platform, every time, automatically.</p>
+      <span class="service-tag">9 Platforms</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Analytics & Learning</h3>
+      <p>Performance is tracked per bureau, per lane, per topic. The system learns what works and allocates resources accordingly. View counts, CPM, engagement — all measured in real-time.</p>
+      <span class="service-tag">Live Dashboard</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Stats Bar ─── -->
+<div class="stats-bar">
+  <div>
+    <div class="big-stat-number"><span class="teal">29</span></div>
+    <div class="big-stat-label">AI Agents</div>
+  </div>
+  <div>
+    <div class="big-stat-number"><span class="teal">30–50</span></div>
+    <div class="big-stat-label">Videos Per Day</div>
+  </div>
+  <div>
+    <div class="big-stat-number"><span class="teal">5</span></div>
+    <div class="big-stat-label">Global Bureaus</div>
+  </div>
+  <div>
+    <div class="big-stat-number"><span class="teal">24/7</span></div>
+    <div class="big-stat-label">Autonomous</div>
+  </div>
+</div>
+
+<!-- ─── Platforms ─── -->
+<section class="platforms" id="platforms">
+  <div class="section-label">Distribution</div>
+  <h2 class="section-title">Every Platform.<br>Every Time.</h2>
+  <p class="section-desc">Content flows to every major platform simultaneously. No manual posting. No scheduling conflicts. The machine does it all.</p>
+
+  <div class="platforms-grid">
+    <div class="platform-card">
+      <span class="platform-icon">📺</span>
+      <div class="platform-name">YouTube</div>
+      <div class="platform-status">● Live</div>
+    </div>
+    <div class="platform-card">
+      <span class="platform-icon">🔗</span>
+      <div class="platform-name">LinkedIn</div>
+      <div class="platform-status">● Live</div>
+    </div>
+    <div class="platform-card">
+      <span class="platform-icon">✖</span>
+      <div class="platform-name">X / Twitter</div>
+      <div class="platform-status">● Live</div>
+    </div>
+    <div class="platform-card">
+      <span class="platform-icon">📸</span>
+      <div class="platform-name">Instagram</div>
+      <div class="platform-status">● Live</div>
+    </div>
+    <div class="platform-card">
+      <span class="platform-icon">🎵</span>
+      <div class="platform-name">TikTok</div>
+      <div class="platform-status">● Live</div>
+    </div>
+    <div class="platform-card">
+      <span class="platform-icon">📘</span>
+      <div class="platform-name">Facebook</div>
+      <div class="platform-status">● Live</div>
+    </div>
+    <div class="platform-card">
+      <span class="platform-icon">🌙</span>
+      <div class="platform-name">Blogger</div>
+      <div class="platform-status">● Live</div>
+    </div>
+    <div class="platform-card">
+      <span class="platform-icon">🔴</span>
+      <div class="platform-name">Reddit</div>
+      <div class="platform-status">● Live</div>
+    </div>
+    <div class="platform-card">
+      <span class="platform-icon">📝</span>
+      <div class="platform-name">WordPress</div>
+      <div class="platform-status">● Live</div>
+    </div>
+    <div class="platform-card">
+      <span class="platform-icon">📰</span>
+      <div class="platform-name">Substack</div>
+      <div class="platform-status">● Live</div>
+    </div>
+    <div class="platform-card">
+      <span class="platform-icon">🎬</span>
+      <div class="platform-name">YouTube Shorts</div>
+      <div class="platform-status">● Live</div>
+    </div>
+    <div class="platform-card">
+      <span class="platform-icon">📌</span>
+      <div class="platform-name">Tumblr</div>
+      <div class="platform-status">● Live</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Pricing ─── -->
+<section class="pricing" id="pricing">
+  <div class="section-label">Authority Packages</div>
+  <h2 class="section-title">Build Your Authority Footprint.<br>Scale With FPS SocialCaster™.</h2>
+  <p class="section-desc">Monthly authority, search visibility, and social distribution packages for founders, professionals, and brands that need a stronger trusted footprint.</p>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-name">Authority Starter™</div>
+      <div class="price-amount"><span class="teal">997</span></div>
+      <div class="price-period">AUD per month</div>
+      <ul class="price-features">
+        <li>1 Keyword War Room target/month</li>
+        <li>1 Google-ready authority article/month</li>
+        <li>1 FPS SocialCaster™ social pack/month</li>
+        <li>2 LinkedIn authority posts/month</li>
+        <li>Basic search presence review</li>
+        <li>Monthly email report</li>
+      </ul>
+      <a href="/checkout.html?plan=authority_starter" class="price-cta secondary">Start Authority Starter™</a>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-badge">Most Popular</div>
+      <div class="price-name">Authority Growth™</div>
+      <div class="price-amount"><span class="teal">1,997</span></div>
+      <div class="price-period">AUD per month</div>
+      <ul class="price-features">
+        <li>3 Keyword War Room targets/month</li>
+        <li>3 Google-ready authority articles/month</li>
+        <li>3 FPS SocialCaster™ social packs/month</li>
+        <li>8 LinkedIn authority posts/month</li>
+        <li>4 X/Threads short authority posts/month</li>
+        <li>Monthly content cluster plan</li>
+        <li>Monthly strategy call</li>
+      </ul>
+      <a href="/checkout.html?plan=authority_growth" class="price-cta primary">Start Authority Growth™</a>
+    </div>
+
+    <div class="price-card">
+      <div class="price-name">Authority Dominance™</div>
+      <div class="price-amount"><span class="teal">4,997</span></div>
+      <div class="price-period">AUD per month</div>
+      <ul class="price-features">
+        <li>8 Keyword War Room targets/month</li>
+        <li>8 Google-ready authority articles/month</li>
+        <li>8 FPS SocialCaster™ social packs/month</li>
+        <li>16 LinkedIn authority posts/month</li>
+        <li>4 Blogger/Tumblr support posts/month</li>
+        <li>Monthly search and competitor map</li>
+        <li>Weekly strategy session</li>
+      </ul>
+      <a href="/checkout.html?plan=authority_dominance" class="price-cta secondary">Start Authority Dominance™</a>
+    </div>
+
+    <div class="price-card">
+      <div class="price-name">Global Authority Network™</div>
+      <div class="price-amount"><span class="teal">9,997</span></div>
+      <div class="price-period">AUD per month</div>
+      <ul class="price-features">
+        <li>20 Keyword War Room targets/month</li>
+        <li>12+ Google-ready authority articles/month</li>
+        <li>12+ FPS SocialCaster™ social packs/month</li>
+        <li>30+ LinkedIn/X/Threads posts/month</li>
+        <li>Founder/entity profile content cluster</li>
+        <li>Monthly reputation/search risk review</li>
+        <li>Optional avatar/video plan via FPS TV</li>
+      </ul>
+      <a href="/checkout.html?plan=global_authority_network" class="price-cta secondary">Start Global Authority™</a>
+    </div>
+  </div>
+
+  <p class="section-desc" style="margin-top: 42px; font-size: 14px;">
+    First Page Strategy™ does not guarantee rankings, removals, or search engine outcomes. We build high-quality publishing assets, distribution systems, and indexing workflows designed to improve visibility and authority over time.
+  </p>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-section" id="contact">
+  <div class="orb"></div>
+  <h2>Ready to <span class="teal">Own Page One</span><br>Every Time?</h2>
+  <p>Join the newsroom that never sleeps. Get a custom strategy built for your business in 48 hours.</p>
+  <div class="hero-actions" style="justify-content: center; animation: none; opacity: 1;">
+    <a href="mailto:hello@firstpagestrategy.com" class="btn-primary">
+      📬 hello@firstpagestrategy.com
+    </a>
+  </div>
+</section>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom: 4px;">
+        <div class="nav-logo-mark">
+          <svg viewBox="0 0 42 42" fill="none">
+            <rect width="42" height="42" rx="10" fill="#0F1E35"/>
+            <path d="M21 8L21 34M21 8L12 17M21 8L30 17" stroke="#00D4AA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 28L21 34L28 28" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="nav-logo-text">First Page Strategy</div>
+          <span class="nav-logo-sub">Global News Network</span>
+        </div>
+      </a>
+      <p>The world's most powerful AI-powered content and SEO agency. Five global bureaus. 29 agents. 30-50 videos a day.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platforms</h4>
+      <ul>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">WordPress</a></li>
+        <li><a href="#">Substack</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Copyright © 2026 MadisonJade Pty Ltd. All rights reserved.</span>
+    <span>FixMyNameOnline™ and First Page Strategy™ are trademarks of MadisonJade Pty Ltd.</span>
+  </div>
+</footer>
+
+</body>
+</html>
