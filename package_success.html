@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | First Page Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a365d;
+            --navy-light: #2c5282;
+            --gold: #d69e2e;
+            --gold-light: #ecc94b;
+            --white: #ffffff;
+            --gray-50: #f7fafc;
+            --gray-100: #edf2f7;
+            --gray-200: #e2e8f0;
+            --gray-500: #718096;
+            --gray-700: #4a5568;
+            --gray-800: #2d3748;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--gray-800);
+            line-height: 1.6;
+            background: var(--gray-50);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* NAV */
+        nav {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--navy);
+        }
+
+        .logo span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--navy); }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .nav-cta:hover { background: var(--gold-light); }
+
+        /* SUCCESS SECTION */
+        .success-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 60px;
+        }
+
+        .success-card {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 60px 50px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            box-shadow: 0 8px 20px rgba(72, 187, 120, 0.3);
+        }
+
+        .success-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: none;
+            stroke: white;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .success-card h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .success-card p {
+            color: var(--gray-500);
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+        }
+
+        .order-details {
+            background: var(--gray-50);
+            border-radius: 10px;
+            padding: 24px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .order-details h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-500);
+            margin-bottom: 16px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 0.95rem;
+        }
+
+        .order-item:last-child { border-bottom: none; }
+
+        .order-item .label { color: var(--gray-700); }
+        .order-item .value { font-weight: 600; color: var(--navy); }
+
+        .timeline {
+            margin: 30px 0;
+        }
+
+        .timeline h3 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .timeline-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .timeline-step {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .step-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-content strong {
+            display: block;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 2px;
+        }
+
+        .step-content span {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 14px 36px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: background 0.2s, transform 0.2s;
+            margin: 10px 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--navy);
+            padding: 14px 36px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid var(--navy);
+            transition: all 0.2s;
+            margin: 10px 8px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .support-note {
+            margin-top: 30px;
+            padding-top: 24px;
+            border-top: 1px solid var(--gray-200);
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .support-note a {
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.7);
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer a { color: var(--gold); }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .success-card { padding: 40px 24px; }
+            .success-card h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">First Page <span>Strategy</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <a href="index.html#lead-magnet" class="nav-cta">Get Free Audit</a>
+        </div>
+    </nav>
+
+    <!-- SUCCESS -->
+    <section class="success-section">
+        <div class="success-card">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+
+            <h1>Order Confirmed!</h1>
+            <p>Thank you for your purchase. Your order has been received and we're already getting to work.</p>
+            <p id="email-note" style="font-size:0.9rem; margin-top: 6px;">A confirmation email will be sent to you shortly.</p>
+
+            <div class="order-details" id="order-details" style="display:none;">
+                <h3>Order Summary</h3>
+                <div class="order-item">
+                    <span class="label">Package</span>
+                    <span class="value" id="package-name">—</span>
+                </div>
+                <div class="order-item">
+                    <span class="label">Order ID</span>
+                    <span class="value" id="order-id">—</span>
+                </div>
+                <div class="order-item">
+                    <span class="label">Status</span>
+                    <span class="value" style="color:#38a169;">✓ Payment Received</span>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <h3>What Happens Next</h3>
+                <div class="timeline-steps">
+                    <div class="timeline-step">
+                        <div class="step-dot">1</div>
+                        <div class="step-content">
+                            <strong>Order Processing (Today)</strong>
+                            <span>Your order is queued and assigned to our delivery team.</span>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-dot">2</div>
+                        <div class="step-content">
+                            <strong>Delivery Begins (24–48 hrs)</strong>
+                            <span>We start delivering your views, followers, or subscribers gradually for natural growth.</span>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-dot">3</div>
+                        <div class="step-content">
+                            <strong>Full Delivery (3–7 days)</strong>
+                            <span>All units are delivered. You'll see the full increase on your account.</span>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-dot">4</div>
+                        <div class="step-content">
+                            <strong>30-Day Retention Guarantee</strong>
+                            <span>We monitor your account for 30 days and top up any drops at no cost.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <a href="packages.html" class="btn-primary">Order More Packages</a>
+                <a href="index.html" class="btn-secondary">Back to Home</a>
+            </div>
+
+            <div class="support-note">
+                Questions? Email us at <a href="mailto:support@firstpagestrategy.com">support@firstpagestrategy.com</a><br>
+                or reach out via the <a href="index.html#contact">contact form</a>.
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 First Page Strategy. All rights reserved. | <a href="index.html#contact">Contact</a></p>
+    </footer>
+
+    <script>
+        // Try to fetch session details from Stripe
+        const params = new URLSearchParams(window.location.search);
+        const sessionId = params.get('session_id');
+
+        if (sessionId) {
+            fetch('/stripe-config')
+                .then(r => r.json())
+                .then(config => {
+                    // Session ID available — show order ID
+                    document.getElementById('order-id').textContent = sessionId.substring(0, 20) + '...';
+                    document.getElementById('order-details').style.display = 'block';
+                })
+                .catch(() => {});
+        }
+    </script>
+</body>
+</html>

@@ -1,3 +1,7 @@
+
+# Copyright (c) 2026 MadisonJade Pty Ltd. All rights reserved.
+# FixMyNameOnline™ and First Page Strategy™ are trademarks of MadisonJade Pty Ltd.
+
 """
 First Page Strategy - Stripe Payment Backend
 Handles: Checkout session creation, webhooks, customer portal
@@ -21,23 +25,40 @@ STRIPE_PUBLISHABLE_KEY = os.environ.get('STRIPE_PUBLISHABLE_KEY', '')
 # Your domain
 DOMAIN = os.environ.get('DOMAIN', 'https://firstpagestrategy.com')
 
-# Pricing - must match Stripe Dashboard Price IDs
+# Pricing - dynamic Stripe Checkout products generated from this catalog
+# Public FPS language stays authority/search visibility focused.
 PRICES = {
-    'starter': {
-        'name': 'Starter Plan',
-        'amount': 49900,  # $499/month (in cents)
-        'description': '4 articles/month, LinkedIn/blog, basic SEO, 1 revision cycle'
+    'authority_starter': {
+        'name': 'First Page Strategy Authority Starter™',
+        'amount': 99700,
+        'currency': 'aud',
+        'description': '1 authority article, 1 SocialCaster pack, 2 LinkedIn authority posts, basic search presence review'
     },
-    'professional': {
-        'name': 'Professional Plan',
-        'amount': 99900,  # $999/month
-        'description': '8 articles/month, multi-platform, advanced SEO, 48hr turnaround, monthly call'
+    'authority_growth': {
+        'name': 'First Page Strategy Authority Growth™',
+        'amount': 199700,
+        'currency': 'aud',
+        'description': '3 authority articles, 3 SocialCaster packs, 8 LinkedIn authority posts, monthly strategy call'
     },
-    'enterprise': {
-        'name': 'Enterprise Plan',
-        'amount': 199900,  # $1,999/month
-        'description': '12 articles/month, guest posts, dedicated strategist, 24hr turnaround'
-    }
+    'authority_dominance': {
+        'name': 'First Page Strategy Authority Dominance™',
+        'amount': 499700,
+        'currency': 'aud',
+        'description': '8 authority articles, 8 SocialCaster packs, 16 LinkedIn authority posts, weekly strategy session'
+    },
+    'global_authority_network': {
+        'name': 'First Page Strategy Global Authority Network™',
+        'amount': 999700,
+        'currency': 'aud',
+        'description': 'Full authority footprint across search, social, and media with priority QC and weekly strategy'
+    },
+}
+
+# Backward-compatible aliases for old checkout links.
+PLAN_ALIASES = {
+    'starter': 'authority_starter',
+    'professional': 'authority_growth',
+    'enterprise': 'authority_dominance',
 }
 
 # =============================================================================
@@ -91,27 +112,32 @@ def create_checkout_session():
     """Create a Stripe Checkout session for subscription."""
     try:
         data = request.get_json() or {}
-        plan = data.get('plan', 'starter')
-        
-        price_data = PRICES.get(plan, PRICES['starter'])
-        
+        requested_plan = data.get('plan', 'authority_growth')
+        plan = PLAN_ALIASES.get(requested_plan, requested_plan)
+        price_data = PRICES.get(plan)
+        if not price_data:
+            return jsonify({'error': 'Invalid plan'}), 400
+
         checkout_session = stripe.checkout.Session.create(
             payment_method_types=['card'],
             line_items=[{
                 'price_data': {
-                    'currency': 'usd',
+                    'currency': price_data.get('currency', 'aud'),
                     'product_data': {
                         'name': price_data['name'],
                         'description': price_data['description'],
+                        'metadata': {'plan': plan, 'brand': 'First Page Strategy'},
                     },
-                    'unit_amount': price_data['amount'],
+                    'unit_amount': int(price_data['amount']),
+                    'recurring': {'interval': 'month'},
                 },
                 'quantity': 1,
             }],
             mode='subscription',
             success_url=DOMAIN + '/success.html?session_id={CHECKOUT_SESSION_ID}',
-            cancel_url=DOMAIN + '/checkout.html',
-            metadata={'plan': plan}
+            cancel_url=DOMAIN + f'/checkout.html?plan={plan}',
+            customer_email=data.get('email') or None,
+            metadata={'plan': plan, 'requested_plan': requested_plan}
         )
         return jsonify({'url': checkout_session.url})
     except Exception as e:
@@ -141,16 +167,26 @@ def webhook():
         session = event['data']['object']
         customer_id = session.get('customer')
         email = session.get('customer_email')
-        plan = session.get('metadata', {}).get('plan', 'starter')
-        subscription_id = session.get('subscription')
-        
-        if customer_id and email:
-            try:
-                init_db()
-                add_client_from_stripe(customer_id, email, plan, subscription_id)
-                print(f"Client created: {email} - {plan}")
-            except Exception as e:
-                print(f"Error creating client: {e}")
+        metadata = session.get('metadata', {})
+        mode = session.get('mode', '')
+
+        if mode == 'payment':
+            # One-time package purchase
+            package_type = metadata.get('package_type', '')
+            package_name = metadata.get('package_name', '')
+            amount_total = session.get('amount_total', 0)
+            print(f"Package purchased: {package_name} ({package_type}) by {email} - ${amount_total/100:.2f}")
+        else:
+            # Subscription purchase
+            plan = metadata.get('plan', 'starter')
+            subscription_id = session.get('subscription')
+            if customer_id and email:
+                try:
+                    init_db()
+                    add_client_from_stripe(customer_id, email, plan, subscription_id)
+                    print(f"Client created: {email} - {plan}")
+                except Exception as e:
+                    print(f"Error creating client: {e}")
     
     elif event['type'] == 'customer.subscription.updated':
         subscription = event['data']['object']
@@ -178,15 +214,79 @@ def add_client_from_stripe(customer_id, email, plan, subscription_id):
     first_name = name_parts[0] if len(name_parts) > 0 else ''
     last_name = name_parts[1] if len(name_parts) > 1 else ''
     
-    tier_map = {'starter': 'starter', 'professional': 'professional', 'enterprise': 'enterprise'}
-    tier = tier_map.get(plan, 'starter')
-    amount = PRICES.get(plan, {}).get('amount', 49900) / 100
+    plan = PLAN_ALIASES.get(plan, plan)
+    tier = plan if plan in PRICES else 'authority_starter'
+    amount = PRICES.get(tier, {}).get('amount', 99700) / 100
     
     db.execute('''
         INSERT OR REPLACE INTO clients (first_name, last_name, email, subscription_tier, monthly_retainer, start_date, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     ''', (first_name, last_name, email, tier, amount, now, now, now))
     db.commit()
+
+# =============================================================================
+# PACKAGE CHECKOUT (one-time payments for social media engagement)
+# =============================================================================
+
+PACKAGES = {
+    'search_presence_audit': {
+        'name': 'First Page Strategy Search Presence Audit™',
+        'amount': 49700,
+        'currency': 'aud',
+        'description': 'Search result scan, positive/negative/neutral map, content gaps, 10 keyword opportunities, recommended package.'
+    },
+    'authority_foundation_sprint': {
+        'name': 'First Page Strategy Authority Foundation Sprint™',
+        'amount': 299700,
+        'currency': 'aud',
+        'description': '5-target keyword map, 2 authority articles, 2 SocialCaster packs, War Room plan, indexing checklist, 30-day action plan.'
+    },
+}
+
+@app.route('/create-package-checkout', methods=['POST'])
+def create_package_checkout():
+    """Create a one-time Stripe Checkout session for a social media package."""
+    try:
+        data = request.get_json() or {}
+        package_type = data.get('package_type', '')
+        package_name = data.get('package_name', '')
+        amount = data.get('amount', 0)
+
+        # Validate against known packages if package_type provided
+        if package_type and package_type in PACKAGES:
+            pkg = PACKAGES[package_type]
+            package_name = pkg['name']
+            amount = pkg['amount']
+            currency = pkg.get('currency', 'aud')
+            description = pkg.get('description', '')
+        else:
+            return jsonify({'error': 'Invalid package'}), 400
+
+        checkout_session = stripe.checkout.Session.create(
+            payment_method_types=['card'],
+            line_items=[{
+                'price_data': {
+                    'currency': currency,
+                    'product_data': {
+                        'name': package_name,
+                        'description': description,
+                        'metadata': {'package_type': package_type, 'brand': 'First Page Strategy'},
+                    },
+                    'unit_amount': int(amount),
+                },
+                'quantity': 1,
+            }],
+            mode='payment',
+            success_url=DOMAIN + '/package_success.html?session_id={CHECKOUT_SESSION_ID}',
+            cancel_url=DOMAIN + '/packages.html',
+            metadata={
+                'package_type': package_type,
+                'package_name': package_name,
+            }
+        )
+        return jsonify({'url': checkout_session.url})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
 
 # =============================================================================
 # STATIC FILES
@@ -207,6 +307,14 @@ def success():
 @app.route('/pricing.html')
 def pricing():
     return send_from_directory('.', 'pricing.html')
+
+@app.route('/packages.html')
+def packages():
+    return send_from_directory('.', 'packages.html')
+
+@app.route('/package_success.html')
+def package_success():
+    return send_from_directory('.', 'package_success.html')
 
 # =============================================================================
 # STRIPE CONFIG

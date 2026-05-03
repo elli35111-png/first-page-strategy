@@ -1,3 +1,7 @@
+
+<!-- Copyright (c) 2026 MadisonJade Pty Ltd. All rights reserved. -->
+<!-- FixMyNameOnline™ and First Page Strategy™ are trademarks of MadisonJade Pty Ltd. -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -497,13 +501,13 @@
     <div class="checkout-container">
         <div class="checkout-form-section">
             <div id="checkoutForm">
-                <h2>Complete Your Subscription</h2>
+                <h2>Complete Your Authority Package</h2>
                 
                 <div class="plan-summary">
                     <h3>Selected Plan</h3>
                     <div class="plan-details">
-                        <span class="plan-name" id="selectedPlan">Professional Plan</span>
-                        <span class="plan-price" id="planPrice">$1,997<span>/month</span></span>
+                        <span class="plan-name" id="selectedPlan">Authority Growth™</span>
+                        <span class="plan-price" id="planPrice">AUD $1,997<span>/month</span></span>
                     </div>
                 </div>
 
@@ -598,7 +602,7 @@
                     </div>
 
                     <button type="submit" class="submit-btn" id="submitBtn">
-                        Subscribe Now
+                        Continue to Secure Stripe Checkout
                     </button>
                 </form>
             </div>
@@ -619,8 +623,8 @@
         <div class="order-summary">
             <h3>Order Summary</h3>
             <div class="summary-item">
-                <span id="summaryPlan">Professional Plan</span>
-                <span id="summaryPrice">$1,997.00</span>
+                <span id="summaryPlan">Authority Growth™</span>
+                <span id="summaryPrice">AUD $1,997.00</span>
             </div>
             <div class="summary-item">
                 <span>Setup Fee</span>
@@ -634,13 +638,13 @@
             <div class="summary-total">
                 <div class="summary-item">
                     <span>Total Today</span>
-                    <span id="summaryTotal">$1,997.00</span>
+                    <span id="summaryTotal">AUD $1,997.00</span>
                 </div>
             </div>
 
             <div class="guarantee-note">
                 <span>🛡️</span>
-                <p><strong>30-Day Money-Back Guarantee</strong><br>Your investment is protected. If you're not satisfied within the first 30 days, we'll refund your payment in full.</p>
+                <p><strong>30-Day Launch Confidence</strong><br>Clear deliverables, reporting, and review checkpoints for every authority package.</p>
             </div>
         </div>
     </div>
@@ -654,22 +658,27 @@
     <script>
         // Plan configurations - must match stripe_backend.py
         const plans = {
-            starter: { name: 'Starter Plan', price: 499, interval: 'month', key: 'starter' },
-            professional: { name: 'Professional Plan', price: 999, interval: 'month', key: 'professional' },
-            enterprise: { name: 'Enterprise Plan', price: 1999, interval: 'month', key: 'enterprise' }
+            authority_starter: { name: 'Authority Starter™', price: 997, interval: 'month', key: 'authority_starter' },
+            authority_growth: { name: 'Authority Growth™', price: 1997, interval: 'month', key: 'authority_growth' },
+            authority_dominance: { name: 'Authority Dominance™', price: 4997, interval: 'month', key: 'authority_dominance' },
+            global_authority_network: { name: 'Global Authority Network™', price: 9997, interval: 'month', key: 'global_authority_network' },
+            // old URL aliases
+            starter: { name: 'Authority Starter™', price: 997, interval: 'month', key: 'authority_starter' },
+            professional: { name: 'Authority Growth™', price: 1997, interval: 'month', key: 'authority_growth' },
+            enterprise: { name: 'Authority Dominance™', price: 4997, interval: 'month', key: 'authority_dominance' }
         };
 
         // Get plan from URL
         const urlParams = new URLSearchParams(window.location.search);
-        const selectedPlan = urlParams.get('plan') || 'professional';
-        const plan = plans[selectedPlan] || plans.professional;
+        const selectedPlan = urlParams.get('plan') || 'authority_growth';
+        const plan = plans[selectedPlan] || plans.authority_growth;
 
         // Update UI with selected plan
         document.getElementById('selectedPlan').textContent = plan.name;
-        document.getElementById('planPrice').innerHTML = `$${plan.price.toLocaleString()}<span>/${plan.interval}</span>`;
+        document.getElementById('planPrice').innerHTML = `AUD $${plan.price.toLocaleString()}<span>/${plan.interval}</span>`;
         document.getElementById('summaryPlan').textContent = plan.name;
-        document.getElementById('summaryPrice').textContent = `$${plan.price.toLocaleString()}.00`;
-        document.getElementById('summaryTotal').textContent = `$${plan.price.toLocaleString()}.00`;
+        document.getElementById('summaryPrice').textContent = `AUD $${plan.price.toLocaleString()}.00`;
+        document.getElementById('summaryTotal').textContent = `AUD $${plan.price.toLocaleString()}.00`;
 
         // Fetch Stripe publishable key from backend
         let stripePublishableKey = null;
@@ -762,7 +771,7 @@
                     console.error('Checkout error:', error);
                     document.getElementById('card-errors').textContent = error.message || 'An error occurred. Please try again.';
                     submitBtn.disabled = false;
-                    submitBtn.textContent = 'Subscribe Now';
+                    submitBtn.textContent = 'Continue to Secure Stripe Checkout';
                 }
             });
         }

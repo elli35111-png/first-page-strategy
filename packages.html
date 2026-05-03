@@ -1,0 +1,176 @@
+
+<!-- Copyright (c) 2026 MadisonJade Pty Ltd. All rights reserved. -->
+<!-- First Page Strategy™, FPS SocialCaster™, FixMyNameOnline™, and MadisonJade™ are trademarks of MadisonJade Pty Ltd. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authority Packages | First Page Strategy</title>
+    <meta name="description" content="One-time authority, search presence, and publishing sprint packages from First Page Strategy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a365d;
+            --navy-light: #2c5282;
+            --gold: #d69e2e;
+            --gold-light: #ecc94b;
+            --white: #ffffff;
+            --gray-50: #f7fafc;
+            --gray-100: #edf2f7;
+            --gray-200: #e2e8f0;
+            --gray-500: #718096;
+            --gray-700: #4a5568;
+            --gray-800: #2d3748;
+            --charcoal: #1a202c;
+            --error: #e53e3e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Open Sans', sans-serif; color: var(--gray-800); line-height: 1.6; background: var(--white); }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--navy); }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+        nav { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.08); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+        .logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--navy); }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { font-weight: 600; font-size: 0.95rem; color: var(--gray-700); }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+        .page-header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); padding: 140px 0 75px; text-align: center; color: var(--white); }
+        .page-header h1 { color: var(--white); font-size: 2.75rem; margin-bottom: 15px; }
+        .page-header p { color: rgba(255,255,255,0.9); font-size: 1.15rem; max-width: 760px; margin: 0 auto; }
+        .packages-section { padding: 80px 0; background: var(--gray-50); }
+        .section-intro { text-align: center; max-width: 820px; margin: 0 auto 45px; color: var(--gray-700); }
+        .packages-grid { display: grid; grid-template-columns: repeat(2, minmax(280px, 1fr)); gap: 30px; }
+        .package-card { background: var(--white); border: 2px solid var(--gray-200); border-radius: 22px; padding: 38px 34px; position: relative; box-shadow: 0 12px 35px rgba(0,0,0,0.06); }
+        .package-card.featured { border-color: var(--gold); box-shadow: 0 20px 50px rgba(214,158,46,0.18); }
+        .badge { display: inline-block; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.5px; padding: 7px 14px; border-radius: 999px; margin-bottom: 18px; text-transform: uppercase; }
+        .package-card h2 { font-size: 1.55rem; margin-bottom: 10px; }
+        .package-desc { color: var(--gray-500); margin-bottom: 24px; }
+        .price { margin: 24px 0; }
+        .price .currency { font-weight: 700; color: var(--gray-700); font-size: 1.25rem; vertical-align: top; }
+        .price .amount { font-family: 'Montserrat', sans-serif; color: var(--navy); font-size: 3.4rem; font-weight: 800; }
+        .price .period { color: var(--gray-500); }
+        .features { list-style: none; margin: 26px 0 32px; }
+        .features li { padding: 10px 0; border-bottom: 1px solid var(--gray-100); color: var(--gray-700); display: flex; gap: 10px; }
+        .features li::before { content: '✓'; color: var(--gold); font-weight: 800; }
+        .buy-btn { width: 100%; border: none; border-radius: 12px; padding: 17px 26px; font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 800; cursor: pointer; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); transition: transform 0.2s, box-shadow 0.2s; }
+        .buy-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(214,158,46,0.35); }
+        .buy-btn.secondary { background: var(--navy); color: var(--white); }
+        .buy-btn:disabled { opacity: 0.7; cursor: wait; transform: none; }
+        .disclaimer { margin-top: 42px; padding: 24px; border-radius: 16px; background: var(--white); border: 1px solid var(--gray-200); color: var(--gray-500); font-size: 0.95rem; text-align: center; }
+        .toast { position: fixed; bottom: 24px; right: 24px; background: var(--error); color: var(--white); padding: 16px 22px; border-radius: 10px; display: none; z-index: 2000; max-width: 360px; }
+        .toast.show { display: block; }
+        footer { background: var(--charcoal); color: #cbd5e0; padding: 40px 0; text-align: center; }
+        footer a { color: var(--gold); }
+        @media (max-width: 800px) { .packages-grid { grid-template-columns: 1fr; } .nav-links { gap: 14px; font-size: 0.85rem; } .page-header h1 { font-size: 2.2rem; } }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="container">
+        <a href="index.html" class="logo">First Page <span>Strategy</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="pricing.html">Monthly Plans</a></li>
+            <li><a href="packages.html" class="active">Packages</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="page-header">
+    <div class="container">
+        <h1>One-Time Authority Packages</h1>
+        <p>Fast, focused search presence and authority-building packages powered by FPS SocialCaster™ — built for founders, professionals, and brands that need a stronger trusted footprint.</p>
+    </div>
+</header>
+
+<section class="packages-section">
+    <div class="container">
+        <p class="section-intro">Use these when you want a first diagnostic or a concentrated sprint before moving into a monthly authority engine.</p>
+        <div class="packages-grid">
+            <div class="package-card">
+                <span class="badge">Entry Audit</span>
+                <h2>Search Presence Audit™</h2>
+                <p class="package-desc">A clear map of what appears around your name, brand, or business — and what to build next.</p>
+                <div class="price"><span class="currency">AUD $</span><span class="amount">497</span> <span class="period">one-time</span></div>
+                <ul class="features">
+                    <li>Current search result scan</li>
+                    <li>Positive / negative / neutral map</li>
+                    <li>Content gap list</li>
+                    <li>10 keyword opportunities</li>
+                    <li>Recommended FPS package path</li>
+                </ul>
+                <button class="buy-btn secondary" onclick="buyPackage('search_presence_audit')">Buy Audit — AUD $497</button>
+            </div>
+
+            <div class="package-card featured">
+                <span class="badge">Best Sprint</span>
+                <h2>Authority Foundation Sprint™</h2>
+                <p class="package-desc">A 30-day sprint to build the first serious layer of Google-ready authority assets and distribution.</p>
+                <div class="price"><span class="currency">AUD $</span><span class="amount">2,997</span> <span class="period">one-time</span></div>
+                <ul class="features">
+                    <li>5-target keyword map</li>
+                    <li>2 Google-ready authority articles</li>
+                    <li>2 FPS SocialCaster™ social packs</li>
+                    <li>1 Keyword War Room battle plan</li>
+                    <li>Search Console / indexing checklist</li>
+                    <li>30-day action plan</li>
+                </ul>
+                <button class="buy-btn" onclick="buyPackage('authority_foundation_sprint')">Buy Sprint — AUD $2,997</button>
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            First Page Strategy™ does not guarantee rankings, removals, or search engine outcomes. We build high-quality publishing assets, distribution systems, and indexing workflows designed to improve visibility and authority over time.
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>© 2026 First Page Strategy. All rights reserved. | <a href="pricing.html">Monthly Plans</a> | <a href="index.html#contact">Contact</a></p>
+    </div>
+</footer>
+
+<div class="toast" id="errorToast"></div>
+
+<script>
+async function buyPackage(packageType) {
+    const btn = event.currentTarget;
+    btn.disabled = true;
+    const original = btn.textContent;
+    btn.textContent = 'Opening secure Stripe checkout...';
+
+    try {
+        const response = await fetch('/create-package-checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ package_type: packageType })
+        });
+        const data = await response.json();
+        if (data.url) {
+            window.location.href = data.url;
+        } else {
+            throw new Error(data.error || 'Could not create checkout session.');
+        }
+    } catch (err) {
+        showError(err.message || 'Network error. Please try again.');
+        btn.disabled = false;
+        btn.textContent = original;
+    }
+}
+function showError(msg) {
+    const toast = document.getElementById('errorToast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4500);
+}
+</script>
+</body>
+</html>
