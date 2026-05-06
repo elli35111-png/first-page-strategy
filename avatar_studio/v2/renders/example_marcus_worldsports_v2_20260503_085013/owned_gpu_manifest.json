@@ -1,0 +1,22 @@
+{
+  "job_id": "example_marcus_worldsports_v2",
+  "status": "needs_gpu_render",
+  "engine_stack": [
+    "LivePortrait",
+    "MuseTalk v1.5",
+    "ffmpeg_post"
+  ],
+  "source_portrait": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/input/openai_codex_gpt-image-2-high_20260502_225026_3a8fd6d4.png",
+  "speech_audio": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/input/voice.aiff",
+  "script": {
+    "title": "World Sports Daily",
+    "body": "World sport never stops. Here are the stories fans should have on their radar today.",
+    "cta": "Follow FPS World Sports™ for fast global sports updates."
+  },
+  "expected_outputs": {
+    "stage1_liveportrait": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/owned_gpu/stage1_liveportrait.mp4",
+    "stage2_musetalk": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/owned_gpu/stage2_musetalk.mp4",
+    "final_public_candidate": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/owned_gpu/final_public_candidate.mp4"
+  },
+  "run_on_gpu": "RTX 4090/L40S/A6000 or better; Mac is orchestration only"
+}

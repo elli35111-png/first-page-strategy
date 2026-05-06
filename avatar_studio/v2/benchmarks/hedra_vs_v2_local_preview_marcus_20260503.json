@@ -1,0 +1,7 @@
+{
+  "benchmark": "avatar_studio/v2/benchmarks/hedra_vs_v2_local_preview_marcus_20260503.mp4",
+  "left": "avatar_studio/outputs/hedra_worldsports_marcus_batch_20260502/fps_worldsports_daily_20260502_world-sports-daily.mp4",
+  "right": "avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/local_preview/example_marcus_worldsports_v2_local_preview.mp4",
+  "left_label": "HEDRA BASELINE",
+  "right_label": "FPS V2 CANDIDATE"
+}

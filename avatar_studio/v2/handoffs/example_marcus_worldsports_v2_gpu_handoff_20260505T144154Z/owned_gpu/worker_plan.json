@@ -1,0 +1,44 @@
+{
+  "job_id": "example_marcus_worldsports_v2",
+  "created_at": "2026-05-05T14:42:01.255807+00:00",
+  "public_release_allowed": false,
+  "release_blocker": "GPU model outputs and V2 quality gate/human signoff required.",
+  "input_checks": {
+    "portrait_exists": true,
+    "portrait_path": "job/input/openai_codex_gpt-image-2-high_20260502_225026_3a8fd6d4.png",
+    "audio_exists": true,
+    "audio_path": "job/input/voice.aiff",
+    "audio_ffprobe_ok": true
+  },
+  "stages": [
+    {
+      "stage": "liveportrait_motion",
+      "status": "pending_gpu_install",
+      "input_portrait": "job/input/openai_codex_gpt-image-2-high_20260502_225026_3a8fd6d4.png",
+      "input_audio": "job/input/voice.aiff",
+      "output": "owned_gpu/stage1_liveportrait.mp4",
+      "implementation_note": "Run LivePortrait on NVIDIA GPU. Preserve identity; avoid face drift."
+    },
+    {
+      "stage": "musetalk_lipsync",
+      "status": "pending_gpu_install",
+      "input_video": "owned_gpu/stage1_liveportrait.mp4",
+      "input_audio": "job/input/voice.aiff",
+      "output": "owned_gpu/stage2_musetalk.mp4",
+      "implementation_note": "Run MuseTalk v1.5. Prioritize mouth sync and natural jaw motion."
+    },
+    {
+      "stage": "ffmpeg_postprocess",
+      "status": "pending_stage2",
+      "input_video": "owned_gpu/stage2_musetalk.mp4",
+      "output": "owned_gpu/final_public_candidate.mp4",
+      "implementation_note": "Normalize fps/audio, produce vertical MP4, no UI overlays."
+    },
+    {
+      "stage": "v2_quality_gate",
+      "status": "pending_final_candidate",
+      "quality_threshold_public": 88,
+      "human_signoff_required": true
+    }
+  ]
+}

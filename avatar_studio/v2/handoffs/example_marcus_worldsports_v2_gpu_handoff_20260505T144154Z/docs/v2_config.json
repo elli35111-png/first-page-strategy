@@ -1,0 +1,63 @@
+{
+  "product": "FPS Avatar Studio V2",
+  "copyright": "Copyright (c) 2026 MadisonJade Pty Ltd. All rights reserved.",
+  "trademarks": ["First Page Strategy™", "FPS Avatar Studio™", "FPS World Sports™", "MadisonJade™"],
+  "quality_target": "Synthesia / HeyGen / Hedra parity before public use",
+  "public_use_gate": {
+    "minimum_score": 88,
+    "human_signoff_required": true,
+    "allowed_statuses": ["passed_public_gate"],
+    "blocked_statuses": ["draft", "internal_preview", "failed_quality_gate", "needs_gpu_render", "needs_human_qc"]
+  },
+  "client_product_gate": {
+    "minimum_score": 92,
+    "license_audit_required": true,
+    "consent_packet_required": true,
+    "human_signoff_required": true
+  },
+  "engines": {
+    "baseline_hosted": {
+      "name": "Hedra API",
+      "role": "quality benchmark and production fallback",
+      "status": "working"
+    },
+    "local_v1": {
+      "name": "Avatar-card generator",
+      "script": "avatar_studio/scripts/generate_avatar_card_video.py",
+      "role": "unlimited local fallback / route testing / internal previews",
+      "status": "working_not_public_talking_avatar"
+    },
+    "owned_v2_target": {
+      "motion": "LivePortrait",
+      "lip_sync": "MuseTalk v1.5",
+      "post": ["ffmpeg", "deflicker", "audio normalization", "upscale", "branding", "captions"],
+      "status": "scaffold_ready_needs_gpu"
+    }
+  },
+  "score_weights": {
+    "identity_preservation": 15,
+    "lip_sync_accuracy": 20,
+    "mouth_region_fidelity": 15,
+    "expression_naturalness": 10,
+    "eye_contact": 10,
+    "visual_quality": 10,
+    "temporal_consistency": 10,
+    "audio_quality": 5,
+    "export_branding": 5
+  },
+  "hard_fail_rules": [
+    "missing consent packet for client/commercial output",
+    "non-commercial model or dependency in public/client output",
+    "visible mouth tearing or face warping",
+    "audio/video sync visibly off",
+    "identity drift from source avatar",
+    "copyrighted sports footage or third-party likeness without rights"
+  ],
+  "paths": {
+    "jobs": "avatar_studio/v2/jobs",
+    "renders": "avatar_studio/v2/renders",
+    "scorecards": "avatar_studio/v2/scorecards",
+    "benchmarks": "avatar_studio/v2/benchmarks",
+    "handoffs": "avatar_studio/v2/handoffs"
+  }
+}

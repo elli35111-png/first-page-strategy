@@ -1,0 +1,11 @@
+{
+  "job_id": "example_marcus_worldsports_v2",
+  "status": "internal_preview_ready_needs_gpu_render",
+  "policy": "not_public_ready_until_quality_gate_passes",
+  "render_dir": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013",
+  "job_copy": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/job.json",
+  "audio": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/input/voice.aiff",
+  "owned_gpu_manifest": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/owned_gpu_manifest.json",
+  "quality_target": "Synthesia / HeyGen / Hedra parity before public use",
+  "local_preview": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/local_preview/example_marcus_worldsports_v2_local_preview.mp4"
+}

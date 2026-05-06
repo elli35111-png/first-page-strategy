@@ -1,0 +1,60 @@
+{
+  "job_id": "smoke_fmno_audio_negative_cron",
+  "candidate_video": "/tmp/smoke_fmno_audio_too_quiet.mp4",
+  "baseline": null,
+  "created_at": "2026-05-06T03:30:28.685208",
+  "contact_sheet": null,
+  "manifest": null,
+  "technical": {
+    "score": 65,
+    "max_score": 65,
+    "checks": {
+      "valid_duration": true,
+      "has_audio": true,
+      "vertical_or_landscape": true,
+      "full_hd_preferred": true
+    },
+    "duration": 11.506,
+    "width": 1080,
+    "height": 1920,
+    "has_audio": true
+  },
+  "audio_quality": {
+    "checked": true,
+    "passed": false,
+    "filter": "volumedetect",
+    "mean_volume_db": -55.4,
+    "max_volume_db": -41.5,
+    "issues": [
+      "audio_too_quiet_mean_volume:-55.4dB"
+    ],
+    "thresholds": {
+      "too_quiet_mean_volume_db_below": -35.0,
+      "very_loud_mean_volume_db_above": -8.0,
+      "clipping_risk_max_volume_db_above": -0.1
+    }
+  },
+  "visual_safety": {
+    "checked": false,
+    "passed": true,
+    "caption_burn_method": null,
+    "overlay_count": 0,
+    "issues": [
+      "no_caption_overlay_files_in_manifest"
+    ],
+    "overlay_bboxes": [],
+    "safe_zones": {}
+  },
+  "human_score": null,
+  "human_signed_off_by": null,
+  "composite_score": 65.0,
+  "hard_fails": [
+    "missing_human_visual_signoff",
+    "missing_human_quality_score",
+    "audio_quality_failed"
+  ],
+  "passes_public_gate": false,
+  "passes_client_gate": false,
+  "verdict": "blocked_not_synthesia_heygen_ready",
+  "note": "Public use requires human visual signoff and no mouth/identity/lip-sync artifacts. This gate intentionally blocks until reviewed."
+}

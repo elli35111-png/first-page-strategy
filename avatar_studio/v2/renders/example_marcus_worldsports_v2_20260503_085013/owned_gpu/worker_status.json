@@ -1,0 +1,20 @@
+{
+  "status": "dry_run_plan_ready",
+  "updated_at": "2026-05-05T06:01:58.540720+00:00",
+  "manifest": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/handoffs/example_marcus_worldsports_v2_gpu_handoff_20260505T060151Z/job/owned_gpu_manifest.json",
+  "outputs": {
+    "stage1_liveportrait": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/owned_gpu/stage1_liveportrait.mp4",
+    "stage2_musetalk": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/owned_gpu/stage2_musetalk.mp4",
+    "final_public_candidate": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/owned_gpu/final_public_candidate.mp4"
+  },
+  "details": {
+    "plan": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/owned_gpu/worker_plan.json",
+    "input_checks": {
+      "portrait_exists": true,
+      "portrait_path": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/input/openai_codex_gpt-image-2-high_20260502_225026_3a8fd6d4.png",
+      "audio_exists": true,
+      "audio_path": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/input/voice.aiff",
+      "audio_ffprobe_ok": true
+    }
+  }
+}

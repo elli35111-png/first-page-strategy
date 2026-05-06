@@ -1,0 +1,42 @@
+{
+  "schema_version": "2.0.0",
+  "job_id": "example_marcus_worldsports_v2",
+  "status": "draft",
+  "channel": "fps_world_sports",
+  "anchor": {
+    "name": "Marcus Vale",
+    "source_portrait": "/Users/ellicakar/.hermes/cache/images/openai_codex_gpt-image-2-high_20260502_225026_3a8fd6d4.png",
+    "likeness_consent": "internal_madisonjade_persona"
+  },
+  "script": {
+    "title": "World Sports Daily",
+    "body": "World sport never stops. Here are the stories fans should have on their radar today.",
+    "cta": "Follow FPS World Sports™ for fast global sports updates."
+  },
+  "voice": {
+    "engine": "elevenlabs_or_local_tts",
+    "voice_id": null,
+    "audio_path": null,
+    "voice_consent": "internal_madisonjade_persona"
+  },
+  "render": {
+    "target_quality": "public_gate",
+    "preferred_engine": "hedra_baseline_until_owned_v2_passes",
+    "owned_engine_stack": ["LivePortrait", "MuseTalk v1.5", "ffmpeg_post"],
+    "formats": ["vertical_1080x1920"],
+    "duration_seconds_target": 8
+  },
+  "safety": {
+    "copyright_ok": true,
+    "no_third_party_likeness": true,
+    "no_unverified_claims": true,
+    "commercial_license_audit_required_before_client_use": true
+  },
+  "outputs": {
+    "hedra_baseline_path": null,
+    "owned_v2_candidate_path": null,
+    "final_public_path": null,
+    "scorecard_path": null,
+    "socialcaster_handoff_path": null
+  }
+}

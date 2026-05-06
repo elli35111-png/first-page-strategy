@@ -1,0 +1,204 @@
+{
+  "generated_at": "2026-05-05T20:26:47.403528Z",
+  "score_dir": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/scorecards",
+  "scorecards_scanned": 8,
+  "summary": {
+    "engineering_fix_required": 4,
+    "ready_for_human_review": 1,
+    "unsafe_public_route_prefix_flags": 0,
+    "public_gate_passed": 0,
+    "client_gate_passed": 0
+  },
+  "candidates": [
+    {
+      "scorecard": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/scorecards/smoke_rollup_refresh_cron_20260506_20260506_050830_scorecard.json",
+      "created_at": "2026-05-06T05:08:31.013705",
+      "job_id": "smoke_rollup_refresh_cron_20260506",
+      "candidate_video": "avatar_studio/outputs/holocaster_smoke_fmno_pil_captions_20260506/draft_fmno_holocaster_pil_captions_smoke.mp4",
+      "candidate_filename": "draft_fmno_holocaster_pil_captions_smoke.mp4",
+      "contact_sheet": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/contact_sheets/smoke_rollup_refresh_cron_20260506_20260506_050830_contact_sheet.jpg",
+      "manifest": "avatar_studio/outputs/holocaster_smoke_fmno_pil_captions_20260506/manifest.json",
+      "duration_seconds": 11.5,
+      "resolution": "1080x1920",
+      "technical_checks": {
+        "valid_duration": true,
+        "has_audio": true,
+        "vertical_or_landscape": true,
+        "full_hd_preferred": true
+      },
+      "audio_mean_volume_db": -15.4,
+      "audio_max_volume_db": -1.5,
+      "audio_passed": true,
+      "visual_safety_checked": true,
+      "visual_safety_passed": true,
+      "caption_burn_method": "pil_png_overlay",
+      "composite_score": 65.0,
+      "passes_public_gate": false,
+      "passes_client_gate": false,
+      "verdict": "blocked_not_synthesia_heygen_ready",
+      "route_prefix_safety": {
+        "public_route_prefix_detected": false,
+        "safe_review_prefix_detected": true,
+        "status": "OK_REVIEW_ONLY"
+      },
+      "issues": [
+        "missing_human_visual_signoff",
+        "missing_human_quality_score"
+      ],
+      "review_queue_status": "READY_FOR_HUMAN_REVIEW"
+    },
+    {
+      "scorecard": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/scorecards/smoke_fmno_audio_negative_cron_20260506_033028_scorecard.json",
+      "created_at": "2026-05-06T03:30:28.685208",
+      "job_id": "smoke_fmno_audio_negative_cron",
+      "candidate_video": "/tmp/smoke_fmno_audio_too_quiet.mp4",
+      "candidate_filename": "smoke_fmno_audio_too_quiet.mp4",
+      "contact_sheet": null,
+      "manifest": null,
+      "duration_seconds": 11.506,
+      "resolution": "1080x1920",
+      "technical_checks": {
+        "valid_duration": true,
+        "has_audio": true,
+        "vertical_or_landscape": true,
+        "full_hd_preferred": true
+      },
+      "audio_mean_volume_db": -55.4,
+      "audio_max_volume_db": -41.5,
+      "audio_passed": false,
+      "visual_safety_checked": false,
+      "visual_safety_passed": true,
+      "caption_burn_method": null,
+      "composite_score": 65.0,
+      "passes_public_gate": false,
+      "passes_client_gate": false,
+      "verdict": "blocked_not_synthesia_heygen_ready",
+      "route_prefix_safety": {
+        "public_route_prefix_detected": false,
+        "safe_review_prefix_detected": true,
+        "status": "OK_REVIEW_ONLY"
+      },
+      "issues": [
+        "missing_human_visual_signoff",
+        "missing_human_quality_score",
+        "audio_quality_failed",
+        "audio_too_quiet_mean_volume:-55.4dB",
+        "no_caption_overlay_files_in_manifest"
+      ],
+      "review_queue_status": "ENGINEERING_FIX_REQUIRED"
+    },
+    {
+      "scorecard": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/scorecards/smoke_fmno_caption_loudnorm_cron_20260506_010337_scorecard.json",
+      "created_at": "2026-05-06T01:03:37.285794",
+      "job_id": "smoke_fmno_caption_loudnorm_cron",
+      "candidate_video": "avatar_studio/outputs/holocaster_smoke_fmno_caption_loudnorm_20260506/draft_fmno_holocaster_caption_loudnorm_smoke.mp4",
+      "candidate_filename": "draft_fmno_holocaster_caption_loudnorm_smoke.mp4",
+      "contact_sheet": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/contact_sheets/smoke_fmno_caption_loudnorm_cron_20260506_010337_contact_sheet.jpg",
+      "manifest": null,
+      "duration_seconds": 11.5,
+      "resolution": "1080x1920",
+      "technical_checks": {
+        "valid_duration": true,
+        "has_audio": true,
+        "vertical_or_landscape": true,
+        "full_hd_preferred": true
+      },
+      "audio_mean_volume_db": null,
+      "audio_max_volume_db": null,
+      "audio_passed": null,
+      "visual_safety_checked": null,
+      "visual_safety_passed": null,
+      "caption_burn_method": null,
+      "composite_score": 65.0,
+      "passes_public_gate": false,
+      "passes_client_gate": false,
+      "verdict": "blocked_not_synthesia_heygen_ready",
+      "route_prefix_safety": {
+        "public_route_prefix_detected": false,
+        "safe_review_prefix_detected": true,
+        "status": "OK_REVIEW_ONLY"
+      },
+      "issues": [
+        "missing_human_visual_signoff",
+        "missing_human_quality_score"
+      ],
+      "review_queue_status": "ENGINEERING_FIX_REQUIRED"
+    },
+    {
+      "scorecard": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/scorecards/smoke_fmno_v2_qc_cron_20260506_000922_scorecard.json",
+      "created_at": "2026-05-06T00:09:22.472837",
+      "job_id": "smoke_fmno_v2_qc_cron",
+      "candidate_video": "avatar_studio/outputs/holocaster_smoke_fmno_20260505/draft_fmno_holocaster_safe_wrapper_smoke.mp4",
+      "candidate_filename": "draft_fmno_holocaster_safe_wrapper_smoke.mp4",
+      "contact_sheet": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/contact_sheets/smoke_fmno_v2_qc_cron_20260506_000922_contact_sheet.jpg",
+      "manifest": null,
+      "duration_seconds": 7.821995,
+      "resolution": "1080x1920",
+      "technical_checks": {
+        "valid_duration": true,
+        "has_audio": true,
+        "vertical_or_landscape": true,
+        "full_hd_preferred": true
+      },
+      "audio_mean_volume_db": null,
+      "audio_max_volume_db": null,
+      "audio_passed": null,
+      "visual_safety_checked": null,
+      "visual_safety_passed": null,
+      "caption_burn_method": null,
+      "composite_score": 65.0,
+      "passes_public_gate": false,
+      "passes_client_gate": false,
+      "verdict": "blocked_not_synthesia_heygen_ready",
+      "route_prefix_safety": {
+        "public_route_prefix_detected": false,
+        "safe_review_prefix_detected": true,
+        "status": "OK_REVIEW_ONLY"
+      },
+      "issues": [
+        "missing_human_visual_signoff",
+        "missing_human_quality_score"
+      ],
+      "review_queue_status": "ENGINEERING_FIX_REQUIRED"
+    },
+    {
+      "scorecard": "/Users/ellicakar/first_page_strategy/avatar_studio/v2/scorecards/example_marcus_worldsports_v2_20260503_085022_scorecard.json",
+      "created_at": "2026-05-03T08:50:22.495861",
+      "job_id": "example_marcus_worldsports_v2",
+      "candidate_video": "avatar_studio/v2/renders/example_marcus_worldsports_v2_20260503_085013/local_preview/example_marcus_worldsports_v2_local_preview.mp4",
+      "candidate_filename": "example_marcus_worldsports_v2_local_preview.mp4",
+      "contact_sheet": null,
+      "manifest": null,
+      "duration_seconds": 4.577007,
+      "resolution": "1080x1920",
+      "technical_checks": {
+        "valid_duration": false,
+        "has_audio": true,
+        "vertical_or_landscape": true,
+        "full_hd_preferred": true
+      },
+      "audio_mean_volume_db": null,
+      "audio_max_volume_db": null,
+      "audio_passed": null,
+      "visual_safety_checked": null,
+      "visual_safety_passed": null,
+      "caption_burn_method": null,
+      "composite_score": 45.0,
+      "passes_public_gate": false,
+      "passes_client_gate": false,
+      "verdict": "blocked_not_synthesia_heygen_ready",
+      "route_prefix_safety": {
+        "public_route_prefix_detected": false,
+        "safe_review_prefix_detected": false,
+        "status": "WARN_NONSTANDARD_REVIEW_NAME"
+      },
+      "issues": [
+        "invalid_duration",
+        "missing_human_visual_signoff",
+        "missing_human_quality_score",
+        "nonstandard_review_prefix"
+      ],
+      "review_queue_status": "ENGINEERING_FIX_REQUIRED"
+    }
+  ]
+}
