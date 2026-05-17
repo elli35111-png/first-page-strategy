@@ -1,0 +1,27 @@
+
+{
+  "fmno": {
+    "name": "FixMyNameOnline™",
+    "domain": "https://fixmynameonline.com",
+    "repo": "/Users/ellicakar/fix_my_name_online",
+    "deploy_type": "flask_dynamic_guides_json",
+    "json_path": "generated_seo_guides.json",
+    "hub": "/learn",
+    "cta": "Start Free Search Snapshot™ →",
+    "cta_url": "/app",
+    "tone": "premium, private, human, discreet, evidence-led",
+    "guardrails": ["No guaranteed ranking/removal/de-indexing claims", "Avoid public suppression/bury/manipulate language", "Use search protection/private reputation repair language", "No fake identity assets"]
+  },
+  "fps": {
+    "name": "First Page Strategy™",
+    "domain": "https://firstpagestrategy.org",
+    "repo": "/Users/ellicakar/first_page_strategy/netlify_live_patch",
+    "deploy_type": "static_html_netlify_patch",
+    "content_dir": "insights",
+    "hub": "/insights/",
+    "cta": "Build your authority engine →",
+    "cta_url": "/#contact",
+    "tone": "bold, strategic, operator-led, commercial, authority-building",
+    "guardrails": ["Do not reveal sensitive FMNO backend fulfilment mechanics", "Do not overclaim guaranteed rankings"]
+  }
+}
